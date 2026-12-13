@@ -406,7 +406,8 @@
   .hintbtn.cur-t { outline: 0.5rem solid var(--blue); outline-offset: 0.2rem; }
   .hintbtn.cur-m { outline: 0.5rem solid var(--pink); outline-offset: 0.2rem; }
   .hintbtn.cur-t.cur-m { outline-offset: 0.9rem; }
-  .opt.hinted { background: #fff8d6; }
+  .opt.hinted { background: #ffe9a8; }
+  .opt.hinted::after { content: '💡'; position: absolute; top: 0.4rem; right: 0.6rem; font-size: 1.8rem; }
   .speaker.cur-t { outline: 0.5rem solid var(--blue); outline-offset: 0.2rem; }
   .speaker.cur-m { outline: 0.5rem solid var(--pink); outline-offset: 0.2rem; }
   .speaker.cur-t.cur-m { outline-offset: 0.9rem; }

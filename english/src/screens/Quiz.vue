@@ -203,7 +203,8 @@
   .hintbtn { border: none; border-radius: 999px; background: #fff3c4; box-shadow: 0 0.3rem 0 #e8c95a; font-family: var(--title); font-weight: 800; font-size: 1.3rem; padding: 0.35rem 1.1rem; }
   .hintbtn.on { background: var(--sun); }
   .hintbtn[disabled] { opacity: 0.5; }
-  .opt.hinted { box-shadow: 0 0 0 0.5rem var(--sun), 0 0 2rem 0.6rem rgba(255, 201, 60, 0.7); }
+  .opt.hinted { background: #ffe9a8 !important; box-shadow: 0 0 0 0.5rem var(--sun), 0 0 2rem 0.6rem rgba(255, 201, 60, 0.7); }
+  .opt.hinted::after { content: '💡 Đáp án'; position: absolute; top: -1rem; left: 50%; transform: translateX(-50%); background: var(--sun); border-radius: 999px; padding: 0.1rem 0.8rem; font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
   .prompt { display: flex; align-items: flex-end; gap: 1.2rem; }
   .kidimg { height: 10.5rem; margin-bottom: -0.6rem; }
   .ask { display: flex; flex-direction: column; gap: 0.6rem; flex-grow: 1; }
