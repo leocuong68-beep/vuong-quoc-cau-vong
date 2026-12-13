@@ -14,8 +14,8 @@
       <img src="img/tin/cheer.webp" alt="" class="kid" />
       <div class="rules card">
         <p class="title">Cách chơi</p>
-        <p>Mỗi bạn một tay cầm. Lúc bắt đầu, <b class="t">Tin bấm một phím trước</b>, rồi tới <b class="m">Mia</b>.</p>
-        <p>Các ô đáp án xếp như <b>4 phím bên phải tay cầm</b> (trên, trái, phải, dưới). Ô ở đâu thì bấm phím ở đó. Ai đúng trước được 1 điểm, sai thì chờ câu sau.</p>
+        <p>Mỗi bạn một tay cầm. Lúc bắt đầu, <b class="t">Tin bấm một nút trước</b>, rồi tới <b class="m">Mia</b>.</p>
+        <p>Gạt <b>cần điều khiển hoặc D-pad</b> để di chuyển ô màu của mình, bấm <b>nút dưới (A)</b> để chọn. Ai đúng trước được 1 điểm. Chọn sai thì bấm <b>nút phải (B)</b> để chọn lại một lần.</p>
         <p class="small">10 câu một trận. Thi đua không cộng sao vào ví. <button type="button" class="reset" @click="reset">Đổi tay cầm</button></p>
       </div>
       <img src="img/mia/cheer.webp" alt="" class="kid" />

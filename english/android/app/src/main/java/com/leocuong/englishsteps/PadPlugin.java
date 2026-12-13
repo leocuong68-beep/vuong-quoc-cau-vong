@@ -26,12 +26,11 @@ public class PadPlugin extends Plugin {
         call.resolve();
     }
 
-    void send(int deviceId, String name, int keyCode, String descriptor) {
+    void send(String id, String device, String action) {
         JSObject d = new JSObject();
-        d.put("device", deviceId);
-        d.put("id", descriptor);
-        d.put("key", keyCode);
-        d.put("name", name);
+        d.put("id", id);
+        d.put("device", device);
+        d.put("action", action);
         notifyListeners("padkey", d);
     }
 }
