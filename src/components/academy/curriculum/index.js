@@ -7,6 +7,7 @@ import { MIA_GREEK } from './mia/greek.js';
 import { MIA_ENGLISH } from './mia/english.js';
 import { MIA_MATH } from './mia/math.js';
 import { MIA_SCIENCE } from './mia/science.js';
+import { migrateOldPhonics } from './phonics.js';
 
 // Each subject also gets a flat `lessons` list: a lesson opens when the one before it is passed.
 const prepare = (list, icon) =>
@@ -31,3 +32,6 @@ export const subjectById = (id) => SUBJECTS.find((s) => s.id === id);
 
 Academy.subjectIds = SUBJECTS.map((s) => s.id);
 MiaAcademy.subjectIds = MIA_SUBJECTS.map((s) => s.id);
+// 13/12/2026: tiếng Anh đổi sang khung theo 2 bộ vở; bài cũ đã qua được chuyển sang bài mới cùng âm.
+migrateOldPhonics(Academy, 'en-ph');
+migrateOldPhonics(MiaAcademy, 'men-ph');

@@ -1,6 +1,7 @@
 import { reactive } from 'vue';
 import { makeAcademy } from './academyState.js';
 import { SUBJECTS } from './curriculum/index.js';
+import { migrateOldPhonics } from './curriculum/phonics.js';
 
 // The public study space (/hoc, and the Windows app): any child types a name at the start.
 // Several children can share one device; each name keeps its own progress.
@@ -44,6 +45,7 @@ export const stateOf = (id) => {
   if (!states[id]) {
     states[id] = makeAcademy('hoc_' + id);
     states[id].subjectIds = SUBJECTS.map((s) => s.id);
+    migrateOldPhonics(states[id], 'en-ph');
   }
   return states[id];
 };

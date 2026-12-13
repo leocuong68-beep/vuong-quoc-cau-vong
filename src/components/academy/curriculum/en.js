@@ -1,6 +1,14 @@
 // English for every fixed Vietnamese line in the study spaces (instructions, titles, buttons).
 // The components use it when the instruction language is English and a line has no `en` of its own.
 export const EN = {
+  // phonics theo vở (13/12/2026)
+  'Ghép các âm lại, đó là từ nào? Chọn hình đúng.': 'Blend the sounds. Which picture is it?',
+  'Nhìn hình, chọn từ đúng.': 'Look at the picture and choose the word.',
+  'Số này viết bằng chữ tiếng Anh là gì?': 'How do you write this number in English?',
+  'Nghe số tiếng Anh rồi chọn số đúng.': 'Listen to the number and choose it.',
+  'Ngày này tiếng Việt là ngày nào?': 'Which day is this in Vietnamese?',
+  'Ngày tiếp theo là ngày nào?': 'Which day comes next?',
+  'Tự đọc câu này, rồi chọn hình đúng.': 'Read this sentence and choose the right picture.',
   'Bài tiếp': 'Next lesson',
   'Bên nào nhiều hơn?': 'Which side has more?',
   'Bên nào ít hơn?': 'Which side has fewer?',

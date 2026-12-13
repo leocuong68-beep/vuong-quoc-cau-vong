@@ -106,7 +106,7 @@
           }}
         </p>
         <div class="sheet-actions">
-          <a class="primary print" :href="lesson.sheet" target="_blank" rel="noopener" data-test="print-sheet">
+          <a class="primary print" :href="sheetUrl" target="_blank" rel="noopener" data-test="print-sheet">
             🖨️ {{ t({ vi: 'In bài tập', en: 'Print worksheet', el: 'Εκτύπωση' }) }}
           </a>
           <input
@@ -165,6 +165,7 @@
   import './academy.scss';
   import LessonVisual from './LessonVisual.vue';
   import { profileOf, REWARD } from './profiles.js';
+  import { sheetFor } from './curriculum/phonics.js';
   import { pickText } from './curriculum/en.js';
   import { AcademySpeech } from './academySpeech.js';
   import { burst } from './burst.js';
@@ -200,6 +201,10 @@
     computed: {
       profile() {
         return profileOf(this.$route);
+      },
+      // trang vở in của bài, theo bé đang học (vở riêng của Tin Tin / Mia, phiếu chung cho bản công khai)
+      sheetUrl() {
+        return sheetFor(this.lesson, this.profile.id);
       },
       rewardBonus() {
         return REWARD[this.profile.reward].bonus;
@@ -453,7 +458,7 @@
           this.lesson.id,
           this.right,
           this.questions.length,
-          !!this.lesson.sheet
+          !!this.sheetUrl
         );
         const token = ++this.reactToken;
         const sayVerdict = () => {

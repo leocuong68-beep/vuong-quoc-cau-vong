@@ -248,7 +248,7 @@ def footer(c, page_no):
     c.setFont("DV", 8)
     c.setFillColorRGB(0.55, 0.58, 0.65)
     c.drawString(M, M - 6 * mm, "Chấm xanh = điểm đặt bút · số đỏ = thứ tự nét · mũi tên = hướng viết")
-    c.drawRightString(W - M, M - 6 * mm, f"Tin Tin & Mia · Learn to Write · {page_no}")
+    c.drawRightString(W - M, M - 6 * mm, f"Rainbow · Learn to Write · {page_no}")
 
 
 def letter_page(c, ch, lesson, word, page_no, upper=False):

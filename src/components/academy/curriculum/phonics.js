@@ -1,207 +1,235 @@
 import { en, vi, phon } from '../academySpeech.js';
 import { build, choicesFrom, pick, shuffle } from './helpers.js';
+import VO from './vo-tieng-anh.json' with { type: 'json' };
 
-// Phonics: đọc – viết tiếng Anh cho Tin Tin và Mia, chung một giáo trình (23/11/2026).
-// Thứ tự âm theo Letters and Sounds (DfE, Phase 2 → Phase 4). Mỗi bài 10 câu, đúng 8/10 mới qua.
-// Tin Tin: 4 đáp án, đủ từ và đủ từ khó. Mia: 3 đáp án, chỉ các từ `mia` và một nửa từ khó.
-// Giáo trình đầy đủ (bài tập giấy, phiếu tập viết): doc "Giáo trình Đọc – Viết tiếng Anh cho Tin Tin & Mia".
+// Tiếng Anh cho Tin Tin, Mia và bản công khai (13/12/2026): bám đúng 2 bộ vở tập tô in sẵn.
+// Lộ trình sếp chốt: bảng chữ cái → phiên âm → ghép âm → từ vựng và đọc.
+// Nội dung (chữ, âm, từ, câu, trang vở) nằm ở vo-tieng-anh.json, dùng chung với app Vườn Từ Nhí.
+// Tin Tin và bản công khai: 4 đáp án, đủ 5 từ mỗi chữ. Mia: 3 đáp án, 3 từ đầu mỗi chữ.
+// Mỗi bài 10 câu, đúng 8/10 mới qua; bài có trang vở thì ba mẹ duyệt trang in (mã 6868).
 
-// Hình cho từ (từ nào không có hình thì chỉ dùng trong câu nghe – chọn chữ).
-const PIC = {
-  tap: '🚰', pin: '📌', man: '👨', map: '🗺️', dad: '👨‍👧', dog: '🐶', cat: '🐱', pig: '🐷', kid: '🧒',
-  sun: '☀️', pen: '🖊️', red: '🟥', duck: '🦆', run: '🏃', kick: '🦵', hat: '🎩', bed: '🛏️', bug: '🐛',
-  hen: '🐔', bun: '🍞', hug: '🤗', fan: '🪭', leg: '🦿', bell: '🔔', doll: '🪆', kiss: '💋',
-  jam: '🍓', van: '🚐', box: '📦', fox: '🦊', web: '🕸️', six: '6️⃣', zip: '🤐', buzz: '🐝',
-  quack: '🦢', yum: '😋', chip: '🍟', fish: '🐟', ship: '🚢', shop: '🏪', dish: '🍽️', ring: '💍',
-  king: '🤴', bath: '🛁', sing: '🎤', rain: '🌧️', tree: '🌳', feet: '🦶', sheep: '🐑', see: '👀',
-  night: '🌃', boat: '⛵', light: '💡', coat: '🧥', goat: '🐐', moon: '🌕', zoo: '🦒', book: '📖',
-  food: '🍲', cool: '😎', car: '🚗', star: '⭐', fork: '🍴', park: '🏞️', corn: '🌽', sport: '⚽',
-  cow: '🐄', coin: '🪙', down: '⬇️', town: '🏘️', ear: '👂', hair: '💇', letter: '✉️', hammer: '🔨',
-  fair: '🎡', tent: '⛺', hand: '✋', milk: '🥛', jump: '🦘', lamp: '🪔', chimp: '🐒', frog: '🐸',
-  stop: '🛑', crab: '🦀', flag: '🚩', swim: '🏊', green: '🟩', sunset: '🌅', lunchbox: '🍱',
-  twist: '🌀', desk: '🖥️',
+// ---------- dữ liệu ----------
+
+const WORD = VO.tu;
+const picOf = (w) => (WORD[w] && WORD[w].hinh) || '';
+const viOf = (w) => (WORD[w] && WORD[w].vi) || '';
+const LETTERS = VO.chu_cai; // a → z, trang vở Bộ 1
+const PAIRS = VO.am_ghep; // 23 âm ghép, trang vở Bộ 2
+const AZ = LETTERS.map((c) => c.chu);
+const letterOf = (l) => LETTERS.find((c) => c.chu === l);
+const ABC_GROUPS = [AZ.slice(0, 7), AZ.slice(7, 14), AZ.slice(14, 21), AZ.slice(21)];
+const groupTitle = (g) => g[0].toUpperCase() + ' – ' + g[g.length - 1].toUpperCase();
+
+// Âm của chữ / cặp chữ (giọng Anh–Anh) — hiện trên bảng.
+const IPA = {
+  a: 'æ', b: 'b', c: 'k', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h', i: 'ɪ', j: 'dʒ', k: 'k', l: 'l', m: 'm',
+  n: 'n', o: 'ɒ', p: 'p', q: 'kw', r: 'r', s: 's', t: 't', u: 'ʌ', v: 'v', w: 'w', x: 'ks', y: 'j', z: 'z',
+  ck: 'k', ff: 'f', ll: 'l', ss: 's', zz: 'z', qu: 'kw', ch: 'tʃ', sh: 'ʃ', th: 'θ / ð', ng: 'ŋ', ai: 'eɪ',
+  ee: 'iː', igh: 'aɪ', oa: 'əʊ', 'oo-dai': 'uː', 'oo-ngan': 'ʊ', ar: 'ɑː', or: 'ɔː', ur: 'ɜː', ow: 'aʊ',
+  oi: 'ɔɪ', ear: 'ɪə', air: 'eə', ure: 'ʊə', er: 'ə',
 };
 
-// Từ có hình cho từng chữ cái (câu "từ này bắt đầu bằng chữ nào?").
-const KEY = {
-  s: 'sun', a: 'apple', t: 'tiger', p: 'pig', i: 'insect', n: 'nose', m: 'moon', d: 'dog', g: 'goat',
-  o: 'octopus', c: 'cat', k: 'kite', e: 'egg', u: 'umbrella', r: 'rabbit', h: 'hat', b: 'ball',
-  f: 'fish', l: 'lion', j: 'juice', v: 'van', w: 'whale', x: 'fox', y: 'yo-yo', z: 'zebra', q: 'queen',
+// File âm thu sẵn (giọng Anh, buzzphonics): oo = oo dài (moon), ooo = oo ngắn (book).
+const SOUND_FILE = {
+  a: 'a', b: 'b', c: 'c', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h', i: 'i', j: 'j', k: 'c', l: 'l', m: 'm',
+  n: 'n', o: 'o', p: 'p', q: 'qu', r: 'r', s: 's', t: 't', u: 'u', v: 'v', w: 'w', x: 'x', y: 'y', z: 'z',
+  ck: 'c', ff: 'f', ll: 'l', ss: 's', zz: 'z', qu: 'qu', ch: 'ch', sh: 'sh', th: 'th', ng: 'ng', ai: 'ai',
+  ee: 'ee', igh: 'igh', oa: 'oa', oo: 'oo', 'oo-dai': 'oo', 'oo-ngan': 'ooo', ar: 'ar', or: 'or', ur: 'ur',
+  ow: 'ow', oi: 'oi', ear: 'ear', air: 'air', ure: 'ure', er: 'er',
 };
-const KEY_PIC = {
-  apple: '🍎', tiger: '🐯', insect: '🐜', nose: '👃', octopus: '🐙', kite: '🪁', egg: '🥚',
-  umbrella: '☂️', rabbit: '🐰', ball: '⚽', juice: '🧃', whale: '🐳', lion: '🦁', 'yo-yo': '🪀', zebra: '🦓', queen: '👑',
-};
-const picOf = (w) => PIC[w] || KEY_PIC[w];
+const soundOf = (g) => (SOUND_FILE[g] ? phon(SOUND_FILE[g]) : null);
+const pairLabel = (id) => (id === 'oo-dai' ? 'oo (moon)' : id === 'oo-ngan' ? 'oo (book)' : id);
 
-// Bài học: âm mới, từ đọc (mia = phần của Mia), từ khó mới, câu ngắn (kèm hình).
-const LESSONS = [
-  { n: '1', sounds: ['s', 'a', 't', 'p'], words: 'at sat pat tap sap pats', mia: 'at sat pat tap' },
-  { n: '2', sounds: ['i', 'n', 'm', 'd'], words: 'in it pin man tin sit map dad nap mat', mia: 'in it pin man map' },
-  { n: '3', sounds: ['g', 'o', 'c', 'k'], words: 'dog cat pot got kit pig kid cot', mia: 'dog cat pot pig', tricky: 'I' },
-  { n: '4', sounds: ['ck', 'e', 'u', 'r'], words: 'sun pen red duck kick rug run neck', mia: 'sun pen red duck', tricky: 'the to' },
-  { n: '5', sounds: ['h', 'b'], words: 'hat bed bug hop hen bun hug', mia: 'hat bed bug hen' },
-  { n: '6', sounds: ['f', 'ff', 'l', 'll', 'ss'], words: 'fan leg bell off doll kiss fit lot', mia: 'fan leg bell doll', tricky: 'no go' },
-  {
-    n: '7', review: [0, 5], tricky: 'into', title: 'Ôn 23 âm + cụm từ', en: 'Review: 23 sounds and phrases',
-    sentences: [['a cat on a mat', '🐱'], ['a big red bus', '🚌'], ['a pig in a pen', '🐷'], ['a hen and a bug', '🐔']],
-  },
-  { n: '8', review: [0, 6], test: true, title: 'Ôn tập giai đoạn 1', en: 'Stage 1 check' },
-  { n: '9', sounds: ['j', 'v', 'w', 'x'], words: 'jam van box wet fox web six', mia: 'jam van box fox', tricky: 'he she' },
-  { n: '10', sounds: ['y', 'z', 'zz', 'qu'], words: 'yes zip buzz quiz quack yum', mia: 'yes zip buzz', tricky: 'we me be' },
-  { n: '11', sounds: ['ch', 'sh'], words: 'chip fish ship chop shop rich dish', mia: 'chip fish ship', tricky: 'was' },
-  { n: '12', sounds: ['th', 'ng'], words: 'this ring king that thin bath sing long', mia: 'this ring king', tricky: 'you' },
-  {
-    n: '13', review: [8, 11], tricky: 'they all are', title: 'Ôn âm ghép + cụm từ', en: 'Review: sound pairs and phrases',
-    sentences: [['a fish in a dish', '🐟'], ['a king with a ring', '🤴'], ['a fox in a box', '🦊'], ['a ship on the sea', '🚢']],
-  },
-  { n: '14', review: [8, 12], test: true, tricky: 'my her', title: 'Ôn tập giai đoạn 2', en: 'Stage 2 check' },
-  { n: '15', sounds: ['ai', 'ee'], words: 'rain see tree tail feet sheep', mia: 'rain see tree sheep' },
-  { n: '16', sounds: ['igh', 'oa'], words: 'night boat light high coat goat', mia: 'night boat goat' },
-  { n: '17', sounds: ['oo'], words: 'moon zoo book look food cool', mia: 'moon zoo book' },
-  { n: '18', sounds: ['ar', 'or'], words: 'car star fork park corn sport', mia: 'car star fork' },
-  { n: '19', sounds: ['ur', 'ow', 'oi'], words: 'cow coin turn down town boil', mia: 'cow coin down' },
-  { n: '20', sounds: ['ear', 'air', 'ure', 'er'], words: 'ear hair near fair sure letter hammer', mia: 'ear hair letter' },
-  {
-    n: '21', review: [14, 19], title: 'Đọc câu ngắn', en: 'Reading short sentences',
-    sentences: [['I see a big ship.', '🚢'], ['The goat is in the boat.', '⛵'], ['The sheep is in the rain.', '🐑'], ['A king has a ring.', '💍'], ['The moon is high.', '🌕'], ['A cow is in the park.', '🐄']],
-  },
-  { n: '22', review: [14, 20], test: true, title: 'Ôn tập giai đoạn 3', en: 'Stage 3 check' },
-  { n: '23–24', sounds: [], words: 'tent hand milk jump lamp belt chimp', mia: 'tent hand milk', tricky: 'said have like so', title: 'Cụm phụ âm cuối: tent, jump', en: 'End blends: tent, jump' },
-  { n: '25–26', sounds: [], words: 'frog stop crab trip flag swim green', mia: 'frog stop crab', tricky: 'do some come were', title: 'Cụm phụ âm đầu: frog, stop', en: 'Start blends: frog, stop' },
-  { n: '27–28', sounds: [], words: 'sunset desk twist lunchbox milk tent', mia: 'sunset desk', tricky: 'there little one', title: 'Từ dài: sunset, lunchbox', en: 'Longer words: sunset, lunchbox' },
-  {
-    n: '29–31', review: [22, 24], tricky: 'when out what', title: 'Đọc câu và truyện ngắn', en: 'Reading sentences and stories',
-    sentences: [['The frog can jump.', '🐸'], ['A crab is in the sand.', '🦀'], ['Mia has a pink pony.', '🦄'], ['Dad can swim.', '🏊'], ['The chimp has a lunchbox.', '🐒'], ['I like the green flag.', '🚩']],
-  },
-  { n: '32', review: [0, 25], test: true, title: 'Kiểm tra cuối khóa', en: 'Final check' },
-];
-
-const words = (s) => (s ? s.split(' ').filter(Boolean) : []);
-const STAGE = (n) => {
-  const k = parseInt(n, 10);
-  return k <= 8 ? 1 : k <= 14 ? 2 : k <= 22 ? 3 : 4;
-};
-
-// Cộng dồn: âm, từ, từ khó đã học đến hết bài i.
-const cumulative = (i, key, level) => {
+// Tách từ thành âm để ghép: s-a-t, sh-i-p, b-oa-t (cặp chữ dài trước).
+const GRAPHEMES = ['igh', 'ear', 'air', 'ck', 'll', 'ss', 'ff', 'ch', 'sh', 'th', 'ng', 'qu', 'ai', 'ee', 'oa', 'oo', 'ar', 'or', 'ur', 'ow', 'oi', 'er'];
+const SHORT_OO = ['book', 'cook', 'foot', 'wood', 'hook', 'look'];
+export const segment = (word) => {
   const out = [];
-  for (let j = 0; j <= i; j++) {
-    const l = LESSONS[j];
-    if (key === 'sounds') out.push(...(l.sounds || []));
-    if (key === 'words') out.push(...words(level === 'mia' ? l.mia : l.words));
-    if (key === 'tricky') out.push(...words(l.tricky));
-    if (key === 'sentences') out.push(...(l.sentences || []));
+  let i = 0;
+  while (i < word.length) {
+    const g = GRAPHEMES.find((x) => word.startsWith(x, i)) || word[i];
+    out.push(g === 'oo' ? (SHORT_OO.includes(word) ? 'oo-ngan' : 'oo-dai') : g);
+    i += g.length;
   }
-  return [...new Set(out)];
+  return out;
 };
-// Mia học một nửa danh sách từ khó (từ thứ 1, 3, 5…).
-const ALL_TRICKY = cumulative(LESSONS.length - 1, 'tricky');
-const MIA_TRICKY = ALL_TRICKY.filter((_, i) => i % 2 === 0);
+const shown = (g) => (g.startsWith('oo-') ? 'oo' : g);
+const blendText = (w) => segment(w).map(shown).join(' · ');
+
+// ---------- lời hỏi (vi + en, có sẵn file giọng cho các câu cũ) ----------
+
+const ASK = {
+  hearLetter: { vi: 'Nghe tên chữ cái rồi chọn chữ đúng.', el: 'Άκου και διάλεξε το γράμμα.' },
+  hearLetterMia: { vi: 'Nghe tên chữ cái tiếng Anh rồi chạm vào chữ đúng.', el: 'Άκου το γράμμα.' },
+  upToLow: { vi: 'Chữ in hoa này, viết thường là chữ nào?', el: 'Ποιο είναι το μικρό γράμμα;' },
+  upToLowMia: { vi: 'Chữ to này giống chữ nhỏ nào?', el: 'Βρες το μικρό γράμμα.' },
+  lowToUp: { vi: 'Chữ thường này, viết in hoa là chữ nào?', el: 'Ποιο είναι το κεφαλαίο γράμμα;' },
+  hearSound: { vi: 'Nghe và chọn vần đúng.', el: 'Άκου και διάλεξε τη συλλαβή.' },
+  start: { vi: 'Từ này bắt đầu bằng chữ nào?', el: 'Με ποιο γράμμα αρχίζει;' },
+  hearWord: { vi: 'Nghe và chọn từ đúng.', el: 'Άκου και διάλεξε τη λέξη.' },
+  readPic: { vi: 'Tự đọc từ này, rồi chọn hình đúng.', el: 'Διάβασε και διάλεξε την εικόνα.' },
+  spell: { vi: 'Nghe và chọn cách viết đúng.', el: 'Ποια γράφεται σωστά;' },
+  blend: { vi: 'Ghép các âm lại, đó là từ nào? Chọn hình đúng.', el: 'Ένωσε τους ήχους.' },
+  picWord: { vi: 'Nhìn hình, chọn từ đúng.', el: 'Δες την εικόνα, διάλεξε τη λέξη.' },
+  digitWord: { vi: 'Số này viết bằng chữ tiếng Anh là gì?', el: 'Πώς γράφεται ο αριθμός;' },
+  hearDigit: { vi: 'Nghe số tiếng Anh rồi chọn số đúng.', el: 'Άκου τον αριθμό.' },
+  dayVi: { vi: 'Ngày này tiếng Việt là ngày nào?', el: 'Ποια μέρα είναι;' },
+  nextDay: { vi: 'Ngày tiếp theo là ngày nào?', el: 'Ποια μέρα ακολουθεί;' },
+  readSentence: { vi: 'Tự đọc câu này, rồi chọn hình đúng.', el: 'Διάβασε την πρόταση.' },
+};
+// Mia chỉ có giọng bé cho vài câu hỏi: câu khác thì giọng giáo viên đọc.
+const MIA_TAP = { vi: 'Nghe và chạm vào chữ đúng nhé.', el: 'Άκου και άγγιξε το γράμμα.' };
 
 // ---------- dạng câu hỏi ----------
 
-// Mia đã có giọng bé (Lovely_Girl) cho câu này; dùng lại thay cho câu chưa thu.
-const MIA_TAP = { vi: 'Nghe và chạm vào chữ đúng nhé.', el: 'Άκου και άγγιξε το γράμμα.' };
-const askFor = (mia, ask) => (mia ? MIA_TAP : ask);
+const opts = (correct, pool, n) => choicesFrom(correct, pool, n).map((c) => ({ label: c.value, correct: c.correct }));
+const withPic = (list) => list.filter((w) => picOf(w));
+// ảnh nhiễu: hình của từ khác, không trùng hình đúng
+const picChoices = (w, pool, n) => {
+  let pics = withPic(pool).filter((x) => x !== w).map(picOf).filter((p) => p !== picOf(w));
+  if (pics.length < n - 1) pics = pics.concat(Object.values(WORD).map((x) => x.hinh).filter((p) => p && p !== picOf(w)));
+  return opts(picOf(w), pics, n);
+};
 
-// Nghe từ có hình → chọn chữ cái đầu (âm đơn) hoặc cặp chữ có trong từ (âm ghép).
-const soundQ = (lessonSounds, pool, n, lessonWords, mia) => () => {
-  const singles = lessonSounds.filter((s) => s.length === 1 && s !== 'x' && KEY[s]); // fox không bắt đầu bằng x
-  const hasPairs = lessonSounds.some((s) => s.length > 1);
-  if (singles.length && (!hasPairs || Math.random() < 0.6)) {
-    const l = pick(singles);
-    const word = KEY[l];
-    const letters = pool.filter((s) => s.length === 1);
-    return {
-      sig: 'ph-start-' + l,
-      ask: { vi: 'Từ này bắt đầu bằng chữ nào?', el: 'Με ποιο γράμμα αρχίζει;' },
-      target: [en(word, true)],
-      show: { kind: 'emoji', value: picOf(word), sub: word },
-      choiceStyle: 'big',
-      choices: choicesFrom(l, letters, n).map((c) => ({ label: c.value, correct: c.correct })),
-      // Mia: nghe lại từ thay vì câu giải thích (chưa thu giọng bé cho các câu này)
-      ...(mia
-        ? { explainSay: [en(word)] }
-        : { explain: { vi: word + ' bắt đầu bằng chữ ' + l + '.', el: word + ': ' + l, en: word + ' starts with ' + l + '.' } }),
-    };
-  }
-  // âm ghép: chọn từ trong bài có đúng một cặp chữ của bài
-  const multi = lessonSounds.filter((s) => s.length > 1);
-  const options = lessonWords.filter((w) => picOf(w) && multi.filter((s) => w.includes(s)).length >= 1);
-  const w = pick(options.length ? options : lessonWords.filter((x) => multi.some((s) => x.includes(s))));
-  const right = multi.find((s) => w.includes(s));
-  const wrongPool = pool.filter((s) => s.length > 1 && !w.includes(s));
+const hearLetter = (set, pool, n, mia) => () => {
+  const l = pick(set);
   return {
-    sig: 'ph-pair-' + w,
-    ask: askFor(mia, { vi: 'Nghe và chọn vần đúng.', el: 'Άκου και διάλεξε τη συλλαβή.' }),
-    target: [en(w, true)],
-    show: picOf(w) ? { kind: 'emoji', value: picOf(w), sub: w } : { kind: 'listen' },
+    sig: 'abc-hear-' + l,
+    ask: mia ? ASK.hearLetterMia : ASK.hearLetter,
+    target: [en(l.toUpperCase(), true)],
+    show: { kind: 'listen' },
     choiceStyle: 'big',
-    choices: choicesFrom(right, wrongPool.length ? wrongPool : ['sh', 'ch', 'th', 'ng', 'ee', 'oa'], n).map((c) => ({
-      label: c.value,
-      correct: c.correct,
-    })),
-    explainSay: [en(w)],
+    choices: opts(mia ? l.toUpperCase() : l, pool.map((x) => (mia ? x.toUpperCase() : x)), n),
+  };
+};
+const upToLow = (set, pool, n, mia) => () => {
+  const l = pick(set);
+  return {
+    sig: 'abc-case-' + l,
+    ask: mia ? ASK.upToLowMia : ASK.upToLow,
+    target: [en(l.toUpperCase())],
+    show: { kind: 'big', value: l.toUpperCase() },
+    choiceStyle: 'big',
+    choices: opts(l, pool, n),
+  };
+};
+const lowToUp = (set, pool, n) => () => {
+  const l = pick(set);
+  return {
+    sig: 'abc-up-' + l,
+    ask: ASK.lowToUp,
+    target: [en(l.toUpperCase())],
+    show: { kind: 'big', value: l },
+    choiceStyle: 'big',
+    choices: opts(l.toUpperCase(), pool.map((x) => x.toUpperCase()), n),
   };
 };
 
-// Nghe âm thu sẵn (/s/, /sh/…) → chọn chữ hoặc cặp chữ.
-const hearSound = (lessonSounds, pool, n, mia) => () => {
-  const own = lessonSounds.filter((g) => SOUND_FILE[g]);
-  const g = pick(own);
-  // k/ck đọc giống c, ff giống f…: không để hai đáp án cùng một âm
+// Nghe âm thu sẵn (/s/, /sh/…) → chọn chữ hoặc cặp chữ. Không để hai đáp án cùng một âm (c/k, ck).
+const hearSound = (set, pool, n, mia) => () => {
+  const g = pick(set.filter((x) => SOUND_FILE[x]));
   const same = (x) => SOUND_FILE[x] === SOUND_FILE[g];
+  const others = pool.filter((x) => SOUND_FILE[x] && !same(x));
   return {
     sig: 'ph-snd-' + g,
-    ask: askFor(mia, { vi: 'Nghe và chọn vần đúng.', el: 'Άκου και διάλεξε τη συλλαβή.' }),
+    ask: mia ? MIA_TAP : ASK.hearSound,
     target: [soundOf(g), soundOf(g)],
     show: { kind: 'listen' },
     choiceStyle: 'big',
-    choices: choicesFrom(g, pool.filter((x) => SOUND_FILE[x] && !same(x)), n).map((c) => ({
-      label: c.value,
-      correct: c.correct,
-      say: [soundOf(c.value)],
-    })),
+    choices: choicesFrom(g, others, n).map((c) => ({ label: pairLabel(c.value), correct: c.correct, say: [soundOf(c.value)] })),
   };
 };
 
-// Nghe một từ → chọn từ viết đúng (luyện ghép âm khi đọc).
-const hearWord = (lessonWords, pool, n, mia) => () => {
-  const w = pick(lessonWords);
-  // từ nhiễu giống từ đúng nhất: cùng độ dài, cùng chữ đầu hoặc cuối
-  const close = pool.filter((x) => x !== w && (x[0] === w[0] || x.slice(-1) === w.slice(-1)));
-  const wrong = shuffle(close).concat(shuffle(pool.filter((x) => x !== w)));
+// Nghe từ có hình → chọn chữ đầu (âm đơn).
+const startLetter = (set, pool, n, mia) => () => {
+  const l = pick(set.filter((x) => x !== 'x')); // fox không bắt đầu bằng x
+  const c = letterOf(l);
+  const w = pick(withPic([c.tu_khoa, ...c.tu]).filter((x) => x[0] === l && (l !== 'c' || x !== 'car')));
   return {
-    sig: 'ph-hear-' + w,
-    ask: askFor(mia, { vi: 'Nghe và chọn từ đúng.', el: 'Άκου και διάλεξε τη λέξη.' }),
+    sig: 'ph-start-' + w,
+    ask: mia ? MIA_TAP : ASK.start,
     target: [en(w, true)],
-    show: { kind: 'listen' },
-    choiceStyle: 'text',
-    choices: choicesFrom(w, wrong, n).map((c) => ({ label: c.value, correct: c.correct })),
-  };
-};
-
-// Tự đọc từ → chọn hình (kiểm tra hiểu, không nghe trước).
-const readPic = (lessonWords, pool, n) => () => {
-  const w = pick(lessonWords.filter((x) => picOf(x)));
-  let pics = pool.filter((x) => picOf(x) && x !== w).map(picOf);
-  // đầu khóa còn ít từ có hình: lấy thêm hình bất kỳ làm đáp án nhiễu
-  if (pics.length < n - 1) pics = pics.concat(Object.values(PIC).filter((p) => p !== picOf(w)));
-  return {
-    sig: 'ph-read-' + w,
-    ask: { vi: 'Tự đọc từ này, rồi chọn hình đúng.', el: 'Διάβασε και διάλεξε την εικόνα.' },
-    target: null,
-    show: { kind: 'text', value: w },
-    choiceStyle: 'emoji',
-    choices: choicesFrom(picOf(w), pics, n).map((c) => ({ label: c.value, correct: c.correct })),
+    show: { kind: 'emoji', value: picOf(w), sub: w },
+    choiceStyle: 'big',
+    choices: opts(l, pool.filter((x) => x !== (l === 'c' ? 'k' : l === 'k' ? 'c' : '')), n),
     explainSay: [en(w)],
   };
 };
 
-// Nghe từ → chọn cách viết đúng giữa các từ sai một chữ (luyện chính tả).
+// Nhìn hình (nghe từ) → chọn cặp chữ có trong từ (âm ghép).
+const pairInWord = (set, pool, n, mia) => () => {
+  const p = pick(set);
+  const w = pick(withPic(p.tu));
+  const wrong = pool.filter((x) => !w.includes(shown(x)) && shown(x) !== shown(p.id)).map(pairLabel);
+  return {
+    sig: 'ph-pair-' + w,
+    ask: mia ? MIA_TAP : ASK.hearSound,
+    target: [en(w, true)],
+    show: { kind: 'emoji', value: picOf(w), sub: w },
+    choiceStyle: 'big',
+    choices: opts(pairLabel(p.id), wrong, n),
+    explainSay: [en(w)],
+  };
+};
+
+// Ghép âm: thấy c · a · t, nghe từng âm → chọn hình.
+const blendQ = (list, pool, n) => () => {
+  const w = pick(withPic(list));
+  return {
+    sig: 'ph-blend-' + w,
+    ask: ASK.blend,
+    target: segment(w).map(soundOf).filter(Boolean),
+    show: { kind: 'text', value: blendText(w) },
+    choiceStyle: 'emoji',
+    choices: picChoices(w, pool, n),
+    explainSay: [en(w)],
+  };
+};
+
+// Nghe một từ → chọn từ viết đúng.
+const hearWord = (list, pool, n, mia) => () => {
+  const w = pick(list);
+  const close = pool.filter((x) => x !== w && (x[0] === w[0] || x.slice(-1) === w.slice(-1)));
+  return {
+    sig: 'ph-hear-' + w,
+    ask: mia ? MIA_TAP : ASK.hearWord,
+    target: [en(w, true)],
+    show: { kind: 'listen' },
+    choiceStyle: 'text',
+    choices: opts(w, shuffle(close).concat(shuffle(pool.filter((x) => x !== w))).slice(0, 12), n),
+  };
+};
+
+// Tự đọc từ → chọn hình (không nghe trước).
+const readPic = (list, pool, n) => () => {
+  const w = pick(withPic(list));
+  return {
+    sig: 'ph-read-' + w,
+    ask: ASK.readPic,
+    target: null,
+    show: { kind: 'text', value: w },
+    choiceStyle: 'emoji',
+    choices: picChoices(w, pool, n),
+    explainSay: [en(w)],
+  };
+};
+
+// Nhìn hình → chọn từ (nghe từ khi trả lời xong).
+const picWord = (list, pool, n, mia) => () => {
+  const w = pick(withPic(list));
+  return {
+    sig: 'ph-pic-' + w,
+    ask: mia ? MIA_TAP : ASK.picWord,
+    target: mia ? [en(w, true)] : null,
+    show: { kind: 'emoji', value: picOf(w) },
+    choiceStyle: 'text',
+    choices: opts(w, pool.filter((x) => picOf(x) !== picOf(w)), n),
+    explainSay: [en(w)],
+  };
+};
+
+// Nghe từ → chọn cách viết đúng giữa các từ sai một chữ.
 const VOWELS = ['a', 'e', 'i', 'o', 'u'];
-const SPELL_EL = 'Ποια γράφεται σωστά;';
 const misspell = (w) => {
   const out = new Set();
   [...w].forEach((ch, i) => {
@@ -209,248 +237,144 @@ const misspell = (w) => {
     swaps.forEach((x) => x !== ch && out.add(w.slice(0, i) + x + w.slice(i + 1)));
   });
   out.delete(w);
+  Object.keys(WORD).forEach((x) => out.delete(x));
   return [...out];
 };
-const missing = (lessonWords, sounds, n) => () => {
-  const w = pick(lessonWords.filter((x) => x.length >= 3 && /^[a-z]+$/.test(x)));
+const spellQ = (list, n) => () => {
+  const w = pick(list.filter((x) => x.length >= 3 && /^[a-z]+$/.test(x)));
   return {
     sig: 'ph-spell-' + w,
-    ask: { vi: 'Nghe và chọn cách viết đúng.', el: SPELL_EL },
+    ask: ASK.spell,
     target: [en(w, true)],
     show: { kind: 'listen' },
     choiceStyle: 'text',
-    choices: choicesFrom(w, misspell(w), n).map((c) => ({ label: c.value, correct: c.correct })),
+    choices: opts(w, misspell(w), n),
   };
 };
 
-// Từ khó (không ghép âm được): nghe → chọn từ.
-const trickyQ = (list, pool, n, mia) => () => {
-  const w = pick(list);
+// Số: nhìn chữ số → chọn từ; nghe từ → chọn chữ số.
+const NUM_WORDS = VO.so.flatMap((s) => s.tu);
+const digitWord = (set, n) => () => {
+  const k = pick(set);
   return {
-    sig: 'ph-tricky-' + w,
-    ask: askFor(mia, { vi: 'Nghe và chọn từ đúng.', el: 'Άκου και διάλεξε τη λέξη.' }),
-    target: [en(w, true)],
-    show: { kind: 'listen' },
+    sig: 'num-w-' + k,
+    ask: ASK.digitWord,
+    target: null,
+    show: { kind: 'big', value: String(k) },
     choiceStyle: 'text',
-    choices: choicesFrom(w, pool.length > 1 ? pool : ALL_TRICKY, n).map((c) => ({ label: c.value, correct: c.correct })),
+    choices: opts(NUM_WORDS[k - 1], NUM_WORDS, n),
+    explainSay: [en(NUM_WORDS[k - 1])],
+  };
+};
+const hearDigit = (set, n, mia) => () => {
+  const k = pick(set);
+  return {
+    sig: 'num-h-' + k,
+    ask: mia ? MIA_TAP : ASK.hearDigit,
+    target: [en(NUM_WORDS[k - 1], true)],
+    show: { kind: 'listen' },
+    choiceStyle: 'big',
+    choices: opts(String(k), NUM_WORDS.map((_, i) => String(i + 1)), n),
   };
 };
 
-// Đọc câu / cụm từ → chọn hình đúng.
+// Ngày trong tuần.
+const DAYS = VO.ngay;
+const dayVi = (n) => () => {
+  const d = pick(DAYS);
+  return {
+    sig: 'day-vi-' + d,
+    ask: ASK.dayVi,
+    target: [en(d, true)],
+    show: { kind: 'text', value: d },
+    choiceStyle: 'text',
+    choices: opts(viOf(d), DAYS.map(viOf), n),
+  };
+};
+const nextDay = (n) => () => {
+  const i = Math.floor(Math.random() * 7);
+  const d = DAYS[(i + 1) % 7];
+  return {
+    sig: 'day-next-' + i,
+    ask: ASK.nextDay,
+    target: [en(DAYS[i], true)],
+    show: { kind: 'text', value: DAYS[i] + ' → ?' },
+    choiceStyle: 'text',
+    choices: opts(d, DAYS.filter((x) => x !== DAYS[i]), n),
+    explainSay: [en(DAYS[i]), en(d)],
+  };
+};
+
+// Câu: tự đọc câu → chọn hình.
+const SENT_PIC = {
+  'I can see a cat.': '🐱', 'The dog is big.': '🐕', 'My name is NAME.': '🙋', 'I like red.': '🟥',
+  'We go to school.': '🏫', 'Can a fish swim?': '🐟', 'I have a hat and a bag.': '🎩', 'Mum and Dad can sing.': '🎤',
+  'Is it hot today?': '🥵', 'The sun is up.': '🌅',
+};
+// "My name is …": tên bé đang học (bản công khai không có tên nên bỏ câu này).
+const kidName = () => {
+  try {
+    const h = window.location.hash;
+    if (/^#\/mia/.test(h)) return 'Mia';
+    if (/^#\/hoc/.test(h)) return null;
+  } catch (e) {
+    // no window in tests
+  }
+  return 'Tin Tin';
+};
+const sentencesOf = (k) =>
+  VO.cau[k]
+    .map((s) => s.replace('<tên bé>', 'NAME'))
+    .map((s) => [s, SENT_PIC[s]])
+    .filter(([s]) => !s.includes('NAME') || kidName())
+    .map(([s, p]) => [s.replace('NAME', kidName() || ''), p]);
+const PAIR_SENTENCES = PAIRS.map((p) => [p.cau, picOf(p.tu_khoa)]);
 const sentenceQ = (list, n) => () => {
   const [text, emoji] = pick(list);
-  const others = list.filter((s) => s[1] !== emoji).map((s) => s[1]).concat(['🐶', '🚗', '🌳', '🍎', '🐟']);
+  const others = PAIR_SENTENCES.map((s) => s[1]).filter((p) => p !== emoji);
   return {
     sig: 'ph-sent-' + text,
-    ask: { vi: 'Tự đọc từ này, rồi chọn hình đúng.', el: 'Διάβασε και διάλεξε την εικόνα.' },
+    ask: ASK.readSentence,
     target: null,
     show: { kind: 'text', value: text },
     choiceStyle: 'emoji',
-    choices: choicesFrom(emoji, others, n).map((c) => ({ label: c.value, correct: c.correct })),
+    choices: opts(emoji, others, n),
     explainSay: [en(text)],
   };
 };
 
-// ---------- dựng bài ----------
-
-const makeLesson = (i, level) => {
-  const l = LESSONS[i];
-  const mia = level === 'mia';
-  const n = mia ? 3 : 4;
-  const range = l.review || [i, i];
-  const lessonWords = l.review
-    ? cumulative(range[1], 'words', level).filter((w) => !cumulative(range[0] - 1, 'words', level).includes(w))
-    : words(mia ? l.mia : l.words);
-  const reviewWords = lessonWords.length ? lessonWords : cumulative(range[1], 'words', level);
-  const pool = cumulative(Math.max(i, range[1]), 'words', level);
-  const soundsSoFar = cumulative(Math.max(i, range[1]), 'sounds');
-  const lessonSounds = l.review ? cumulative(range[1], 'sounds').filter((s) => !cumulative(range[0] - 1, 'sounds').includes(s)) : l.sounds;
-  const trickySoFar = cumulative(i, 'tricky').filter((w) => !mia || MIA_TRICKY.includes(w));
-  const newTricky = words(l.tricky).filter((w) => !mia || MIA_TRICKY.includes(w));
-  const sentences = l.sentences || (l.test && STAGE(l.n) >= 3 ? cumulative(i, 'sentences') : null);
-
-  const gens = [];
-  if (lessonSounds.length) gens.push(soundQ(lessonSounds, soundsSoFar, n, reviewWords, mia));
-  if (lessonSounds.some((g) => SOUND_FILE[g])) gens.push(hearSound(lessonSounds, soundsSoFar, n, mia));
-  gens.push(hearWord(reviewWords, pool, n, mia));
-  // Mia: chưa có giọng bé cho câu "tự đọc rồi chọn hình" → phần này làm trên phiếu giấy
-  if (!mia && reviewWords.some((w) => picOf(w))) gens.push(readPic(reviewWords, pool, n));
-  if (!mia) gens.push(missing(reviewWords, soundsSoFar, n));
-  if (trickySoFar.length >= 2) gens.push(trickyQ(newTricky.length ? newTricky : trickySoFar, trickySoFar, n, mia));
-  if (!mia && sentences && sentences.length >= 3) gens.push(sentenceQ(sentences, n));
-  if (mia) gens.push(hearWord(reviewWords, pool, n, mia));
-  return () => build(10, gens);
-};
-
-const lessonTitle = (l) => {
-  if (l.title) return { vi: 'Bài ' + l.n + ': ' + l.title, el: 'Μάθημα ' + l.n, en: 'Lesson ' + l.n + ': ' + l.en };
+// Từ nhớ mặt chữ: nghe → chọn từ.
+const TRICKY = VO.tu_nho_mat_chu;
+const TRICKY_PAGES = [TRICKY.slice(0, 12), TRICKY.slice(12, 23), TRICKY.slice(23, 34), TRICKY.slice(34)];
+const trickyQ = (list, pool, n, mia) => () => {
+  const w = pick(list);
   return {
-    vi: 'Bài ' + l.n + ': âm ' + l.sounds.join(' '),
-    el: 'Μάθημα ' + l.n + ': ' + l.sounds.join(' '),
-    en: 'Lesson ' + l.n + ': sounds ' + l.sounds.join(' '),
-  };
-};
-
-const UNITS = [
-  { title: { vi: 'Giai đoạn 1 · Âm đơn', el: 'Στάδιο 1 · Ήχοι', en: 'Stage 1 · Single sounds' }, from: 0, to: 7 },
-  { title: { vi: 'Giai đoạn 2 · Âm ghép', el: 'Στάδιο 2 · Ζευγάρια', en: 'Stage 2 · Sound pairs' }, from: 8, to: 13 },
-  { title: { vi: 'Giai đoạn 3 · Nguyên âm dài', el: 'Στάδιο 3 · Μακριά φωνήεντα', en: 'Stage 3 · Long vowels' }, from: 14, to: 21 },
-  { title: { vi: 'Giai đoạn 4 · Cụm phụ âm, đọc truyện', el: 'Στάδιο 4 · Ανάγνωση', en: 'Stage 4 · Blends and stories' }, from: 22, to: 26 },
-];
-
-// prefix: 'en-ph' cho Tin Tin và bản công khai, 'men-ph' cho Mia (tiến độ riêng).
-export const phonicsUnits = (level, prefix) =>
-  UNITS.map((u) => ({
-    title: u.title,
-    lessons: LESSONS.slice(u.from, u.to + 1).map((l, k) => ({
-      id: prefix + '-' + l.n.replace('–', '-'),
-      title: lessonTitle(l),
-      make: makeLesson(u.from + k, level),
-      teach: () => lessonSlides(u.from + k, level),
-      sheet: 'worksheets/ph-' + l.n.replace('–', '-') + '.pdf',
-    })),
-  }));
-
-export const PHONICS_LESSON_COUNT = LESSONS.length;
-
-// ---------- Bảng chữ cái (học trước phần ghép âm, 23/11/2026) ----------
-const AZ = 'abcdefghijklmnopqrstuvwxyz'.split('');
-const ABC_GROUPS = [AZ.slice(0, 7), AZ.slice(7, 14), AZ.slice(14, 21), AZ.slice(21)];
-
-// Tin Tin: nghe tên chữ → chọn chữ; chữ hoa ↔ chữ thường (câu đã thu giọng sẵn)
-const hearLetter = (set, pool, n, mia) => () => {
-  const l = pick(set);
-  const shown = mia ? l.toUpperCase() : l;
-  return {
-    sig: 'abc-hear-' + l,
-    ask: mia
-      ? { vi: 'Nghe tên chữ cái tiếng Anh rồi chạm vào chữ đúng.', el: 'Άκου το γράμμα.' }
-      : { vi: 'Nghe tên chữ cái rồi chọn chữ đúng.', el: 'Άκου και διάλεξε το γράμμα.' },
-    target: [en(l.toUpperCase(), true)],
+    sig: 'ph-tricky-' + w,
+    ask: mia ? MIA_TAP : ASK.hearWord,
+    target: [en(w, true)],
     show: { kind: 'listen' },
-    choiceStyle: 'big',
-    choices: choicesFrom(shown, pool.map((x) => (mia ? x.toUpperCase() : x)), n).map((c) => ({
-      label: c.value,
-      correct: c.correct,
-    })),
-  };
-};
-const upToLow = (set, pool, n, mia) => () => {
-  const l = pick(set);
-  return {
-    sig: 'abc-case-' + l,
-    ask: mia
-      ? { vi: 'Chữ to này giống chữ nhỏ nào?', el: 'Βρες το μικρό γράμμα.' }
-      : { vi: 'Chữ in hoa này, viết thường là chữ nào?', el: 'Ποιο είναι το μικρό γράμμα;' },
-    target: [en(l.toUpperCase())],
-    show: { kind: 'big', value: l.toUpperCase() },
-    choiceStyle: 'big',
-    choices: choicesFrom(l, pool, n).map((c) => ({ label: c.value, correct: c.correct })),
-  };
-};
-const lowToUp = (set, pool, n) => () => {
-  const l = pick(set);
-  return {
-    sig: 'abc-up-' + l,
-    ask: { vi: 'Chữ thường này, viết in hoa là chữ nào?', el: 'Ποιο είναι το κεφαλαίο γράμμα;' },
-    target: [en(l.toUpperCase())],
-    show: { kind: 'big', value: l },
-    choiceStyle: 'big',
-    choices: choicesFrom(l.toUpperCase(), pool.map((x) => x.toUpperCase()), n).map((c) => ({
-      label: c.value,
-      correct: c.correct,
-    })),
+    choiceStyle: 'text',
+    choices: opts(w, pool, n),
   };
 };
 
-export const alphabetUnit = (level, prefix) => {
-  const mia = level === 'mia';
-  const n = mia ? 3 : 4;
-  const gens = (set, pool) =>
-    mia ? [hearLetter(set, pool, n, true), upToLow(set, pool, n, true)] : [hearLetter(set, pool, n), upToLow(set, pool, n), lowToUp(set, pool, n)];
-  const title = (g) => g[0].toUpperCase() + ' – ' + g[g.length - 1].toUpperCase();
-  return {
-    title: { vi: 'Bảng chữ cái', el: 'Αλφάβητο', en: 'The alphabet' },
-    lessons: [
-      ...ABC_GROUPS.map((g, i) => ({
-        id: prefix + '-abc' + (i + 1),
-        title: { vi: 'Chữ ' + title(g), el: title(g), en: 'Letters ' + title(g) },
-        make: () => build(10, gens(g, g)),
-        teach: () => alphabetSlides(g),
-        sheet: 'worksheets/ph-abc' + (i + 1) + '.pdf',
-      })),
-      {
-        id: prefix + '-abc-all',
-        title: { vi: 'Ôn cả bảng chữ cái', el: 'Όλο το αλφάβητο', en: 'The whole alphabet' },
-        sheet: 'worksheets/ph-abc-all.pdf',
-        make: () => build(10, gens(AZ, AZ)),
-      },
-    ],
-  };
-};
-
-// ---------- Bài giảng trước phần chơi (23/11/2026) ----------
-// Ba hoặc mẹ đứng cạnh bảng, đọc chữ, âm, từ mẫu có hình và nghĩa tiếng Việt; bé bấm Tiếp.
-
-const VI_MEAN = {
-  sun: 'mặt trời', apple: 'quả táo', tiger: 'con hổ', pig: 'con heo', insect: 'côn trùng', nose: 'cái mũi',
-  moon: 'mặt trăng', dog: 'con chó', goat: 'con dê', octopus: 'bạch tuộc', cat: 'con mèo', kite: 'con diều',
-  egg: 'quả trứng', umbrella: 'cái ô', rabbit: 'con thỏ', hat: 'cái mũ', ball: 'quả bóng', fish: 'con cá',
-  lion: 'sư tử', juice: 'nước ép', van: 'xe tải nhỏ', whale: 'cá voi', fox: 'con cáo', 'yo-yo': 'cái yo-yo',
-  zebra: 'ngựa vằn', queen: 'nữ hoàng', tap: 'vòi nước', pin: 'đinh ghim', man: 'người đàn ông', map: 'bản đồ',
-  dad: 'ba', kid: 'em bé', pen: 'cây bút', red: 'màu đỏ', duck: 'con vịt', run: 'chạy', kick: 'đá',
-  bed: 'cái giường', bug: 'con bọ', hen: 'con gà mái', bun: 'bánh mì tròn', hug: 'ôm', fan: 'cái quạt',
-  leg: 'cái chân', bell: 'cái chuông', doll: 'búp bê', kiss: 'hôn', jam: 'mứt', box: 'cái hộp', web: 'mạng nhện',
-  six: 'số sáu', zip: 'khóa kéo', buzz: 'tiếng vo ve', quack: 'tiếng vịt kêu', yum: 'ngon quá', chip: 'khoai tây chiên',
-  ship: 'con tàu', shop: 'cửa hàng', dish: 'cái đĩa', ring: 'chiếc nhẫn', king: 'nhà vua', bath: 'bồn tắm',
-  sing: 'hát', rain: 'mưa', tree: 'cái cây', feet: 'bàn chân', sheep: 'con cừu', see: 'nhìn thấy', night: 'ban đêm',
-  boat: 'con thuyền', light: 'bóng đèn', coat: 'áo khoác', zoo: 'sở thú', book: 'quyển sách', food: 'đồ ăn',
-  cool: 'ngầu', car: 'xe hơi', star: 'ngôi sao', fork: 'cái nĩa', park: 'công viên', corn: 'bắp ngô', sport: 'thể thao',
-  cow: 'con bò', coin: 'đồng xu', down: 'xuống', town: 'thị trấn', ear: 'cái tai', hair: 'mái tóc', letter: 'lá thư',
-  hammer: 'cái búa', fair: 'hội chợ', tent: 'cái lều', hand: 'bàn tay', milk: 'sữa', jump: 'nhảy', lamp: 'cái đèn',
-  chimp: 'con tinh tinh', frog: 'con ếch', stop: 'dừng lại', crab: 'con cua', flag: 'lá cờ', swim: 'bơi',
-  green: 'màu xanh lá', sunset: 'hoàng hôn', lunchbox: 'hộp cơm', twist: 'xoắn', desk: 'cái bàn', sat: 'đã ngồi',
-  at: 'ở', in: 'trong', it: 'nó', pot: 'cái nồi', this: 'cái này', yes: 'vâng', chop: 'chặt', rich: 'giàu',
-  that: 'cái kia', thin: 'gầy', long: 'dài', tail: 'cái đuôi', high: 'cao', look: 'nhìn', turn: 'quay',
-  boil: 'đun sôi', near: 'gần', sure: 'chắc chắn', belt: 'thắt lưng', trip: 'chuyến đi', wet: 'ướt',
-  quiz: 'câu đố', got: 'đã có', kit: 'bộ đồ nghề', cot: 'giường cũi', rug: 'tấm thảm', neck: 'cái cổ',
-  hop: 'nhảy lò cò', off: 'tắt', fit: 'vừa vặn', lot: 'nhiều', mat: 'tấm thảm', tin: 'cái lon', sit: 'ngồi',
-  nap: 'ngủ trưa', pat: 'vỗ nhẹ', sap: 'nhựa cây', pats: 'vỗ nhẹ',
-};
-
-// Âm của chữ (giọng Anh–Anh) — hiện trên bảng.
-const IPA = {
-  a: 'æ', b: 'b', c: 'k', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h', i: 'ɪ', j: 'dʒ', k: 'k', l: 'l', m: 'm',
-  n: 'n', o: 'ɒ', p: 'p', q: 'kw', r: 'r', s: 's', t: 't', u: 'ʌ', v: 'v', w: 'w', x: 'ks', y: 'j', z: 'z',
-  ck: 'k', ff: 'f', ll: 'l', ss: 's', zz: 'z', qu: 'kw', ch: 'tʃ', sh: 'ʃ', th: 'θ / ð', ng: 'ŋ', ai: 'eɪ',
-  ee: 'iː', igh: 'aɪ', oa: 'əʊ', oo: 'uː / ʊ', ar: 'ɑː', or: 'ɔː', ur: 'ɜː', ow: 'aʊ', oi: 'ɔɪ', ear: 'ɪə',
-  air: 'eə', ure: 'ʊə', er: 'ə',
-};
-
-// File âm thu sẵn cho từng chữ / cặp chữ (giọng Anh, buzzphonics).
-const SOUND_FILE = {
-  a: 'a', b: 'b', c: 'c', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h', i: 'i', j: 'j', k: 'c', l: 'l', m: 'm',
-  n: 'n', o: 'o', p: 'p', q: 'qu', r: 'r', s: 's', t: 't', u: 'u', v: 'v', w: 'w', x: 'x', y: 'y', z: 'z',
-  ck: 'c', ff: 'f', ll: 'l', ss: 's', zz: 'z', qu: 'qu', ch: 'ch', sh: 'sh', th: 'th', ng: 'ng', ai: 'ai',
-  ee: 'ee', igh: 'igh', oa: 'oa', oo: 'oo', ar: 'ar', or: 'or', ur: 'ur', ow: 'ow', oi: 'oi', ear: 'ear',
-  air: 'air', ure: 'ure', er: 'er',
-};
-const soundOf = (g) => (SOUND_FILE[g] ? phon(SOUND_FILE[g]) : null);
+// ---------- bài giảng (ba/mẹ dạy trên bảng) ----------
 
 const slide = (o) => {
   const parts = [];
   if (o.letterName) parts.push(en(o.letterName, true));
-  // âm thật của chữ: đọc 2 lần
   if (o.sound && soundOf(o.sound)) parts.push(soundOf(o.sound), soundOf(o.sound));
+  if (o.blend) o.blend.forEach((g) => soundOf(g) && parts.push(soundOf(g)));
   (o.words || []).forEach((w) => {
     parts.push(en(w, true));
-    if (VI_MEAN[w]) parts.push(vi(VI_MEAN[w]));
+    if (viOf(w)) parts.push(vi(viOf(w)));
   });
   if (o.sentence) parts.push(en(o.sentence, true));
+  (o.extra || []).forEach((p) => parts.push(p));
   return {
     big: o.big,
     ipa: o.ipa ? '/' + o.ipa + '/' : '',
-    words: (o.words || []).map((w) => ({ word: w, pic: picOf(w) || '', vi: VI_MEAN[w] || '' })),
+    words: (o.words || []).map((w) => ({ word: w, pic: picOf(w), vi: viOf(w) })),
     sentence: o.sentence || '',
     pic: o.pic || '',
     note: o.note || null,
@@ -458,70 +382,343 @@ const slide = (o) => {
   };
 };
 
-// Bảng chữ cái: mỗi chữ một trang — chữ thường + chữ hoa, âm, một từ có hình.
-const alphabetSlides = (set) =>
-  set.map((l) => slide({ big: l + '  ' + l.toUpperCase(), ipa: IPA[l], letterName: l.toUpperCase(), sound: l, words: [KEY[l]] }));
+// ---------- các chặng ----------
+// Mỗi bài: id (cố định, dùng cho tiến độ), tên, sinh câu hỏi, bài giảng, trang vở (nếu có).
 
-// Bài ghép âm: mỗi âm mới một trang (2 từ mẫu), rồi từ khó, rồi câu.
-const lessonSlides = (i, level) => {
-  const l = LESSONS[i];
+const wordsOfLetter = (l, mia) => {
+  const c = letterOf(l);
+  const list = [...new Set([c.tu_khoa, ...c.tu])];
+  return mia ? list.slice(0, 3) : list;
+};
+const wordsOfPair = (p, mia) => (mia ? p.tu.slice(0, 3) : p.tu);
+
+// Chặng 3: từ để ghép âm, theo những âm đã học.
+const BLEND = [
+  { id: 'gh1', vi: 'Ghép âm với a, e', en: 'Blending with a and e', words: 'cat hat map bag bat bed cap dad hen pen ten red jet net leg web van pan rat tap' },
+  { id: 'gh2', vi: 'Ghép âm với i, o, u', en: 'Blending with i, o and u', words: 'pig bin six lip kid zip dog log fox box hut bug bus mug nut cup sun mum up' },
+  { id: 'gh3', vi: 'Ghép âm: ck, ll, ss, ff, ng', en: 'Blending: ck, ll, ss, ff, ng', words: 'duck sock lock bell doll hill kiss dress cliff king ring sing quiz' },
+  { id: 'gh4', vi: 'Ghép âm: ch, sh, th', en: 'Blending: ch, sh, th', words: 'chick chips chess fish ship shell bath sheep teeth' },
+  { id: 'gh5', vi: 'Ghép âm: vần dài', en: 'Blending: long vowels', words: 'rain train snail tree bee feet light night boat goat coat moon spoon zoo book cook foot car star park fork corn' },
+  { id: 'gh6', vi: 'Ghép âm: ur, ow, oi, ear, air, er', en: 'Blending: ur, ow, oi, ear, air, er', words: 'purse nurse hurt cow owl town crown coin oil ear hear hair fair letter hammer' },
+  { id: 'gh7', vi: 'Ghép âm: cụm phụ âm', en: 'Blending: consonant clusters', words: 'frog drum gift hand tent grass glass clock dress spring storm star' },
+];
+const words = (s) => s.split(' ').filter(Boolean);
+
+const PAIR_GROUPS = [
+  ['ck', 'll', 'ss', 'ff'],
+  ['ch', 'sh', 'th', 'ng', 'qu'],
+  ['ai', 'ee', 'igh', 'oa'],
+  ['oo-dai', 'oo-ngan', 'ar', 'or'],
+  ['ur', 'ow', 'oi'],
+  ['ear', 'air', 'er'],
+].map((ids) => ids.map((id) => PAIRS.find((p) => p.id === id)));
+
+// Trang vở cho từng bài: Bộ 1 trang 1–26 = a–z; Bộ 2 trang 1–23 = âm ghép, 24–25 số, 26 ngày, 27–30 từ nhớ, 31–32 câu.
+const vo = (bo, pages) => ({ bo, pages });
+
+const buildStages = (level) => {
   const mia = level === 'mia';
-  const ws = words(mia ? l.mia : l.words);
-  const out = [];
-  (l.sounds || []).forEach((snd) => {
-    const pickEx = (list) => list.filter((w) => w.includes(snd)).sort((a, b) => !!picOf(b) - !!picOf(a)).slice(0, 2);
-    let ex = pickEx(ws);
-    if (!ex.length) ex = pickEx(words(l.words)); // Mia's short list may not have this sound
-    if (!ex.length && KEY[snd]) ex = [KEY[snd]];
-    out.push(slide({ big: snd, ipa: IPA[snd], sound: snd, words: ex }));
-  });
-  if (!(l.sounds || []).length && ws.length) {
-    // cụm phụ âm, từ dài: từng cặp từ mẫu
-    for (let k = 0; k < Math.min(ws.length, 6); k += 2) out.push(slide({ big: ws[k], words: ws.slice(k, k + 2) }));
-  }
-  const tricky = words(l.tricky).filter((w) => !mia || MIA_TRICKY.includes(w));
-  if (tricky.length)
-    out.push({
-      big: tricky.join('  '),
-      ipa: '',
-      words: [],
-      sentence: '',
-      pic: '⭐',
-      note: { vi: 'Từ khó: không ghép âm được, nhìn và nhớ cả từ.', en: 'Tricky words: look and remember the whole word.' },
-      say: tricky.map((w) => en(w, true)),
+  const n = mia ? 3 : 4;
+  const allLetterWords = AZ.flatMap((l) => wordsOfLetter(l, mia));
+  const allPairWords = PAIRS.flatMap((p) => wordsOfPair(p, mia));
+  const allBlend = BLEND.flatMap((b) => words(b.words));
+  const PAIR_IDS = PAIRS.map((p) => p.id);
+
+  const abc = (set, pool) =>
+    mia ? [hearLetter(set, pool, n, true), upToLow(set, pool, n, true)] : [hearLetter(set, pool, n), upToLow(set, pool, n), lowToUp(set, pool, n)];
+  const abcSlides = (set) =>
+    set.map((l) => {
+      const c = letterOf(l);
+      return slide({ big: l + '  ' + l.toUpperCase(), ipa: IPA[l], letterName: l.toUpperCase(), sound: l, words: [c.tu_khoa] });
     });
-  (mia ? [] : l.sentences || []).slice(0, 4).forEach(([text, emoji]) => out.push(slide({ big: '', sentence: text, pic: emoji })));
+
+  const stage1 = {
+    title: { vi: 'Chặng 1 · Bảng chữ cái', el: 'Αλφάβητο', en: 'Stage 1 · The alphabet' },
+    lessons: [
+      ...ABC_GROUPS.map((g, i) => ({
+        id: 'abc' + (i + 1),
+        title: { vi: 'Chữ ' + groupTitle(g), el: groupTitle(g), en: 'Letters ' + groupTitle(g) },
+        make: () => build(10, abc(g, g)),
+        teach: () => abcSlides(g),
+        vo: vo(1, g.map((l) => AZ.indexOf(l) + 1)),
+      })),
+      { id: 'abc-all', title: { vi: 'Ôn cả bảng chữ cái', el: 'Όλο το αλφάβητο', en: 'The whole alphabet' }, make: () => build(10, abc(AZ, AZ)) },
+    ],
+  };
+
+  const letterSoundSlides = (g) =>
+    g.map((l) => {
+      const ws = wordsOfLetter(l, mia).filter((w) => w[0] === l).slice(0, 2);
+      return slide({ big: l, ipa: IPA[l], sound: l, words: ws.length ? ws : [letterOf(l).tu_khoa] });
+    });
+  const pairSlides = (group) =>
+    group.map((p) =>
+      slide({
+        big: shown(p.id),
+        ipa: IPA[p.id],
+        sound: p.id,
+        words: wordsOfPair(p, mia).slice(0, mia ? 2 : 3),
+        note: { vi: p.goi_y_vi + '.', en: 'Say the sound, then read the words.' },
+      })
+    );
+  const stage2 = {
+    title: { vi: 'Chặng 2 · Phiên âm', el: 'Ήχοι', en: 'Stage 2 · Letter sounds' },
+    lessons: [
+      ...ABC_GROUPS.map((g, i) => ({
+        id: 'am' + (i + 1),
+        title: { vi: 'Âm của chữ ' + groupTitle(g), el: 'Ήχοι ' + groupTitle(g), en: 'Sounds ' + groupTitle(g) },
+        make: () => build(10, [hearSound(g, g, n, mia), startLetter(g, AZ, n, mia)]),
+        teach: () => letterSoundSlides(g),
+      })),
+      ...PAIR_GROUPS.map((group, i) => {
+        const ids = group.map((p) => p.id);
+        const label = ids.map(shown).filter((x, k, a) => a.indexOf(x) === k).join(', ');
+        return {
+          id: 'ag' + (i + 1),
+          title: { vi: 'Âm ghép: ' + label, el: 'Ζευγάρια: ' + label, en: 'Sound pairs: ' + label },
+          make: () => build(10, [hearSound(ids, PAIR_IDS, n, mia), pairInWord(group, PAIR_IDS, n, mia)]),
+          teach: () => pairSlides(group),
+          vo: vo(2, group.map((p) => p.vo.trang)),
+        };
+      }),
+      {
+        id: 'am-kt',
+        test: true,
+        title: { vi: 'Kiểm tra chặng 2: các âm', el: 'Έλεγχος ήχων', en: 'Stage 2 check: sounds' },
+        make: () => build(10, [hearSound(AZ, AZ, n, mia), hearSound(PAIR_IDS, PAIR_IDS, n, mia), startLetter(AZ, AZ, n, mia), pairInWord(PAIRS, PAIR_IDS, n, mia)]),
+      },
+    ],
+  };
+
+  const blendSlides = (ws) =>
+    ws.slice(0, mia ? 4 : 6).map((w) => slide({ big: blendText(w), blend: segment(w), words: [w] }));
+  const blendGens = (ws, pool) => {
+    const g = [blendQ(ws, pool, n), hearWord(ws, pool, n, mia)];
+    if (!mia) g.push(readPic(ws, pool, n), spellQ(ws, n));
+    return g;
+  };
+  const stage3 = {
+    title: { vi: 'Chặng 3 · Ghép âm', el: 'Ένωση ήχων', en: 'Stage 3 · Blending' },
+    lessons: [
+      ...BLEND.map((b) => {
+        const all = words(b.words);
+        const ws = mia ? all.filter((_, k) => k % 2 === 0) : all;
+        return {
+          id: b.id,
+          title: { vi: b.vi, el: b.en, en: b.en },
+          make: () => build(10, blendGens(ws, ws)),
+          teach: () => blendSlides(ws),
+        };
+      }),
+      { id: 'gh-kt', test: true, title: { vi: 'Kiểm tra chặng 3: ghép âm', el: 'Έλεγχος', en: 'Stage 3 check: blending' }, make: () => build(10, blendGens(allBlend, allBlend)) },
+    ],
+  };
+
+  const vocabGens = (ws, pool) => {
+    const g = [picWord(ws, pool, n, mia), hearWord(ws, pool, n, mia)];
+    if (!mia) g.push(readPic(ws, pool, n));
+    return g;
+  };
+  const letterVocabSlides = (g) => g.map((l) => slide({ big: l + '  ' + l.toUpperCase(), words: wordsOfLetter(l, mia).slice(0, mia ? 3 : 4) }));
+  const pairVocabSlides = (ps) => ps.map((p) => slide({ big: shown(p.id), words: wordsOfPair(p, mia).slice(0, mia ? 3 : 4), sentence: mia ? '' : p.cau }));
+  const half = Math.ceil(PAIRS.length / 2);
+  const numSet = (k) => (k === 0 ? [1, 2, 3, 4, 5] : [6, 7, 8, 9, 10]);
+  const numGens = (set) => (mia ? [hearDigit(set, n, true), digitWord(set, n)] : [digitWord(set, n), hearDigit(set, n), digitWord(set.map((x) => x), n)]);
+  const stage4 = {
+    title: { vi: 'Chặng 4 · Từ vựng và đọc', el: 'Λεξιλόγιο και ανάγνωση', en: 'Stage 4 · Words and reading' },
+    lessons: [
+      ...ABC_GROUPS.map((g, i) => {
+        const ws = g.flatMap((l) => wordsOfLetter(l, mia));
+        return {
+          id: 'tv' + (i + 1),
+          title: { vi: 'Từ vựng chữ ' + groupTitle(g), el: 'Λέξεις ' + groupTitle(g), en: 'Words ' + groupTitle(g) },
+          make: () => build(10, vocabGens(ws, ws)),
+          teach: () => letterVocabSlides(g),
+        };
+      }),
+      ...[PAIRS.slice(0, half), PAIRS.slice(half)].map((ps, i) => {
+        const ws = [...new Set(ps.flatMap((p) => wordsOfPair(p, mia)))];
+        const sent = ps.map((p) => [p.cau, picOf(p.tu_khoa)]);
+        return {
+          id: 'tv-ag' + (i + 1),
+          title: { vi: 'Từ vựng âm ghép ' + (i + 1) + '/2', el: 'Λέξεις ' + (i + 1), en: 'Sound pair words ' + (i + 1) + '/2' },
+          make: () => build(10, mia ? vocabGens(ws, ws) : [...vocabGens(ws, ws), sentenceQ(sent, n)]),
+          teach: () => pairVocabSlides(ps),
+        };
+      }),
+      ...[0, 1].map((k) => ({
+        id: 'so' + (k + 1),
+        title: { vi: 'Số đếm ' + (k ? '6 – 10' : '1 – 5'), el: 'Αριθμοί ' + (k ? '6–10' : '1–5'), en: 'Numbers ' + (k ? '6 – 10' : '1 – 5') },
+        make: () => build(10, numGens(numSet(k))),
+        teach: () => numSet(k).map((d) => slide({ big: String(d), words: [NUM_WORDS[d - 1]] })),
+        vo: vo(2, [24 + k]),
+      })),
+      {
+        id: 'ngay',
+        title: { vi: 'Các ngày trong tuần', el: 'Οι μέρες', en: 'Days of the week' },
+        make: () => build(10, mia ? [hearWord(DAYS, DAYS, n, true)] : [dayVi(n), nextDay(n), hearWord(DAYS, DAYS, n)]),
+        teach: () => [
+          ...DAYS.map((d) => slide({ big: d, words: [], extra: [en(d, true), vi(viOf(d))], note: { vi: d + ' là ' + viOf(d) + '.', en: d } })),
+          slide({ big: '', sentence: 'Today is Monday.', pic: '📅' }),
+        ],
+        vo: vo(2, [26]),
+      },
+      ...TRICKY_PAGES.map((page, k) => {
+        const ws = mia ? page.filter((_, j) => j % 2 === 0) : page;
+        return {
+          id: 'nho' + (k + 1),
+          title: { vi: 'Từ nhớ mặt chữ ' + (k + 1) + '/4', el: 'Λέξεις ' + (k + 1) + '/4', en: 'Tricky words ' + (k + 1) + '/4' },
+          make: () => build(10, [trickyQ(ws, ws, n, mia), spellQ(ws.filter((w) => w.length >= 3), n)].slice(0, mia || ws.filter((w) => w.length >= 3).length < 2 ? 1 : 2)),
+          teach: () => [
+            {
+              big: ws.slice(0, 6).join('  '),
+              ipa: '',
+              words: [],
+              sentence: '',
+              pic: '⭐',
+              note: { vi: 'Từ khó: không ghép âm được, nhìn và nhớ cả từ.', en: 'Tricky words: look and remember the whole word.' },
+              say: ws.slice(0, 6).map((w) => en(w, true)),
+            },
+            ...(ws.length > 6
+              ? [{ big: ws.slice(6).join('  '), ipa: '', words: [], sentence: '', pic: '⭐', note: null, say: ws.slice(6).map((w) => en(w, true)) }]
+              : []),
+          ],
+          vo: vo(2, [27 + k]),
+        };
+      }),
+      ...[0, 1].map((k) => ({
+        id: 'cau' + (k + 1),
+        title: { vi: 'Đọc câu ' + (k + 1) + '/2', el: 'Προτάσεις ' + (k + 1), en: 'Reading sentences ' + (k + 1) + '/2' },
+        make: () => build(10, [sentenceQ(sentencesOf(k), n)]),
+        teach: () => sentencesOf(k).map(([s, p]) => slide({ big: '', sentence: s, pic: p })),
+        vo: vo(2, [31 + k]),
+      })),
+      {
+        id: 'cuoi-khoa',
+        test: true,
+        title: { vi: 'Kiểm tra cuối khóa', el: 'Τελικός έλεγχος', en: 'Final check' },
+        make: () =>
+          build(10, [
+            ...vocabGens(allLetterWords, allLetterWords),
+            ...vocabGens(allPairWords, allPairWords).slice(0, 1),
+            trickyQ(TRICKY, TRICKY, n, mia),
+            ...(mia ? [] : [sentenceQ(sentencesOf(0).concat(sentencesOf(1)), n)]),
+          ]),
+      },
+    ],
+  };
+  return [stage1, stage2, stage3, stage4];
+};
+
+// ---------- trang vở in ----------
+// Tin Tin và Mia: trang vở in riêng (có tên, ảnh bé) ở worksheets/vo/<bé>/<bài>.pdf.
+// Bản công khai: phiếu chung không tên ở worksheets/<bài>.pdf (scripts/worksheets.py).
+export const worksheetKey = (lessonId) => lessonId.replace(/^m?en-/, '');
+
+// prefix: 'en-ph' cho Tin Tin và bản công khai, 'men-ph' cho Mia (tiến độ riêng).
+export const englishUnits = (level, prefix) =>
+  buildStages(level).map((u) => ({
+    title: u.title,
+    lessons: u.lessons.map((l) => {
+      const key = 'ph-' + l.id;
+      const out = { id: prefix + '-' + l.id, title: l.title, make: l.make };
+      if (l.teach) out.teach = l.teach;
+      if (l.vo) {
+        out.sheet =
+          level === 'mia'
+            ? { mia: 'worksheets/vo/mia/' + key + '.pdf' }
+            : { tintin: 'worksheets/vo/tintin/' + key + '.pdf', hoc: 'worksheets/' + key + '.pdf' };
+        out.vo = l.vo;
+      }
+      return out;
+    }),
+  }));
+// Trang in của bài cho hồ sơ đang học (tintin, mia, hoc).
+export const sheetFor = (lesson, profileId) => {
+  const s = lesson && lesson.sheet;
+  if (!s) return null;
+  if (typeof s === 'string') return s;
+  return s[profileId] || s.hoc || s.tintin || s.mia || null;
+};
+
+export const PHONICS_LESSON_COUNT = buildStages('tin').reduce((k, u) => k + u.lessons.length, 0);
+
+// Dữ liệu cho script tách trang vở + phiếu chung (scripts/make-worksheets.mjs).
+export const worksheetSpecs = () => {
+  const out = [];
+  for (const level of ['tin', 'mia']) {
+    buildStages(level).forEach((u) =>
+      u.lessons
+        .filter((l) => l.vo)
+        .forEach((l) => {
+          const slides = l.teach ? l.teach() : [];
+          const ws = [...new Set(slides.flatMap((s) => s.words.map((w) => w.word)))];
+          const tricky = l.id.startsWith('nho') ? TRICKY_PAGES[Number(l.id.slice(3)) - 1] : [];
+          const letters = l.id.startsWith('abc') ? ABC_GROUPS[Number(l.id.slice(3)) - 1] : [];
+          const isDays = l.id === 'ngay';
+          const list = tricky.length ? tricky : isDays ? DAYS : ws;
+          out.push({
+            key: 'ph-' + l.id,
+            level,
+            vo: l.vo,
+            // phiếu chung cho bản công khai (scripts/worksheets.py)
+            kind: letters.length ? 'letters' : 'words',
+            title: l.title.vi,
+            letters,
+            words: letters.length ? letters.map((x) => letterOf(x).tu_khoa) : list,
+            vi: letters.length
+              ? letters.map((x) => viOf(letterOf(x).tu_khoa))
+              : Object.fromEntries(list.map((w) => [w, viOf(w)])),
+            tin: list,
+            mia: list.slice(0, 2),
+            sounds: l.id.startsWith('ag') ? slides.map((s) => s.big) : [],
+            tricky: [],
+            sentences: slides.map((s) => s.sentence).filter(Boolean),
+          });
+        })
+    );
+  }
   return out;
 };
 
-export const alphabetTeach = (g) => () => alphabetSlides(g);
-export const phonicsTeach = (i, level) => () => lessonSlides(i, level);
-
-// ---------- Bài viết in theo từng bài (23/11/2026) ----------
-// Dữ liệu cho phiếu in: chữ để tập viết, từ (của Mia và của Tin), từ khó, câu. Script
-// scripts/make-worksheets.mjs xuất ra JSON, scripts/worksheets.py vẽ PDF vào public/worksheets/.
-export const worksheetKey = (lessonId) => lessonId.replace(/^m?en-/, '');
-export const worksheetSpecs = () => {
-  const out = [];
-  ABC_GROUPS.forEach((g, i) => out.push({ key: 'ph-abc' + (i + 1), kind: 'letters', title: 'Chữ ' + g[0].toUpperCase() + ' – ' + g[g.length - 1].toUpperCase(), letters: g, words: g.map((l) => KEY[l]), vi: g.map((l) => VI_MEAN[KEY[l]] || '') }));
-  out.push({ key: 'ph-abc-all', kind: 'letters', title: 'Cả bảng chữ cái', letters: AZ, words: [], vi: [] });
-  LESSONS.forEach((l, i) => {
-    const range = l.review || [i, i];
-    const prev = range[0] > 0 ? cumulative(range[0] - 1, 'words', 'tin') : [];
-    const tin = l.review ? cumulative(range[1], 'words', 'tin').filter((w) => !prev.includes(w)) : words(l.words);
-    const prevMia = range[0] > 0 ? cumulative(range[0] - 1, 'words', 'mia') : [];
-    const mia = l.review ? cumulative(range[1], 'words', 'mia').filter((w) => !prevMia.includes(w)) : words(l.mia);
-    out.push({
-      key: 'ph-' + l.n.replace('–', '-'),
-      kind: 'words',
-      title: lessonTitle(l).vi,
-      sounds: l.sounds || [],
-      mia: mia.length ? mia : tin.slice(0, 3),
-      tin: tin.length ? tin : cumulative(range[1], 'words', 'tin').slice(-6),
-      vi: Object.fromEntries(tin.concat(mia).map((w) => [w, VI_MEAN[w] || ''])),
-      tricky: words(l.tricky),
-      sentences: (l.sentences || []).map((s) => s[0]),
-    });
+// ---------- chuyển tiến độ từ khung cũ (32 bài Letters and Sounds, trước 13/12/2026) ----------
+// Bài cũ đã qua → âm đã học; bài mới nào chỉ dùng các âm đó thì tính là đã qua. Sao trong ví giữ nguyên.
+const OLD_SOUNDS = {
+  1: 's a t p', 2: 'i n m d', 3: 'g o c k', 4: 'ck e u r', 5: 'h b', 6: 'f ff l ll ss',
+  9: 'j v w x', 10: 'y z zz qu', 11: 'ch sh', 12: 'th ng', 15: 'ai ee', 16: 'igh oa', 17: 'oo-dai oo-ngan',
+  18: 'ar or', 19: 'ur ow oi', 20: 'ear air ure er',
+};
+const OLD_BLEND = { 23: 'tent hand', 25: 'frog stop crab' }; // cụm phụ âm đã học
+export const migrateOldPhonics = (state, prefix) => {
+  const best = state.best;
+  const flag = prefix + '-khung-2026-12';
+  if (best[flag]) return false;
+  const oldIds = Object.keys(best).filter((id) => new RegExp('^' + prefix + '-\\d').test(id));
+  const learned = new Set();
+  const stars = [];
+  for (const id of oldIds) {
+    if (!(Number(best[id]) > 0)) continue;
+    const k = parseInt(id.slice(prefix.length + 1), 10);
+    stars.push(Number(best[id]));
+    (OLD_SOUNDS[k] || '').split(' ').filter(Boolean).forEach((g) => learned.add(g));
+    if (OLD_BLEND[k]) learned.add('cum');
+  }
+  if (!stars.length) {
+    best[flag] = -1; // đánh dấu đã xét (giá trị âm không tính là qua bài)
+    return false;
+  }
+  const s = Math.max(1, Math.round(stars.reduce((a, b) => a + b, 0) / stars.length));
+  const pass = (id) => {
+    if (!(Number(best[prefix + '-' + id]) > 0)) best[prefix + '-' + id] = s;
+  };
+  const has = (gs) => gs.every((g) => learned.has(g));
+  ABC_GROUPS.forEach((g, i) => has(g.filter((l) => l !== 'q')) && pass('am' + (i + 1)));
+  PAIR_GROUPS.forEach((group, i) => has(group.map((p) => p.id)) && pass('ag' + (i + 1)));
+  BLEND.forEach((b) => {
+    const need = new Set(words(b.words).flatMap(segment));
+    if (b.id === 'gh7' ? learned.has('cum') : has([...need].filter((g) => g !== 'x' && g !== 'q'))) pass(b.id);
   });
-  return out;
+  best[flag] = -1;
+  state.save();
+  return true;
 };

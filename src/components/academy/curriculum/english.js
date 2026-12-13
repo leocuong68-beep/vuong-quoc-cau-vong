@@ -1,6 +1,6 @@
 import { en } from '../academySpeech.js';
 import { build, choicesFrom, pick } from './helpers.js';
-import { alphabetUnit, phonicsUnits } from './phonics.js';
+import { englishUnits } from './phonics.js';
 
 // English — phonics first (letter groups as in Jolly Phonics), then short words and sight words.
 
@@ -237,8 +237,8 @@ export const ENGLISH = {
   color: '#ef4444',
   // 23/11/2026: giáo trình phonics 4 giai đoạn (chung với Mia), rồi từ vựng màu và số.
   units: [
-    alphabetUnit('tin', 'en-ph'),
-    ...phonicsUnits('tin', 'en-ph'),
+    // 13/12/2026: theo 2 bộ vở in: chữ cái → phiên âm → ghép âm → từ vựng và đọc
+    ...englishUnits('tin', 'en-ph'),
     {
       title: { vi: 'Từ vựng', el: 'Λεξιλόγιο', en: 'Words' },
       lessons: [L('col', 'Màu sắc và con số', 'Χρώματα και αριθμοί', () => build(10, [colour, number]))],

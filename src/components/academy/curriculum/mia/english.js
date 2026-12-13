@@ -1,6 +1,6 @@
 import { en } from '../../academySpeech.js';
 import { build, choicesFrom, pick } from '../helpers.js';
-import { alphabetUnit, phonicsUnits } from '../phonics.js';
+import { englishUnits } from '../phonics.js';
 
 // English for Mia (pre-school): colours, numbers, animals, fruit, letters, body. 3 answers, read aloud.
 
@@ -129,8 +129,8 @@ export const MIA_ENGLISH = {
   color: '#f472b6',
   units: [
     // 23/11/2026: bảng chữ cái trước, rồi ghép âm, cuối cùng là từ vựng theo chủ đề
-    alphabetUnit('mia', 'men-ph'),
-    ...phonicsUnits('mia', 'men-ph'),
+    // 13/12/2026: theo 2 bộ vở in: chữ cái → phiên âm → ghép âm → từ vựng và đọc
+    ...englishUnits('mia', 'men-ph'),
     {
       title: { vi: 'Từ đầu tiên', el: 'Οι πρώτες λέξεις' },
       lessons: [

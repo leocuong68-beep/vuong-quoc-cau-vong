@@ -78,10 +78,12 @@ def letters_sheet(c, spec, page):
 
 def words_sheet(c, spec, page):
     tin = [w for w in spec["tin"] if drawable(w)]
+    if not tin:  # bài đọc câu: lấy từ trong câu
+        tin = [w for s_ in spec["sentences"] for w in s_.rstrip(".?").split() if drawable(w) and len(w) > 2][:6]
     mia = [w for w in spec["mia"] if drawable(w)] or tin[:2]
     sounds = " ".join(spec["sounds"]) if spec["sounds"] else "ôn tập"
     # trang tập viết
-    head(c, spec["title"], "Tập viết — 2 dòng đầu cho Mia (chữ to), các dòng sau cho Tin Tin")
+    head(c, spec["title"], "Tập viết — 2 dòng đầu chữ to, các dòng sau chữ nhỏ")
     lines = [(w, 11 * mm, None) for w in mia[:2]] + [(w, 8 * mm, None) for w in tin[:3]]
     lines.append((tin[0], 8 * mm, 1))
     y = H - M - 20 * mm
@@ -146,9 +148,11 @@ def words_sheet(c, spec, page):
 def main(src, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     for spec in json.load(open(src, encoding="utf-8")):
+        if spec.get("level", "tin") != "tin":
+            continue
         path = os.path.join(out_dir, spec["key"] + ".pdf")
         c = canvas.Canvas(path, pagesize=T.A4)
-        c.setTitle("Bài tập " + spec["title"] + " — Tin Tin & Mia")
+        c.setTitle("Bài tập " + spec["title"])
         c.setAuthor("Đặng Thái Cường")
         if spec["kind"] == "letters":
             letters_sheet(c, spec, 1)
