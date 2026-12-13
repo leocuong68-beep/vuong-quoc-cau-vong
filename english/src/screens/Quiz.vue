@@ -146,10 +146,8 @@
         if (ok) sfx.ok();
         else sfx.bad();
         const say = [...picked, ...(ok ? [vi(PRAISE[this.i % PRAISE.length])] : [vi('Chưa đúng rồi, nghe lại nhé.')]), ...(this.q.explainSay || (this.q.kind ? [en(this.q.word)] : []))];
-        Speech.say(say).then(() => {
-          // tự sang câu sau nếu bé chưa bấm
-          this.timer = setTimeout(() => this.answered && this.results.length === this.i + 1 && this.next(), ok ? 900 : 2200);
-        });
+        // không tự sang câu sau (sếp báo 13/12: app tự chạy): bé bấm Tiếp ▶ khi sẵn sàng
+        Speech.say(say);
         this.$nextTick(() => {
           const b = this.$el.querySelector('.feedback .btn');
           if (b && document.documentElement.classList.contains('tv-nav')) b.focus();
