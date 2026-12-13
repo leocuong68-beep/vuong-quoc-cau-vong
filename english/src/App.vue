@@ -11,10 +11,13 @@
   import Result from './screens/Result.vue';
   import Book from './screens/Book.vue';
   import Wallet from './screens/Wallet.vue';
+  import Duo from './screens/Duo.vue';
+  import Duel from './screens/Duel.vue';
   import { state, character } from './lib/store.js';
   import { Speech } from './lib/speech.js';
 
-  const VIEWS = { pick: Pick, home: Home, stage: Stage, teach: Teach, quiz: Quiz, result: Result, book: Book, wallet: Wallet };
+  const VIEWS = { pick: Pick, home: Home, stage: Stage, teach: Teach, quiz: Quiz, result: Result, book: Book, wallet: Wallet, duo: Duo, duel: Duel };
+  const NO_KID = ['pick', 'duo', 'duel']; // màn không cần chọn một bé
   const parse = () => {
     const parts = (window.location.hash || '').replace(/^#\/?/, '').split('/').filter(Boolean);
     return { name: parts[0] || '', arg: decodeURIComponent(parts[1] || '') };
@@ -28,6 +31,7 @@
     computed: {
       name() {
         const n = this.route.name;
+        if (VIEWS[n] && NO_KID.includes(n)) return n;
         if (!state.current || !VIEWS[n]) return state.current && n !== 'pick' ? 'home' : 'pick';
         return n;
       },
@@ -35,7 +39,7 @@
         return VIEWS[this.name];
       },
       params() {
-        return this.name === 'stage' ? { n: Number(this.route.arg) || 1 } : ['teach', 'quiz', 'result', 'book'].includes(this.name) ? { id: this.route.arg } : {};
+        return this.name === 'stage' || this.name === 'duel' ? { n: Number(this.route.arg) || 1 } : ['teach', 'quiz', 'result', 'book'].includes(this.name) ? { id: this.route.arg } : {};
       },
       routeKey() {
         return this.name + '/' + this.route.arg + '/' + this.tick;
@@ -61,7 +65,8 @@
       back() {
         Speech.stop();
         if (this.name === 'pick') return;
-        if (this.name === 'home') return this.go('pick');
+        if (this.name === 'home' || this.name === 'duo') return this.go('pick');
+        if (this.name === 'duel') return this.go('duo', true);
         if (window.history.length > 1) window.history.back();
         else this.go('home', true);
       },

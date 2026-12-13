@@ -9,7 +9,7 @@ import { App as CapApp } from '@capacitor/app';
 if (Capacitor.isNativePlatform()) {
   CapApp.addListener('backButton', () => {
     if (document.querySelector('.screen.pick')) CapApp.exitApp();
-    else if (document.querySelector('.screen.home')) window.location.hash = '#/pick';
+    else if (document.querySelector('.screen.home, .screen.duo')) window.location.hash = '#/pick';
     else window.dispatchEvent(new Event('app-back'));
   });
 }

@@ -85,3 +85,17 @@ export const redeemGift = (what) => {
   p.log.unshift({ lesson: 'Đổi quà', note: what || 'quà 2 €', plus: -GIFT_AT, at: Date.now() });
   return true;
 };
+
+// Chế độ "Tin & Mia thi đua" (sếp yêu cầu 13/12/2026): 2 bé chơi chung, mỗi bé một tay cầm.
+// Chỉ ghi số trận thắng, không cộng sao vào ví riêng của từng bé.
+export const duo = () => {
+  if (!state.duo) state.duo = { tin: 0, mia: 0, draw: 0, played: 0 };
+  return state.duo;
+};
+export const recordDuel = (tin, mia) => {
+  const d = duo();
+  d.played++;
+  if (tin > mia) d.tin++;
+  else if (mia > tin) d.mia++;
+  else d.draw++;
+};

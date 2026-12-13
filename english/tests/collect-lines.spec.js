@@ -3,14 +3,20 @@ import { it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { course } from '../src/lib/course.js';
+import { choiceSay } from '../src/lib/choiceSay.js';
 
 const UI_VI = [
   'Chọn bạn đồng hành nhé!', 'Chào Tin Tin! Hôm nay mình học tiếp nhé.', 'Chào Mia! Hôm nay mình học tiếp nhé.',
   'Giỏi quá!', 'Đúng rồi!', 'Tuyệt vời!', 'Chưa đúng rồi, nghe lại nhé.',
   'Cố lên nhé!', 'Khá lắm! 1 sao', 'Giỏi lắm! 2 sao', 'Xuất sắc! 3 sao',
   'Giỏi quá! Giờ lấy vở ra tô nhé. Tô xong mới hoàn thành bài!', 'Hoàn thành bài rồi! Sao đã vào ví.',
+  'Tin Tin và Mia thi đua! Chọn chặng nhé.', 'Tin Tin được 1 điểm!', 'Mia được 1 điểm!', 'Chưa ai đúng. Đáp án là',
+  'Tin Tin thắng rồi!', 'Mia thắng rồi!', 'Hòa rồi! Cả hai đều giỏi!',
   'Đủ 2 euro rồi! Chọn quà hay để dành tiếp?', 'Học thêm bài nữa để đủ 2 euro chọn quà nhé!', 'Chúc mừng! Ba mẹ sẽ tặng quà cho con.',
 ];
+
+import VO from '../src/lib/vo-tieng-anh.json';
+const REAL = new Set(Object.keys(VO.tu).map((w) => w.toLowerCase()));
 
 it('collect', () => {
   if (!process.env.COLLECT) return;
@@ -27,7 +33,8 @@ it('collect', () => {
             (q.target || []).forEach(add);
             (q.explainSay || []).forEach(add);
             if (q.kind) add({ lang: 'en', text: q.word });
-            q.choices.forEach((c) => (c.say || []).forEach(add));
+            // đáp án nhiễu là "từ giả" (pap, sbar…) thì không thu: app bỏ qua khi bé chọn
+            q.choices.forEach((c) => choiceSay(q, c).forEach((p) => (c.correct || !p.text || !/^[a-z]+$/.test(p.text) || REAL.has(p.text.toLowerCase())) && add(p)));
           });
       }
     }

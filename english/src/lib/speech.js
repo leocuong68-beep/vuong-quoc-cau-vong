@@ -61,7 +61,7 @@ export const Speech = {
       }
       const id = lineId(part.lang, part.text);
       if ((have[part.lang] || []).includes(id)) await this.playFile('sounds/' + part.lang + '/' + id + '.mp3', token, part);
-      else await this.browserVoice(part, token);
+      else if (!part.onlyRecorded) await this.browserVoice(part, token);
     }
   },
   playFile(src, token, part) {

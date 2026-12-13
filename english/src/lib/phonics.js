@@ -689,7 +689,7 @@ export const sheetFor = (lesson, profileId) => {
 };
 
 export const stages = buildStages;
-export { BLEND, SOUND_GROUPS, ABC_GROUPS, AZ, letterOf, picOf, viOf };
+export { BLEND, SOUND_GROUPS, ABC_GROUPS, AZ, letterOf, picOf, viOf, soundOf };
 export const PHONICS_LESSON_COUNT = buildStages('tin').reduce((k, u) => k + u.lessons.length, 0);
 
 // Dữ liệu cho script tách trang vở + phiếu chung (scripts/make-worksheets.mjs).

@@ -73,6 +73,7 @@
   import { indexEmoji } from '../lib/pics.js';
   import VO from '../lib/vo-tieng-anh.json';
   import { sfx } from '../lib/sfx.js';
+  import { choiceSay } from '../lib/choiceSay.js';
 
   indexEmoji(Object.keys(VO.tu));
   const PRAISE = ['Giỏi quá!', 'Đúng rồi!', 'Tuyệt vời!'];
@@ -132,19 +133,19 @@
       answer(k) {
         if (this.answered) return;
         this.picked = k;
-        this.record(!!this.q.choices[k].correct);
+        this.record(!!this.q.choices[k].correct, choiceSay(this.q, this.q.choices[k]));
       },
       taskDone(ok) {
         this.record(ok);
       },
-      record(ok) {
+      record(ok, picked = []) {
         this.answered = true;
         this.lastOk = ok;
         this.results.push(ok);
         this.mood = ok ? 'cheer' : 'oops';
         if (ok) sfx.ok();
         else sfx.bad();
-        const say = [...(ok ? [vi(PRAISE[this.i % PRAISE.length])] : [vi('Chưa đúng rồi, nghe lại nhé.')]), ...(this.q.explainSay || (this.q.kind ? [en(this.q.word)] : []))];
+        const say = [...picked, ...(ok ? [vi(PRAISE[this.i % PRAISE.length])] : [vi('Chưa đúng rồi, nghe lại nhé.')]), ...(this.q.explainSay || (this.q.kind ? [en(this.q.word)] : []))];
         Speech.say(say).then(() => {
           // tự sang câu sau nếu bé chưa bấm
           this.timer = setTimeout(() => this.answered && this.results.length === this.i + 1 && this.next(), ok ? 900 : 2200);

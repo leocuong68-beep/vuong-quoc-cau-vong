@@ -92,9 +92,12 @@ const isTyping = () => {
 };
 
 const onKey = (e) => {
+  if (window.__tvNavOff) return; // màn thi đua tự điều khiển phím và tay cầm
   if (DIRS[e.key]) {
     if (isTyping() && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
-    if (move(e.key)) e.preventDefault();
+    // luôn chặn phím mũi tên: để WebView tự chuyển ô thì khung sáng lệch với ô thật được chọn
+    move(e.key);
+    e.preventDefault();
   } else if (e.key === 'Enter' || e.key === ' ' || e.key === 'Select') {
     if (isTyping()) return;
     const el = document.activeElement;
@@ -123,6 +126,11 @@ const pollPads = (t) => {
     if (x > 0.6) now.ArrowRight = true;
     if (p.buttons[0] && p.buttons[0].pressed) now.A = true;
     if (p.buttons[1] && p.buttons[1].pressed) now.B = true;
+  }
+  if (window.__tvNavOff) {
+    Object.keys(held).forEach((k) => delete held[k]);
+    requestAnimationFrame(pollPads);
+    return;
   }
   for (const key of Object.keys(now)) {
     const h = held[key];
