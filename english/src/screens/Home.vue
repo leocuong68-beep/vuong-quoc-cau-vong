@@ -127,7 +127,7 @@
   .walletbtn span { font-size: 1.2rem; font-weight: 700; color: #7a5c9e; }
   .next { position: relative; display: flex; align-items: center; gap: 1.6rem; border: none; padding: 1.4rem 2rem 1.4rem 13rem; min-height: 12rem; text-align: left; }
   .next.done { justify-content: center; }
-  .kidimg { position: absolute; left: 1.4rem; bottom: -0.3rem; height: 15rem; }
+  .kidimg { position: absolute; left: 1.4rem; bottom: 0; height: 12.6rem; }
   .big { width: 9rem; height: 9rem; font-size: 5.6rem; flex-shrink: 0; }
   .info { display: flex; flex-direction: column; gap: 0.35rem; flex-grow: 1; }
   .kicker { font-size: 1rem; font-weight: 700; letter-spacing: 0.12rem; color: var(--pink-d); }
