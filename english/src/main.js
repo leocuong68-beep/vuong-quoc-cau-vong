@@ -21,6 +21,7 @@ const toast = (text) => {
   t._h = setTimeout(() => (t.style.opacity = '0'), 2600);
 };
 if (Capacitor.isNativePlatform()) {
+  document.documentElement.classList.add('tv-nav'); // hiện khung chọn ngay từ đầu trên TV
   CapApp.addListener('backButton', () => {
     if (document.querySelector('.screen.pick')) {
       // bấm Back nhầm ở màn đầu thì không thoát ngay: phải bấm thêm lần nữa trong 3 giây

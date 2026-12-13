@@ -191,4 +191,10 @@ export const installTvNav = () => {
   st.textContent =
     '.tv-nav :focus{outline:7px solid #FFC93C !important;outline-offset:5px;box-shadow:0 0 0 14px rgba(255,201,60,.35) !important;z-index:5}';
   document.head.appendChild(st);
+  // trên TV: hiện khung chọn ngay từ đầu (không đợi lần bấm phím đầu tiên)
+  try {
+    if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) document.documentElement.classList.add('tv-nav');
+  } catch (e) {
+    // không phải app
+  }
 };

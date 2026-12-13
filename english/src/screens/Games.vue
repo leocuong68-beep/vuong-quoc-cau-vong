@@ -31,6 +31,10 @@
     },
     mounted() {
       Speech.say([vi('Chọn trò chơi, một bạn hay hai bạn.')]);
+      this.$nextTick(() => {
+        const b = this.$el.querySelector('.choice');
+        if (b && document.documentElement.classList.contains('tv-nav')) b.focus();
+      });
     },
     methods: {
       back() {
