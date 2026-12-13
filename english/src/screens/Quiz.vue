@@ -6,7 +6,7 @@
         <span v-for="(r, k) in qs" :key="k" :class="k < i ? (results[k] ? 'ok' : 'bad') : k === i ? 'now' : ''" />
       </div>
       <span class="title count">Câu {{ i + 1 }} / {{ qs.length }}</span>
-      <button type="button" class="hintbtn" :class="{ on: hinted }" :disabled="answered" @click="showHint">💡 Gợi ý</button>
+      <button type="button" class="hintbtn" :class="{ on: hinted }" :disabled="answered && lastOk" @click="showHint">💡 Gợi ý</button>
     </header>
 
     <div class="prompt">
@@ -38,8 +38,8 @@
           :key="k"
           type="button"
           class="opt card"
-          :class="{ choice: k === 0, right: answered && c.correct, hinted: hinted && !answered && c.correct, wrong: answered && picked === k && !c.correct }"
-          :disabled="answered"
+          :class="{ choice: k === 0, right: answered && c.correct, hinted: hinted && !answered && c.correct, wrong: (answered && picked === k && !c.correct) || !!wrongSet[k] }"
+          :disabled="answered || !!wrongSet[k]"
           @click="answer(k)"
         >
           <Pic v-if="q.choiceStyle === 'emoji'" :emoji="c.label" size="8rem" />
@@ -48,17 +48,17 @@
       </section>
 
       <section v-else-if="q.kind === 'speak'" class="task">
-        <SpeakTask :text="q.word" @model="sayTarget" @done="taskDone" />
+        <SpeakTask :key="'s' + i + '-' + tries" :text="q.word" @model="sayTarget" @done="taskDone" />
       </section>
       <section v-else-if="q.kind === 'build'" class="task">
-        <SpellBuild :word="q.word" :tiles="q.tiles" :hint="hinted" @done="taskDone" />
+        <SpellBuild :key="'b' + i + '-' + tries" :word="q.word" :tiles="q.tiles" :hint="hinted" @done="taskDone" />
       </section>
     </main>
 
     <div v-if="answered" class="feedback pop" :class="lastOk ? 'good' : 'bad'">
-      <span class="title">{{ lastOk ? (hinted ? 'Đúng rồi! (có gợi ý nên chưa tính điểm)' : 'Đúng rồi! 🎉') : 'Chưa đúng, nhớ nhé!' }}</span>
-      <span v-if="!lastOk && rightText" class="title fix">{{ rightText }}</span>
-      <button type="button" class="btn white primary" @click="next">{{ i + 1 < qs.length ? 'Tiếp ▶' : 'Xem kết quả ▶' }}</button>
+      <span class="title">{{ lastOk ? (hinted ? 'Đúng rồi! (có gợi ý nên chưa tính điểm)' : tries ? 'Đúng rồi! Lần sau làm đúng ngay nhé' : 'Đúng rồi! 🎉') : 'Chưa đúng, làm lại nhé! (hoặc bấm 💡 Gợi ý)' }}</span>
+      <button v-if="lastOk" type="button" class="btn white primary" @click="next">{{ i + 1 < qs.length ? 'Tiếp ▶' : 'Xem kết quả ▶' }}</button>
+      <button v-else type="button" class="btn white primary" @click="retry">Làm lại ↺</button>
     </div>
   </div>
 </template>
@@ -86,7 +86,7 @@
     emits: ['go', 'back'],
     data() {
       const lesson = lessonById(this.id);
-      return { lesson, qs: lesson ? lesson.make() : [], i: 0, results: [], answered: false, hinted: false, picked: -1, lastOk: false, mood: 'idle', timer: null };
+      return { lesson, qs: lesson ? lesson.make() : [], i: 0, results: [], answered: false, hinted: false, tries: 0, wrongSet: {}, picked: -1, lastOk: false, mood: 'idle', timer: null };
     },
     computed: {
       q() {
@@ -136,7 +136,8 @@
       },
       // nút Gợi ý (sếp thêm 13/12): sáng ô đáp án và đọc đáp án; câu đã xem gợi ý không tính đúng
       showHint() {
-        if (this.answered) return;
+        if (this.answered && this.lastOk) return;
+        if (this.answered) this.retry();
         this.hinted = true;
         const c = this.q.choices.find((x) => x.correct);
         if (c) Speech.say([vi('Đáp án là'), ...choiceSay(this.q, c)]);
@@ -157,11 +158,16 @@
       record(ok, picked = []) {
         this.answered = true;
         this.lastOk = ok;
-        this.results.push(ok && !this.hinted); // đã xem gợi ý: không tính điểm câu này
+        // chỉ lần trả lời đầu được tính; sai thì phải làm lại tới khi đúng (sếp chốt 13/12), xem gợi ý thì không tính
+        if (this.results.length === this.i) this.results.push(ok && !this.hinted);
+        if (!ok) {
+          this.tries++;
+          if (this.picked >= 0) this.wrongSet = { ...this.wrongSet, [this.picked]: true };
+        }
         this.mood = ok ? 'cheer' : 'oops';
         if (ok) sfx.ok();
         else sfx.bad();
-        const say = [...picked, ...(ok ? [vi(PRAISE[this.i % PRAISE.length])] : [vi('Chưa đúng rồi, nghe lại nhé.')]), ...(this.q.explainSay || (this.q.kind ? [en(this.q.word)] : []))];
+        const say = [...picked, ...(ok ? [vi(PRAISE[this.i % PRAISE.length]), ...(this.q.explainSay || (this.q.kind ? [en(this.q.word)] : []))] : [vi('Chưa đúng rồi, nghe lại nhé.'), ...(this.q.target || [])])];
         // không tự sang câu sau (sếp báo 13/12: app tự chạy): bé bấm Tiếp ▶ khi sẵn sàng
         Speech.say(say);
         this.$nextTick(() => {
@@ -169,13 +175,22 @@
           if (b && document.documentElement.classList.contains('tv-nav')) b.focus();
         });
       },
+      // làm lại câu vừa sai
+      retry() {
+        this.answered = false;
+        this.picked = -1;
+        this.mood = 'think';
+        this.focusFirst();
+      },
       next() {
         clearTimeout(this.timer);
-        if (!this.answered) return;
+        if (!this.answered || !this.lastOk) return;
         if (this.i + 1 >= this.qs.length) return this.finish();
         this.i++;
         this.answered = false;
         this.hinted = false;
+        this.tries = 0;
+        this.wrongSet = {};
         this.picked = -1;
         this.start();
       },
