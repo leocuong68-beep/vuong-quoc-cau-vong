@@ -90,7 +90,7 @@
       },
     },
     mounted() {
-      Speech.say([vi('Chào ' + this.c.kidName + '! Hôm nay mình học tiếp nhé.')]);
+      Speech.say([{ ...vi('Chào ' + this.c.kidName + '! Hôm nay mình học tiếp nhé.'), onlyRecorded: !!this.c.pair }]);
       this.$nextTick(() => {
         const b = this.$el.querySelector('.primary');
         if (b && document.documentElement.classList.contains('tv-nav')) b.focus();
