@@ -19,13 +19,23 @@ const KB = {
 };
 
 // onPress(source, action) — action: up | down | left | right | ok | cancel | reset (Y) | exit (X) | other
+// Số màn đang nghe tay cầm: chỉ tắt bắt phím khi không còn màn nào (màn mới có thể mở trước khi màn cũ đóng).
+let users = 0;
+const capture = () => Pad && Pad.setCapture({ on: users > 0 }).catch(() => {});
+if (Pad) {
+  // TV tắt màn / app quay lại: bật lại bắt phím nếu đang chơi (sếp báo tay cầm mất tác dụng sau một lúc)
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && capture());
+  window.addEventListener('focus', capture);
+}
 export const listenPads = (onPress) => {
   const stops = [];
   if (Pad) {
-    Pad.setCapture({ on: true }).catch(() => {});
+    users++;
+    capture();
     const h = Pad.addListener('padkey', (d) => onPress('pad:' + d.id, d.action));
     stops.push(() => {
-      Pad.setCapture({ on: false }).catch(() => {});
+      users = Math.max(0, users - 1);
+      capture();
       Promise.resolve(h).then((x) => x && x.remove && x.remove());
     });
   } else {
