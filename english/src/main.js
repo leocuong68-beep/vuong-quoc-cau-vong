@@ -6,9 +6,30 @@ import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 
 // App Android / Google TV: nút Back của remote quay lại màn trước; ở trang chủ thì về màn chọn bạn; ở màn chọn bạn thì thoát app.
+let lastBack = 0;
+const toast = (text) => {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.style.cssText = 'position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);background:#3b2a5a;color:#fff;padding:.7rem 1.6rem;border-radius:999px;font:700 1.3rem var(--body,sans-serif);z-index:99;transition:opacity .3s';
+    document.body.appendChild(t);
+  }
+  t.textContent = text;
+  t.style.opacity = '1';
+  clearTimeout(t._h);
+  t._h = setTimeout(() => (t.style.opacity = '0'), 2600);
+};
 if (Capacitor.isNativePlatform()) {
   CapApp.addListener('backButton', () => {
-    if (document.querySelector('.screen.pick')) CapApp.exitApp();
+    if (document.querySelector('.screen.pick')) {
+      // bấm Back nhầm ở màn đầu thì không thoát ngay: phải bấm thêm lần nữa trong 3 giây
+      if (Date.now() - lastBack < 3000) CapApp.exitApp();
+      else {
+        lastBack = Date.now();
+        toast('Bấm Back lần nữa để thoát app');
+      }
+    }
     else if (document.querySelector('.screen.home, .screen.duo')) window.location.hash = '#/pick';
     else window.dispatchEvent(new Event('app-back'));
   });
