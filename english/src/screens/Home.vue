@@ -2,7 +2,8 @@
   <div class="screen home">
     <header class="top">
       <button type="button" class="avatar" aria-label="Đổi bạn đồng hành" @click="$emit('go', 'pick')">
-        <img :src="c.img.cheer" alt="" />
+        <span class="face"><img :src="c.img.cheer" alt="" /></span>
+        <span class="swap">Đổi bạn</span>
       </button>
       <div class="hello">
         <span class="hi">Chào {{ c.kidName }}! Hôm nay mình học tiếp nhé</span>
@@ -113,8 +114,10 @@
 </script>
 <style scoped>
   .top { display: flex; align-items: center; gap: 1.1rem; }
-  .avatar { width: 4.8rem; height: 4.8rem; border-radius: 50%; border: 0.3rem solid #fff; background: #ffe3f1; overflow: hidden; padding: 0; box-shadow: 0 0.4rem 0.9rem rgba(120, 80, 160, 0.2); flex-shrink: 0; }
+  .avatar { position: relative; z-index: 5; width: 4.8rem; height: 4.8rem; border-radius: 50%; border: none; background: none; padding: 0; flex-shrink: 0; }
+  .avatar .face { display: block; width: 100%; height: 100%; border-radius: 50%; border: 0.3rem solid #fff; background: #ffe3f1; overflow: hidden; box-shadow: 0 0.4rem 0.9rem rgba(120, 80, 160, 0.2); box-sizing: border-box; }
   .avatar img { width: 100%; height: 190%; object-fit: cover; object-position: top; }
+  .avatar .swap { position: absolute; left: 50%; bottom: -0.7rem; transform: translateX(-50%); white-space: nowrap; background: #ff5fa2; color: #fff; font-size: 0.8rem; font-weight: 800; padding: 0.1rem 0.6rem; border-radius: 999px; }
   .hello { display: flex; flex-direction: column; flex-grow: 1; }
   .hi { font-size: 1.25rem; font-weight: 700; color: #7a5c9e; }
   .logo { margin: 0; font-size: 3rem; }

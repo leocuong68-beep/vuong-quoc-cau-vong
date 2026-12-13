@@ -5,11 +5,11 @@ import './style.css';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 
-// App Android / Google TV: nút Back của remote quay lại màn trước; ở trang chủ thì thoát app.
+// App Android / Google TV: nút Back của remote quay lại màn trước; ở trang chủ thì về màn chọn bạn; ở màn chọn bạn thì thoát app.
 if (Capacitor.isNativePlatform()) {
   CapApp.addListener('backButton', () => {
-    const h = window.location.hash;
-    if (!h || /^#\/(home|pick)?$/.test(h)) CapApp.exitApp();
+    if (document.querySelector('.screen.pick')) CapApp.exitApp();
+    else if (document.querySelector('.screen.home')) window.location.hash = '#/pick';
     else window.dispatchEvent(new Event('app-back'));
   });
 }

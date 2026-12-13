@@ -60,7 +60,8 @@
       },
       back() {
         Speech.stop();
-        if (this.name === 'home' || this.name === 'pick') return;
+        if (this.name === 'pick') return;
+        if (this.name === 'home') return this.go('pick');
         if (window.history.length > 1) window.history.back();
         else this.go('home', true);
       },
