@@ -42,6 +42,8 @@ export const splitGreek = (part) => {
 const voiceBase = (lang) => {
   try {
     const h = window.location.hash;
+    // Môn Tiếng Anh (13/12/2026): lời tiếng Việt một giọng miền Nam chung cho mọi bé, không dùng giọng Coach Leo
+    if (lang === 'vi' && /^#\/(tintin|mia|hoc)\/english(\/|$)/.test(h)) return 'sounds/academy_anh/';
     if (/^#\/mia/.test(h)) return lang === 'en' ? 'sounds/academy/' : 'sounds/academy_mia/';
     if (/^#\/hoc/.test(h) && lang === 'vi') return 'sounds/academy_pub/';
     return 'sounds/academy/';

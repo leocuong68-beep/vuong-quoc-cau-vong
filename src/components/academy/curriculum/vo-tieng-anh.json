@@ -1185,6 +1185,10 @@
    "hinh": "🎡",
    "vi": "hội chợ"
   },
+  "fan": {
+   "hinh": "🪭",
+   "vi": "cái quạt"
+  },
   "feet": {
    "hinh": "🦶",
    "vi": "đôi bàn chân"
@@ -1405,9 +1409,17 @@
    "hinh": "📬",
    "vi": "thư từ"
   },
+  "man": {
+   "hinh": "👨",
+   "vi": "người đàn ông"
+  },
   "map": {
    "hinh": "🗺️",
    "vi": "bản đồ"
+  },
+  "mat": {
+   "hinh": "🧘",
+   "vi": "tấm thảm"
   },
   "monkey": {
    "hinh": "🐒",
@@ -1432,6 +1444,10 @@
   "mum": {
    "hinh": "👩",
    "vi": "mẹ"
+  },
+  "nap": {
+   "hinh": "😴",
+   "vi": "ngủ trưa"
   },
   "net": {
    "hinh": "🥅",
@@ -1509,6 +1525,10 @@
    "hinh": "🐷",
    "vi": "con heo"
   },
+  "pin": {
+   "hinh": "📌",
+   "vi": "đinh ghim"
+  },
   "pizza": {
    "hinh": "🍕",
    "vi": "bánh pizza"
@@ -1516,6 +1536,10 @@
   "point": {
    "hinh": "👆",
    "vi": "chỉ tay"
+  },
+  "pot": {
+   "hinh": "🍯",
+   "vi": "cái hũ"
   },
   "purse": {
    "hinh": "👛",
@@ -1569,6 +1593,10 @@
    "hinh": "🤖",
    "vi": "người máy"
   },
+  "sat": {
+   "hinh": "🪑",
+   "vi": "đã ngồi"
+  },
   "seven": {
    "hinh": "7️⃣",
    "vi": "số bảy"
@@ -1596,6 +1624,10 @@
   "sing": {
    "hinh": "🎤",
    "vi": "hát"
+  },
+  "sit": {
+   "hinh": "🪑",
+   "vi": "ngồi"
   },
   "six": {
    "hinh": "6️⃣",
@@ -1672,6 +1704,10 @@
   "tiger": {
    "hinh": "🐯",
    "vi": "con hổ"
+  },
+  "tin": {
+   "hinh": "🥫",
+   "vi": "cái lon"
   },
   "toast": {
    "hinh": "🍞",

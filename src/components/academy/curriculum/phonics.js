@@ -18,6 +18,8 @@ const PAIRS = VO.am_ghep; // 23 âm ghép, trang vở Bộ 2
 const AZ = LETTERS.map((c) => c.chu);
 const letterOf = (l) => LETTERS.find((c) => c.chu === l);
 const ABC_GROUPS = [AZ.slice(0, 7), AZ.slice(7, 14), AZ.slice(14, 21), AZ.slice(21)];
+// Phiên âm theo thứ tự Letters and Sounds (sếp chốt 13/12/2026): ghép được từ ngay sau nhóm đầu.
+const SOUND_GROUPS = [['s', 'a', 't', 'p'], ['i', 'n', 'm', 'd'], ['g', 'o', 'c', 'k'], ['e', 'u', 'r', 'h', 'b'], ['f', 'l', 'j', 'v', 'w'], ['x', 'y', 'z', 'q']];
 const groupTitle = (g) => g[0].toUpperCase() + ' – ' + g[g.length - 1].toUpperCase();
 
 // Âm của chữ / cặp chữ (giọng Anh–Anh) — hiện trên bảng.
@@ -76,6 +78,8 @@ const ASK = {
   dayVi: { vi: 'Ngày này tiếng Việt là ngày nào?', el: 'Ποια μέρα είναι;' },
   nextDay: { vi: 'Ngày tiếp theo là ngày nào?', el: 'Ποια μέρα ακολουθεί;' },
   readSentence: { vi: 'Tự đọc câu này, rồi chọn hình đúng.', el: 'Διάβασε την πρόταση.' },
+  speak: { vi: 'Nghe mẫu rồi nói theo nhé.', el: 'Άκου και πες το.' },
+  build: { vi: 'Nghe từ, rồi chọn chữ ghép thành từ.', el: 'Άκου και γράψε τη λέξη.' },
 };
 // Mia chỉ có giọng bé cho vài câu hỏi: câu khác thì giọng giáo viên đọc.
 const MIA_TAP = { vi: 'Nghe và chạm vào chữ đúng nhé.', el: 'Άκου και άγγιξε το γράμμα.' };
@@ -252,6 +256,41 @@ const spellQ = (list, n) => () => {
   };
 };
 
+// Nói: app đọc mẫu, bé nói theo (máy nhận giọng hoặc ba mẹ chấm).
+const speakQ = (list) => () => {
+  const w = pick(list);
+  const [text, emoji] = Array.isArray(w) ? w : [w, picOf(w)];
+  return {
+    sig: 'ph-speak-' + text,
+    kind: 'speak',
+    word: text,
+    ask: ASK.speak,
+    target: [en(text, true)],
+    show: emoji ? { kind: 'emoji', value: emoji, sub: text } : { kind: 'text', value: text },
+    choiceStyle: 'text',
+    choices: [],
+    explainSay: [en(text)],
+  };
+};
+
+// Viết: nghe từ → chọn từng chữ ghép thành từ (thêm 2 chữ nhiễu).
+const buildQ = (list) => () => {
+  const w = pick(list.filter((x) => /^[a-z]{2,7}$/.test(x)));
+  const extra = shuffle('abcdefghilmnoprstu'.split('').filter((c) => !w.includes(c))).slice(0, 2);
+  return {
+    sig: 'ph-build-' + w,
+    kind: 'build',
+    word: w,
+    tiles: shuffle([...w.split(''), ...extra]),
+    ask: ASK.build,
+    target: [en(w, true)],
+    show: picOf(w) ? { kind: 'emoji', value: picOf(w) } : { kind: 'listen' },
+    choiceStyle: 'text',
+    choices: [],
+    explainSay: [en(w)],
+  };
+};
+
 // Số: nhìn chữ số → chọn từ; nghe từ → chọn chữ số.
 const NUM_WORDS = VO.so.flatMap((s) => s.tu);
 const digitWord = (set, n) => () => {
@@ -394,10 +433,10 @@ const wordsOfPair = (p, mia) => (mia ? p.tu.slice(0, 3) : p.tu);
 
 // Chặng 3: từ để ghép âm, theo những âm đã học.
 const BLEND = [
-  { id: 'gh1', vi: 'Ghép âm với a, e', en: 'Blending with a and e', words: 'cat hat map bag bat bed cap dad hen pen ten red jet net leg web van pan rat tap' },
-  { id: 'gh2', vi: 'Ghép âm với i, o, u', en: 'Blending with i, o and u', words: 'pig bin six lip kid zip dog log fox box hut bug bus mug nut cup sun mum up' },
-  { id: 'gh3', vi: 'Ghép âm: ck, ll, ss, ff, ng', en: 'Blending: ck, ll, ss, ff, ng', words: 'duck sock lock bell doll hill kiss dress cliff king ring sing quiz' },
-  { id: 'gh4', vi: 'Ghép âm: ch, sh, th', en: 'Blending: ch, sh, th', words: 'chick chips chess fish ship shell bath sheep teeth' },
+  { id: 'gh1', vi: 'Ghép âm: s a t p i n m d', en: 'Blending: s a t p i n m d', words: 'sat tap map pan dad pin sit man mat tin nap' },
+  { id: 'gh2', vi: 'Ghép âm: thêm g o c k e u r h b', en: 'Blending: g o c k e u r h b', words: 'cat dog pig bed hen bug bus cup sun hat rat red cap pot hut bin net' },
+  { id: 'gh3', vi: 'Ghép âm: f l j v w x y z, ck ll ss', en: 'Blending: f l j v w x y z, ck ll ss', words: 'fox box six leg log jet van web zip yes fan duck sock bell doll kiss hill quiz' },
+  { id: 'gh4', vi: 'Ghép âm: ch, sh, th, ng', en: 'Blending: ch, sh, th, ng', words: 'chick chips chess fish ship shell bath king ring sing' },
   { id: 'gh5', vi: 'Ghép âm: vần dài', en: 'Blending: long vowels', words: 'rain train snail tree bee feet light night boat goat coat moon spoon zoo book cook foot car star park fork corn' },
   { id: 'gh6', vi: 'Ghép âm: ur, ow, oi, ear, air, er', en: 'Blending: ur, ow, oi, ear, air, er', words: 'purse nurse hurt cow owl town crown coin oil ear hear hair fair letter hammer' },
   { id: 'gh7', vi: 'Ghép âm: cụm phụ âm', en: 'Blending: consonant clusters', words: 'frog drum gift hand tent grass glass clock dress spring storm star' },
@@ -464,10 +503,10 @@ const buildStages = (level) => {
   const stage2 = {
     title: { vi: 'Chặng 2 · Phiên âm', el: 'Ήχοι', en: 'Stage 2 · Letter sounds' },
     lessons: [
-      ...ABC_GROUPS.map((g, i) => ({
+      ...SOUND_GROUPS.map((g, i) => ({
         id: 'am' + (i + 1),
-        title: { vi: 'Âm của chữ ' + groupTitle(g), el: 'Ήχοι ' + groupTitle(g), en: 'Sounds ' + groupTitle(g) },
-        make: () => build(10, [hearSound(g, g, n, mia), startLetter(g, AZ, n, mia)]),
+        title: { vi: 'Âm ' + g.join(' '), el: 'Ήχοι ' + g.join(' '), en: 'Sounds ' + g.join(' ') },
+        make: () => build(10, [hearSound(g, g, n, mia), startLetter(g, AZ, n, mia), speakQ(g.map((l) => letterOf(l).tu_khoa))]),
         teach: () => letterSoundSlides(g),
       })),
       ...PAIR_GROUPS.map((group, i) => {
@@ -476,7 +515,7 @@ const buildStages = (level) => {
         return {
           id: 'ag' + (i + 1),
           title: { vi: 'Âm ghép: ' + label, el: 'Ζευγάρια: ' + label, en: 'Sound pairs: ' + label },
-          make: () => build(10, [hearSound(ids, PAIR_IDS, n, mia), pairInWord(group, PAIR_IDS, n, mia)]),
+          make: () => build(10, [hearSound(ids, PAIR_IDS, n, mia), pairInWord(group, PAIR_IDS, n, mia), speakQ(group.map((p) => p.tu_khoa))]),
           teach: () => pairSlides(group),
           vo: vo(2, group.map((p) => p.vo.trang)),
         };
@@ -493,7 +532,7 @@ const buildStages = (level) => {
   const blendSlides = (ws) =>
     ws.slice(0, mia ? 4 : 6).map((w) => slide({ big: blendText(w), blend: segment(w), words: [w] }));
   const blendGens = (ws, pool) => {
-    const g = [blendQ(ws, pool, n), hearWord(ws, pool, n, mia)];
+    const g = [blendQ(ws, pool, n), hearWord(ws, pool, n, mia), speakQ(ws), buildQ(mia ? ws.filter((w) => w.length <= 4) : ws)];
     if (!mia) g.push(readPic(ws, pool, n), spellQ(ws, n));
     return g;
   };
@@ -515,7 +554,9 @@ const buildStages = (level) => {
   };
 
   const vocabGens = (ws, pool) => {
-    const g = [picWord(ws, pool, n, mia), hearWord(ws, pool, n, mia)];
+    const g = [picWord(ws, pool, n, mia), hearWord(ws, pool, n, mia), speakQ(withPic(ws))];
+    const short = ws.filter((w) => /^[a-z]{2,6}$/.test(w) && (!mia || w.length <= 4));
+    if (short.length >= 2) g.push(buildQ(short));
     if (!mia) g.push(readPic(ws, pool, n));
     return g;
   };
@@ -523,7 +564,7 @@ const buildStages = (level) => {
   const pairVocabSlides = (ps) => ps.map((p) => slide({ big: shown(p.id), words: wordsOfPair(p, mia).slice(0, mia ? 3 : 4), sentence: mia ? '' : p.cau }));
   const half = Math.ceil(PAIRS.length / 2);
   const numSet = (k) => (k === 0 ? [1, 2, 3, 4, 5] : [6, 7, 8, 9, 10]);
-  const numGens = (set) => (mia ? [hearDigit(set, n, true), digitWord(set, n)] : [digitWord(set, n), hearDigit(set, n), digitWord(set.map((x) => x), n)]);
+  const numGens = (set) => [...(mia ? [hearDigit(set, n, true), digitWord(set, n)] : [digitWord(set, n), hearDigit(set, n)]), speakQ(set.map((d) => NUM_WORDS[d - 1])), buildQ(set.map((d) => NUM_WORDS[d - 1]))];
   const stage4 = {
     title: { vi: 'Chặng 4 · Từ vựng và đọc', el: 'Λεξιλόγιο και ανάγνωση', en: 'Stage 4 · Words and reading' },
     lessons: [
@@ -556,7 +597,7 @@ const buildStages = (level) => {
       {
         id: 'ngay',
         title: { vi: 'Các ngày trong tuần', el: 'Οι μέρες', en: 'Days of the week' },
-        make: () => build(10, mia ? [hearWord(DAYS, DAYS, n, true)] : [dayVi(n), nextDay(n), hearWord(DAYS, DAYS, n)]),
+        make: () => build(10, mia ? [hearWord(DAYS, DAYS, n, true), speakQ(DAYS)] : [dayVi(n), nextDay(n), hearWord(DAYS, DAYS, n), speakQ(DAYS)]),
         teach: () => [
           ...DAYS.map((d) => slide({ big: d, words: [], extra: [en(d, true), vi(viOf(d))], note: { vi: d + ' là ' + viOf(d) + '.', en: d } })),
           slide({ big: '', sentence: 'Today is Monday.', pic: '📅' }),
@@ -568,7 +609,7 @@ const buildStages = (level) => {
         return {
           id: 'nho' + (k + 1),
           title: { vi: 'Từ nhớ mặt chữ ' + (k + 1) + '/4', el: 'Λέξεις ' + (k + 1) + '/4', en: 'Tricky words ' + (k + 1) + '/4' },
-          make: () => build(10, [trickyQ(ws, ws, n, mia), spellQ(ws.filter((w) => w.length >= 3), n)].slice(0, mia || ws.filter((w) => w.length >= 3).length < 2 ? 1 : 2)),
+          make: () => build(10, [trickyQ(ws, ws, n, mia), speakQ(ws), buildQ(ws.filter((w) => /^[a-z]{2,6}$/.test(w)))]),
           teach: () => [
             {
               big: ws.slice(0, 6).join('  '),
@@ -589,7 +630,7 @@ const buildStages = (level) => {
       ...[0, 1].map((k) => ({
         id: 'cau' + (k + 1),
         title: { vi: 'Đọc câu ' + (k + 1) + '/2', el: 'Προτάσεις ' + (k + 1), en: 'Reading sentences ' + (k + 1) + '/2' },
-        make: () => build(10, [sentenceQ(sentencesOf(k), n)]),
+        make: () => build(10, [sentenceQ(sentencesOf(k), n), speakQ(sentencesOf(k))]),
         teach: () => sentencesOf(k).map(([s, p]) => slide({ big: '', sentence: s, pic: p })),
         vo: vo(2, [31 + k]),
       })),
@@ -712,7 +753,7 @@ export const migrateOldPhonics = (state, prefix) => {
     if (!(Number(best[prefix + '-' + id]) > 0)) best[prefix + '-' + id] = s;
   };
   const has = (gs) => gs.every((g) => learned.has(g));
-  ABC_GROUPS.forEach((g, i) => has(g.filter((l) => l !== 'q')) && pass('am' + (i + 1)));
+  SOUND_GROUPS.forEach((g, i) => has(g.map((l) => (l === 'q' ? 'qu' : l))) && pass('am' + (i + 1)));
   PAIR_GROUPS.forEach((group, i) => has(group.map((p) => p.id)) && pass('ag' + (i + 1)));
   BLEND.forEach((b) => {
     const need = new Set(words(b.words).flatMap(segment));

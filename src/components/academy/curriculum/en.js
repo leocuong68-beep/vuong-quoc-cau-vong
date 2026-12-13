@@ -9,6 +9,8 @@ export const EN = {
   'Ngày này tiếng Việt là ngày nào?': 'Which day is this in Vietnamese?',
   'Ngày tiếp theo là ngày nào?': 'Which day comes next?',
   'Tự đọc câu này, rồi chọn hình đúng.': 'Read this sentence and choose the right picture.',
+  'Nghe mẫu rồi nói theo nhé.': 'Listen, then say it.',
+  'Nghe từ, rồi chọn chữ ghép thành từ.': 'Listen, then build the word with the letters.',
   'Bài tiếp': 'Next lesson',
   'Bên nào nhiều hơn?': 'Which side has more?',
   'Bên nào ít hơn?': 'Which side has fewer?',

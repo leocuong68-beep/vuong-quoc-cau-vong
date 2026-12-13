@@ -1,7 +1,7 @@
 # Giọng cho khóa tiếng Anh theo 2 bộ vở (13/12/2026), MiniMax speech-2.8-hd.
 #   academy:     vi Coach Leo Cường (clone, 0.92) · en English_Wiselady (0.95, Anh–Anh) · el Wiselady + Greek (0.9)
 #   academy_mia: vi + el Lovely_Girl (0.9, happy)   (tiếng Anh của Mia dùng chung academy/en)
-#   academy_pub: vi Vietnamese_kindhearted_girl (0.95)
+#   academy_anh: lời tiếng Việt của môn Tiếng Anh, một giọng miền Nam chung (sếp chọn 13/12/2026)
 # Chạy trên Mac mini (khóa ở ~/.config/leo/keys.env, không in khóa):
 #   caffeinate -dimsu python3 tts_vo.py vo-lines.json out/ [--sample 10]
 # Ra: out/<dir>/<lang>/<key>.mp3 ; chạy lại bỏ qua file đã có.
@@ -21,7 +21,7 @@ VOICE = {
     ('academy', 'el'): {'voice_id': 'English_Wiselady', 'speed': 0.9, 'vol': 1, 'pitch': 0},
     ('academy_mia', 'vi'): {'voice_id': 'Lovely_Girl', 'speed': 0.9, 'vol': 1, 'pitch': 0, 'emotion': 'happy'},
     ('academy_mia', 'el'): {'voice_id': 'Lovely_Girl', 'speed': 0.9, 'vol': 1, 'pitch': 0, 'emotion': 'happy'},
-    ('academy_pub', 'vi'): {'voice_id': 'Vietnamese_kindhearted_girl', 'speed': 0.95, 'vol': 1, 'pitch': 0},
+    ('academy_anh', 'vi'): {'voice_id': os.environ.get('VO_VI_VOICE', 'Vietnamese_kindhearted_girl'), 'speed': 0.95, 'vol': 1, 'pitch': 0},
 }
 
 

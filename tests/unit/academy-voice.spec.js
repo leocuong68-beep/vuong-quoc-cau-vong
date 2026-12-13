@@ -18,8 +18,14 @@ it('both voices cover every line', () => {
       const parts = has(lang, text) ? [{ lang, text }] : splitGreek({ lang, text });
       for (const p of parts) { if (has(p.lang, p.text)) continue; const c = chunksOf(p.text);
         if (c.length > 1 && c.every((x) => has(p.lang, x))) continue; miss.add(p.lang + '|' + p.text); } };
+    const anh = load('academy_anh');
     for (const s of subs) for (const l of s.lessons) for (let r = 0; r < 50; r++) for (const q of l.make())
-      for (const lang of ['vi', 'en', 'el']) { ok(lang, pickText(q.ask, lang)); ok(lang, pickText(q.explain, lang)); }
+      for (const lang of ['vi', 'en', 'el']) {
+        // English course: Vietnamese lines come from sounds/academy_anh (13/12/2026)
+        const base = s.id === 'english' && lang === 'vi' ? anh : null;
+        const chk = (text) => (base ? text && !(base.vi || []).includes(lineId('vi', text)) && miss.add('anh|' + text) : ok(lang, text));
+        chk(pickText(q.ask, lang)); chk(pickText(q.explain, lang));
+      }
     console.log(dir, 'missing', miss.size, [...miss].slice(0, 5));
     expect(miss.size).toBe(0);
   }

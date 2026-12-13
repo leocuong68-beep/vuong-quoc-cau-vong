@@ -50,7 +50,22 @@
         <em class="fas fa-volume-up" />
         <span>{{ t(q.ask) }}</span>
       </button>
-      <div class="choices" :class="'style-' + q.choiceStyle" :data-n="q.choices.length">
+      <SpellBuild
+        v-if="q.kind === 'build'"
+        :key="'b' + index"
+        :word="q.word"
+        :tiles="q.tiles"
+        @done="(ok) => answer({ correct: ok, say: q.target }, ok ? 0 : -1)"
+      />
+      <SpeakTask
+        v-else-if="q.kind === 'speak'"
+        :key="'s' + index"
+        :text="q.word"
+        :lang="lang"
+        @model="sayModel"
+        @done="(ok) => answer({ correct: ok, say: q.target }, ok ? 0 : -1)"
+      />
+      <div v-else class="choices" :class="'style-' + q.choiceStyle" :data-n="q.choices.length">
         <button
           v-for="(c, i) in q.choices"
           :key="index + '-' + i"
@@ -164,6 +179,8 @@
 <script>
   import './academy.scss';
   import LessonVisual from './LessonVisual.vue';
+  import SpellBuild from './SpellBuild.vue';
+  import SpeakTask from './SpeakTask.vue';
   import { profileOf, REWARD } from './profiles.js';
   import { sheetFor } from './curriculum/phonics.js';
   import { pickText } from './curriculum/en.js';
@@ -177,7 +194,7 @@
 
   export default {
     name: 'LessonGame',
-    components: { LessonVisual, LessonTeach },
+    components: { LessonVisual, LessonTeach, SpellBuild, SpeakTask },
     data() {
       return {
         mood: 'think',
@@ -368,6 +385,9 @@
           { text: this.t(this.q.ask), lang: this.lang },
           ...(this.q.target || []),
         ]);
+      },
+      sayModel() {
+        AcademySpeech.say(this.q.target || []);
       },
       // what a choice sounds like: its own recording if it has one, else its label
       choiceParts(c) {

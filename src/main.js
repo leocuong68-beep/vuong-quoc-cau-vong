@@ -4,12 +4,14 @@ import { createRouter, createWebHashHistory } from 'vue-router';
 import '@fortawesome/fontawesome-free/css/all.css';
 import mitt from 'mitt';
 import { logger } from './utils/logger.js';
+import { installTvNav } from './tvNav.js';
 
 
 const APP_VERSION = import.meta.env.APP_VERSION;
 const APP_COMMIT = import.meta.env.APP_COMMIT;
 
 if (typeof window !== 'undefined') {
+  installTvNav();
   window.__APP_VERSION__ = APP_VERSION;
   window.__APP_COMMIT__ = APP_COMMIT;
   logger.version(`Edukiz v${APP_VERSION} (${APP_COMMIT})`);

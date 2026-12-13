@@ -10,6 +10,9 @@ describe('Tin Tin academy lessons', () => {
           expect(qs.length).toBe(10);
           for (const q of qs) {
             expect(q.ask.vi).toBeTruthy();
+            // nói / viết (13/12/2026): không có đáp án để chọn
+            if (q.kind === 'speak') { expect(q.word).toBeTruthy(); continue; }
+            if (q.kind === 'build') { expect(q.word.split('').every((ch) => q.tiles.includes(ch))).toBe(true); continue; }
             expect(q.choices.length).toBeGreaterThanOrEqual(2);
             expect(q.choices.filter((c) => c.correct).length).toBe(1);
             const labels = q.choices.map((c) => (typeof c.label === 'string' ? c.label : c.label.vi));

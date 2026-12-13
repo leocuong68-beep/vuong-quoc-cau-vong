@@ -1,54 +1,72 @@
 [
  {
-  "dir": "academy",
+  "dir": "academy_anh",
+  "key": "1tbr018",
+  "lang": "vi",
+  "text": "Chữ in hoa này, viết thường là chữ nào?"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "a4jwn1",
+  "lang": "vi",
+  "text": "Nghe tên chữ cái rồi chọn chữ đúng."
+ },
+ {
+  "dir": "academy_anh",
+  "key": "113vfku",
+  "lang": "vi",
+  "text": "Chữ thường này, viết in hoa là chữ nào?"
+ },
+ {
+  "dir": "academy_anh",
   "key": "1pgsga3",
   "lang": "vi",
   "text": "quả táo"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1a38wmx",
   "lang": "vi",
   "text": "quả bóng"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "19s3xt2",
   "lang": "vi",
   "text": "con mèo"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1t0dy5s",
   "lang": "vi",
   "text": "con chó"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "161u1sl",
   "lang": "vi",
   "text": "quả trứng"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "14grqg",
   "lang": "vi",
   "text": "con cá"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1rjy33m",
   "lang": "vi",
   "text": "con dê"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "rm8o6z",
   "lang": "vi",
   "text": "cái mũ"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1mnns79",
   "lang": "vi",
   "text": "côn trùng"
@@ -60,19 +78,19 @@
   "text": "jet"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "19oqv02",
   "lang": "vi",
   "text": "máy bay phản lực"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1tg5qxp",
   "lang": "vi",
   "text": "con diều"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "10q13ci",
   "lang": "vi",
   "text": "sư tử"
@@ -84,55 +102,55 @@
   "text": "monkey"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "kua0pi",
   "lang": "vi",
   "text": "con khỉ"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "sj6b0l",
   "lang": "vi",
   "text": "hạt lạc"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "13dp8ll",
   "lang": "vi",
   "text": "bạch tuộc"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "10xbgwo",
   "lang": "vi",
   "text": "con heo"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "tg7jdv",
   "lang": "vi",
   "text": "nữ hoàng"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "8y6p2h",
   "lang": "vi",
   "text": "con thỏ"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "cdbdxg",
   "lang": "vi",
   "text": "mặt trời"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "6ozn4n",
   "lang": "vi",
   "text": "con hổ"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "zhv91n",
   "lang": "vi",
   "text": "cái ô"
@@ -144,7 +162,7 @@
   "text": "X"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "ot3n0k",
   "lang": "vi",
   "text": "xe tải nhỏ"
@@ -156,13 +174,13 @@
   "text": "web"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1u0fy5g",
   "lang": "vi",
   "text": "mạng nhện"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "sqygp1",
   "lang": "vi",
   "text": "con cáo"
@@ -174,202 +192,46 @@
   "text": "yoyo"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "ev9pzk",
   "lang": "vi",
   "text": "cái yo-yo"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "71rrk8",
   "lang": "vi",
   "text": "ngựa vằn"
  },
  {
-  "dir": "academy",
-  "key": "i93tuc",
-  "lang": "en",
-  "text": "girl"
- },
- {
-  "dir": "academy",
-  "key": "g00r3c",
-  "lang": "en",
-  "text": "gift"
- },
- {
-  "dir": "academy",
-  "key": "1mm0vye",
-  "lang": "en",
-  "text": "drum"
- },
- {
-  "dir": "academy",
-  "key": "bskr7q",
-  "lang": "en",
-  "text": "cake"
- },
- {
-  "dir": "academy",
-  "key": "18k44lz",
-  "lang": "en",
-  "text": "dad"
- },
- {
-  "dir": "academy",
-  "key": "qmk6wm",
-  "lang": "en",
-  "text": "fire"
- },
- {
-  "dir": "academy",
-  "key": "1u8wybc",
-  "lang": "en",
-  "text": "frog"
- },
- {
-  "dir": "academy",
-  "key": "1vsmfqy",
+  "dir": "academy_anh",
+  "key": "1pyehdg",
   "lang": "vi",
-  "text": "con dơi"
+  "text": "Từ này bắt đầu bằng chữ nào?"
  },
  {
-  "dir": "academy",
-  "key": "1a8ec4",
+  "dir": "academy_anh",
+  "key": "13v21om",
   "lang": "vi",
-  "text": "mũ lưỡi trai"
+  "text": "Nghe mẫu rồi nói theo nhé."
  },
  {
   "dir": "academy",
-  "key": "1xw0jdl",
+  "key": "gdmzfs",
+  "lang": "en",
+  "text": "Listen, then say it."
+ },
+ {
+  "dir": "academy",
+  "key": "fpu8te",
+  "lang": "el",
+  "text": "Άκου και πες το."
+ },
+ {
+  "dir": "academy_anh",
+  "key": "37oikn",
   "lang": "vi",
-  "text": "ba"
- },
- {
-  "dir": "academy",
-  "key": "40jem8",
-  "lang": "vi",
-  "text": "món quà"
- },
- {
-  "dir": "academy",
-  "key": "b5sbym",
-  "lang": "en",
-  "text": "leg"
- },
- {
-  "dir": "academy",
-  "key": "1olx24m",
-  "lang": "en",
-  "text": "kid"
- },
- {
-  "dir": "academy",
-  "key": "jcmoe6",
-  "lang": "en",
-  "text": "kiwi"
- },
- {
-  "dir": "academy",
-  "key": "uz96tp",
-  "lang": "en",
-  "text": "king"
- },
- {
-  "dir": "academy",
-  "key": "b4sdrc",
-  "lang": "en",
-  "text": "log"
- },
- {
-  "dir": "academy",
-  "key": "1gljtvd",
-  "lang": "en",
-  "text": "lemon"
- },
- {
-  "dir": "academy",
-  "key": "1uguyw9",
-  "lang": "en",
-  "text": "key"
- },
- {
-  "dir": "academy",
-  "key": "vtn1u1",
-  "lang": "en",
-  "text": "jigsaw"
- },
- {
-  "dir": "academy",
-  "key": "wehm74",
-  "lang": "en",
-  "text": "jacket"
- },
- {
-  "dir": "academy",
-  "key": "kmcwwm",
-  "lang": "en",
-  "text": "leaf"
- },
- {
-  "dir": "academy",
-  "key": "12j63an",
-  "lang": "en",
-  "text": "mum"
- },
- {
-  "dir": "academy",
-  "key": "1l98nhh",
-  "lang": "en",
-  "text": "jeans"
- },
- {
-  "dir": "academy",
-  "key": "241vw2",
-  "lang": "vi",
-  "text": "gà mái"
- },
- {
-  "dir": "academy",
-  "key": "1xyf9ql",
-  "lang": "vi",
-  "text": "quần bò"
- },
- {
-  "dir": "academy",
-  "key": "bh3wtj",
-  "lang": "vi",
-  "text": "em bé"
- },
- {
-  "dir": "academy",
-  "key": "jwuyfq",
-  "lang": "vi",
-  "text": "cái chân"
- },
- {
-  "dir": "academy",
-  "key": "1mtkuli",
-  "lang": "vi",
-  "text": "mẹ"
- },
- {
-  "dir": "academy",
-  "key": "gab0gd",
-  "lang": "vi",
-  "text": "cái lưới"
- },
- {
-  "dir": "academy",
-  "key": "hwgadw",
-  "lang": "en",
-  "text": "pizza"
- },
- {
-  "dir": "academy",
-  "key": "1l59kne",
-  "lang": "en",
-  "text": "snake"
+  "text": "Nghe và chọn vần đúng."
  },
  {
   "dir": "academy",
@@ -379,27 +241,9 @@
  },
  {
   "dir": "academy",
-  "key": "6kvgtj",
+  "key": "13kxjni",
   "lang": "en",
-  "text": "quiz"
- },
- {
-  "dir": "academy",
-  "key": "1bipz1i",
-  "lang": "en",
-  "text": "robot"
- },
- {
-  "dir": "academy",
-  "key": "m5jf62",
-  "lang": "en",
-  "text": "star"
- },
- {
-  "dir": "academy",
-  "key": "1rotoba",
-  "lang": "en",
-  "text": "quiet"
+  "text": "tree"
  },
  {
   "dir": "academy",
@@ -409,9 +253,21 @@
  },
  {
   "dir": "academy",
-  "key": "1gswcc0",
+  "key": "1l59kne",
   "lang": "en",
-  "text": "rain"
+  "text": "snake"
+ },
+ {
+  "dir": "academy",
+  "key": "m5jf62",
+  "lang": "en",
+  "text": "star"
+ },
+ {
+  "dir": "academy",
+  "key": "hwgadw",
+  "lang": "en",
+  "text": "pizza"
  },
  {
   "dir": "academy",
@@ -420,16 +276,124 @@
   "text": "panda"
  },
  {
-  "dir": "academy",
-  "key": "13kxjni",
-  "lang": "en",
-  "text": "tree"
+  "dir": "academy_anh",
+  "key": "1g3dau1",
+  "lang": "vi",
+  "text": "chiếc tất"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "1bkid7b",
+  "lang": "vi",
+  "text": "số mười"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "h4hm98",
+  "lang": "vi",
+  "text": "cây bút"
  },
  {
   "dir": "academy",
-  "key": "s08o73",
+  "key": "1mm0vye",
   "lang": "en",
-  "text": "up"
+  "text": "drum"
+ },
+ {
+  "dir": "academy",
+  "key": "18k44lz",
+  "lang": "en",
+  "text": "dad"
+ },
+ {
+  "dir": "academy",
+  "key": "12j63an",
+  "lang": "en",
+  "text": "mum"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "gab0gd",
+  "lang": "vi",
+  "text": "cái lưới"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "1mtkuli",
+  "lang": "vi",
+  "text": "mẹ"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "1xw0jdl",
+  "lang": "vi",
+  "text": "ba"
+ },
+ {
+  "dir": "academy",
+  "key": "g00r3c",
+  "lang": "en",
+  "text": "gift"
+ },
+ {
+  "dir": "academy",
+  "key": "i93tuc",
+  "lang": "en",
+  "text": "girl"
+ },
+ {
+  "dir": "academy",
+  "key": "uz96tp",
+  "lang": "en",
+  "text": "king"
+ },
+ {
+  "dir": "academy",
+  "key": "jcmoe6",
+  "lang": "en",
+  "text": "kiwi"
+ },
+ {
+  "dir": "academy",
+  "key": "1uguyw9",
+  "lang": "en",
+  "text": "key"
+ },
+ {
+  "dir": "academy",
+  "key": "1olx24m",
+  "lang": "en",
+  "text": "kid"
+ },
+ {
+  "dir": "academy",
+  "key": "bskr7q",
+  "lang": "en",
+  "text": "cake"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "40jem8",
+  "lang": "vi",
+  "text": "món quà"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "cu1gmk",
+  "lang": "vi",
+  "text": "quả cam"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "1a8ec4",
+  "lang": "vi",
+  "text": "mũ lưỡi trai"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "bh3wtj",
+  "lang": "vi",
+  "text": "em bé"
  },
  {
   "dir": "academy",
@@ -439,57 +403,57 @@
  },
  {
   "dir": "academy",
-  "key": "cu1gmk",
-  "lang": "vi",
-  "text": "quả cam"
+  "key": "1gswcc0",
+  "lang": "en",
+  "text": "rain"
  },
  {
   "dir": "academy",
-  "key": "h4hm98",
-  "lang": "vi",
-  "text": "cây bút"
+  "key": "1bipz1i",
+  "lang": "en",
+  "text": "robot"
  },
  {
   "dir": "academy",
-  "key": "wmhue",
-  "lang": "vi",
-  "text": "câu đố"
+  "key": "s08o73",
+  "lang": "en",
+  "text": "up"
  },
  {
-  "dir": "academy",
-  "key": "1rlsekv",
-  "lang": "vi",
-  "text": "con chuột"
- },
- {
-  "dir": "academy",
-  "key": "1g3dau1",
-  "lang": "vi",
-  "text": "chiếc tất"
- },
- {
-  "dir": "academy",
-  "key": "1bkid7b",
-  "lang": "vi",
-  "text": "số mười"
- },
- {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "19j93w2",
   "lang": "vi",
   "text": "lên trên"
  },
  {
-  "dir": "academy",
-  "key": "380te8",
-  "lang": "en",
-  "text": "zero"
+  "dir": "academy_anh",
+  "key": "1rlsekv",
+  "lang": "vi",
+  "text": "con chuột"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "241vw2",
+  "lang": "vi",
+  "text": "gà mái"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "1vsmfqy",
+  "lang": "vi",
+  "text": "con dơi"
  },
  {
   "dir": "academy",
-  "key": "fwrako",
+  "key": "b5sbym",
   "lang": "en",
-  "text": "yarn"
+  "text": "leg"
+ },
+ {
+  "dir": "academy",
+  "key": "vtn1u1",
+  "lang": "en",
+  "text": "jigsaw"
  },
  {
   "dir": "academy",
@@ -505,39 +469,27 @@
  },
  {
   "dir": "academy",
-  "key": "kcq4ux",
+  "key": "1l98nhh",
   "lang": "en",
-  "text": "zip"
+  "text": "jeans"
  },
  {
   "dir": "academy",
-  "key": "n2uw6z",
+  "key": "kmcwwm",
   "lang": "en",
-  "text": "violin"
+  "text": "leaf"
  },
  {
   "dir": "academy",
-  "key": "19hbpnx",
+  "key": "b4sdrc",
   "lang": "en",
-  "text": "yes"
+  "text": "log"
  },
  {
   "dir": "academy",
-  "key": "111j8ac",
+  "key": "1u8wybc",
   "lang": "en",
-  "text": "volcano"
- },
- {
-  "dir": "academy",
-  "key": "1br54tq",
-  "lang": "en",
-  "text": "window"
- },
- {
-  "dir": "academy",
-  "key": "ife1lq",
-  "lang": "en",
-  "text": "zoo"
+  "text": "frog"
  },
  {
   "dir": "academy",
@@ -547,87 +499,135 @@
  },
  {
   "dir": "academy",
-  "key": "5vzt9x",
+  "key": "n2uw6z",
   "lang": "en",
-  "text": "yacht"
+  "text": "violin"
  },
  {
   "dir": "academy",
+  "key": "wehm74",
+  "lang": "en",
+  "text": "jacket"
+ },
+ {
+  "dir": "academy",
+  "key": "1br54tq",
+  "lang": "en",
+  "text": "window"
+ },
+ {
+  "dir": "academy",
+  "key": "111j8ac",
+  "lang": "en",
+  "text": "volcano"
+ },
+ {
+  "dir": "academy",
+  "key": "qmk6wm",
+  "lang": "en",
+  "text": "fire"
+ },
+ {
+  "dir": "academy",
+  "key": "1gljtvd",
+  "lang": "en",
+  "text": "lemon"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "jwuyfq",
+  "lang": "vi",
+  "text": "cái chân"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "1xyf9ql",
+  "lang": "vi",
+  "text": "quần bò"
+ },
+ {
+  "dir": "academy_anh",
   "key": "1att47k",
   "lang": "vi",
   "text": "bình hoa"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "162wmr9",
   "lang": "vi",
   "text": "đồng hồ đeo tay"
  },
  {
   "dir": "academy",
+  "key": "kcq4ux",
+  "lang": "en",
+  "text": "zip"
+ },
+ {
+  "dir": "academy",
+  "key": "6kvgtj",
+  "lang": "en",
+  "text": "quiz"
+ },
+ {
+  "dir": "academy",
+  "key": "1rotoba",
+  "lang": "en",
+  "text": "quiet"
+ },
+ {
+  "dir": "academy",
+  "key": "19hbpnx",
+  "lang": "en",
+  "text": "yes"
+ },
+ {
+  "dir": "academy",
+  "key": "5vzt9x",
+  "lang": "en",
+  "text": "yacht"
+ },
+ {
+  "dir": "academy",
+  "key": "fwrako",
+  "lang": "en",
+  "text": "yarn"
+ },
+ {
+  "dir": "academy",
+  "key": "ife1lq",
+  "lang": "en",
+  "text": "zoo"
+ },
+ {
+  "dir": "academy",
+  "key": "380te8",
+  "lang": "en",
+  "text": "zero"
+ },
+ {
+  "dir": "academy_anh",
   "key": "1nhpswt",
   "lang": "vi",
   "text": "vâng, có"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1nj6o0a",
   "lang": "vi",
   "text": "khóa kéo"
  },
  {
-  "dir": "academy",
-  "key": "namqe6",
-  "lang": "en",
-  "text": "coffee"
+  "dir": "academy_anh",
+  "key": "wmhue",
+  "lang": "vi",
+  "text": "câu đố"
  },
  {
   "dir": "academy",
-  "key": "1wxhue2",
+  "key": "5u8abx",
   "lang": "en",
-  "text": "chess"
- },
- {
-  "dir": "academy",
-  "key": "132reld",
-  "lang": "en",
-  "text": "waffle"
- },
- {
-  "dir": "academy",
-  "key": "qcu154",
-  "lang": "en",
-  "text": "cliff"
- },
- {
-  "dir": "academy",
-  "key": "10ap470",
-  "lang": "en",
-  "text": "clock"
- },
- {
-  "dir": "academy",
-  "key": "1driqds",
-  "lang": "en",
-  "text": "grass"
- },
- {
-  "dir": "academy",
-  "key": "4n7uue",
-  "lang": "en",
-  "text": "glass"
- },
- {
-  "dir": "academy",
-  "key": "pempro",
-  "lang": "en",
-  "text": "shell"
- },
- {
-  "dir": "academy",
-  "key": "rond78",
-  "lang": "en",
-  "text": "kiss"
+  "text": "lock"
  },
  {
   "dir": "academy",
@@ -637,15 +637,9 @@
  },
  {
   "dir": "academy",
-  "key": "135lcim",
+  "key": "rond78",
   "lang": "en",
-  "text": "chick"
- },
- {
-  "dir": "academy",
-  "key": "1ynm6b9",
-  "lang": "en",
-  "text": "hill"
+  "text": "kiss"
  },
  {
   "dir": "academy",
@@ -661,15 +655,57 @@
  },
  {
   "dir": "academy",
+  "key": "namqe6",
+  "lang": "en",
+  "text": "coffee"
+ },
+ {
+  "dir": "academy",
+  "key": "132reld",
+  "lang": "en",
+  "text": "waffle"
+ },
+ {
+  "dir": "academy",
+  "key": "135lcim",
+  "lang": "en",
+  "text": "chick"
+ },
+ {
+  "dir": "academy",
   "key": "wg7na2",
   "lang": "en",
   "text": "giraffe"
  },
  {
   "dir": "academy",
-  "key": "5u8abx",
+  "key": "pempro",
   "lang": "en",
-  "text": "lock"
+  "text": "shell"
+ },
+ {
+  "dir": "academy",
+  "key": "qcu154",
+  "lang": "en",
+  "text": "cliff"
+ },
+ {
+  "dir": "academy",
+  "key": "1wxhue2",
+  "lang": "en",
+  "text": "chess"
+ },
+ {
+  "dir": "academy",
+  "key": "1driqds",
+  "lang": "en",
+  "text": "grass"
+ },
+ {
+  "dir": "academy",
+  "key": "1ynm6b9",
+  "lang": "en",
+  "text": "hill"
  },
  {
   "dir": "academy",
@@ -679,63 +715,87 @@
  },
  {
   "dir": "academy",
+  "key": "10ap470",
+  "lang": "en",
+  "text": "clock"
+ },
+ {
+  "dir": "academy",
+  "key": "4n7uue",
+  "lang": "en",
+  "text": "glass"
+ },
+ {
+  "dir": "academy_anh",
   "key": "1l5wij1",
   "lang": "vi",
   "text": "con vịt"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1iys7e0",
   "lang": "vi",
   "text": "đồng hồ"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1weyhpw",
   "lang": "vi",
   "text": "cái chuông"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1j59wwc",
   "lang": "vi",
   "text": "búp bê"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "tl340k",
   "lang": "vi",
   "text": "váy"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "md4gbn",
   "lang": "vi",
   "text": "nụ hôn"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "95psj8",
   "lang": "vi",
   "text": "cờ vua"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1i11bvj",
   "lang": "vi",
   "text": "bánh nướng"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "gp6abp",
   "lang": "vi",
   "text": "cà phê"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "fm1tm0",
   "lang": "vi",
   "text": "bánh tổ ong"
+ },
+ {
+  "dir": "academy",
+  "key": "nrjopd",
+  "lang": "en",
+  "text": "sheep"
+ },
+ {
+  "dir": "academy",
+  "key": "hgy3mj",
+  "lang": "en",
+  "text": "chair"
  },
  {
   "dir": "academy",
@@ -757,69 +817,9 @@
  },
  {
   "dir": "academy",
-  "key": "3t9zto",
-  "lang": "en",
-  "text": "squid"
- },
- {
-  "dir": "academy",
-  "key": "1g64u1r",
-  "lang": "en",
-  "text": "spring"
- },
- {
-  "dir": "academy",
-  "key": "1m59d5o",
-  "lang": "en",
-  "text": "teeth"
- },
- {
-  "dir": "academy",
   "key": "5taivr",
   "lang": "en",
   "text": "cheese"
- },
- {
-  "dir": "academy",
-  "key": "1cqx4mx",
-  "lang": "en",
-  "text": "church"
- },
- {
-  "dir": "academy",
-  "key": "1lnit3u",
-  "lang": "en",
-  "text": "liquid"
- },
- {
-  "dir": "academy",
-  "key": "19rh9v5",
-  "lang": "en",
-  "text": "chips"
- },
- {
-  "dir": "academy",
-  "key": "hgy3mj",
-  "lang": "en",
-  "text": "chair"
- },
- {
-  "dir": "academy",
-  "key": "xudmm5",
-  "lang": "en",
-  "text": "quack"
- },
- {
-  "dir": "academy",
-  "key": "jfgy7h",
-  "lang": "en",
-  "text": "shoe"
- },
- {
-  "dir": "academy",
-  "key": "nrjopd",
-  "lang": "en",
-  "text": "sheep"
  },
  {
   "dir": "academy",
@@ -829,129 +829,141 @@
  },
  {
   "dir": "academy",
+  "key": "1lnit3u",
+  "lang": "en",
+  "text": "liquid"
+ },
+ {
+  "dir": "academy",
   "key": "kd68gw",
   "lang": "en",
   "text": "bang"
  },
  {
   "dir": "academy",
+  "key": "1cqx4mx",
+  "lang": "en",
+  "text": "church"
+ },
+ {
+  "dir": "academy",
+  "key": "1g64u1r",
+  "lang": "en",
+  "text": "spring"
+ },
+ {
+  "dir": "academy",
+  "key": "19rh9v5",
+  "lang": "en",
+  "text": "chips"
+ },
+ {
+  "dir": "academy",
+  "key": "1m59d5o",
+  "lang": "en",
+  "text": "teeth"
+ },
+ {
+  "dir": "academy",
+  "key": "3t9zto",
+  "lang": "en",
+  "text": "squid"
+ },
+ {
+  "dir": "academy",
+  "key": "jfgy7h",
+  "lang": "en",
+  "text": "shoe"
+ },
+ {
+  "dir": "academy",
+  "key": "xudmm5",
+  "lang": "en",
+  "text": "quack"
+ },
+ {
+  "dir": "academy_anh",
   "key": "1evou8n",
   "lang": "vi",
   "text": "cái ghế"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "bw2789",
   "lang": "vi",
   "text": "phô mai"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "vh1rco",
   "lang": "vi",
   "text": "quả anh đào"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "19udqxf",
   "lang": "vi",
   "text": "con tàu"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1pb2hek",
   "lang": "vi",
   "text": "vỏ sò"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "j286m1",
   "lang": "vi",
   "text": "số ba"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "temjix",
   "lang": "vi",
   "text": "ngón cái"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "ni8n0w",
   "lang": "vi",
   "text": "răng"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "bpv08u",
   "lang": "vi",
   "text": "nhà vua"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "nbv4x3",
   "lang": "vi",
   "text": "chiếc nhẫn"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "10jbext",
   "lang": "vi",
   "text": "hát"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "6c9qcx",
   "lang": "vi",
   "text": "vịt kêu cạc cạc"
  },
  {
   "dir": "academy",
-  "key": "1m9ib9",
+  "key": "ks9n40",
   "lang": "en",
-  "text": "toast"
- },
- {
-  "dir": "academy",
-  "key": "1jrgag2",
-  "lang": "en",
-  "text": "bright"
- },
- {
-  "dir": "academy",
-  "key": "4oy9ui",
-  "lang": "en",
-  "text": "feet"
- },
- {
-  "dir": "academy",
-  "key": "13bdght",
-  "lang": "en",
-  "text": "coat"
- },
- {
-  "dir": "academy",
-  "key": "6g58r8",
-  "lang": "en",
-  "text": "night"
- },
- {
-  "dir": "academy",
-  "key": "15is3bk",
-  "lang": "en",
-  "text": "flight"
+  "text": "boat"
  },
  {
   "dir": "academy",
   "key": "xmlocm",
   "lang": "en",
   "text": "light"
- },
- {
-  "dir": "academy",
-  "key": "1qz7j7r",
-  "lang": "en",
-  "text": "snail"
  },
  {
   "dir": "academy",
@@ -967,9 +979,57 @@
  },
  {
   "dir": "academy",
-  "key": "ks9n40",
+  "key": "13bdght",
   "lang": "en",
-  "text": "boat"
+  "text": "coat"
+ },
+ {
+  "dir": "academy",
+  "key": "1qz7j7r",
+  "lang": "en",
+  "text": "snail"
+ },
+ {
+  "dir": "academy",
+  "key": "1jrgag2",
+  "lang": "en",
+  "text": "bright"
+ },
+ {
+  "dir": "academy",
+  "key": "11yv2bk",
+  "lang": "en",
+  "text": "road"
+ },
+ {
+  "dir": "academy",
+  "key": "1m9ib9",
+  "lang": "en",
+  "text": "toast"
+ },
+ {
+  "dir": "academy",
+  "key": "15is3bk",
+  "lang": "en",
+  "text": "flight"
+ },
+ {
+  "dir": "academy",
+  "key": "4oy9ui",
+  "lang": "en",
+  "text": "feet"
+ },
+ {
+  "dir": "academy",
+  "key": "evfv0u",
+  "lang": "en",
+  "text": "bee"
+ },
+ {
+  "dir": "academy",
+  "key": "6g58r8",
+  "lang": "en",
+  "text": "night"
  },
  {
   "dir": "academy",
@@ -984,118 +1044,70 @@
   "text": "right"
  },
  {
-  "dir": "academy",
-  "key": "evfv0u",
-  "lang": "en",
-  "text": "bee"
- },
- {
-  "dir": "academy",
-  "key": "11yv2bk",
-  "lang": "en",
-  "text": "road"
- },
- {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "dimes0",
   "lang": "vi",
   "text": "mưa"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "13a2bth",
   "lang": "vi",
   "text": "con ốc sên"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1osp77",
   "lang": "vi",
   "text": "tàu hỏa"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1afva2r",
   "lang": "vi",
   "text": "cái cây"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "11iw7be",
   "lang": "vi",
   "text": "con ong"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "17vtr95",
   "lang": "vi",
   "text": "con cừu"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "smlg8t",
   "lang": "vi",
   "text": "bóng đèn"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1lec16v",
   "lang": "vi",
   "text": "ban đêm"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "ysf556",
   "lang": "vi",
   "text": "bên phải"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1hh1esh",
   "lang": "vi",
   "text": "con thuyền"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "m5gheb",
   "lang": "vi",
   "text": "áo choàng"
- },
- {
-  "dir": "academy",
-  "key": "10gznl8",
-  "lang": "en",
-  "text": "car"
- },
- {
-  "dir": "academy",
-  "key": "i9e4jf",
-  "lang": "en",
-  "text": "storm"
- },
- {
-  "dir": "academy",
-  "key": "mnrafx",
-  "lang": "en",
-  "text": "hook"
- },
- {
-  "dir": "academy",
-  "key": "lv83om",
-  "lang": "en",
-  "text": "boot"
- },
- {
-  "dir": "academy",
-  "key": "1pj8jl6",
-  "lang": "en",
-  "text": "park"
- },
- {
-  "dir": "academy",
-  "key": "kduqwb",
-  "lang": "en",
-  "text": "spoon"
  },
  {
   "dir": "academy",
@@ -1105,9 +1117,15 @@
  },
  {
   "dir": "academy",
-  "key": "1q2ojlg",
+  "key": "tcxdev",
   "lang": "en",
-  "text": "torch"
+  "text": "book"
+ },
+ {
+  "dir": "academy",
+  "key": "10gznl8",
+  "lang": "en",
+  "text": "car"
  },
  {
   "dir": "academy",
@@ -1117,15 +1135,27 @@
  },
  {
   "dir": "academy",
-  "key": "1uhwmfv",
+  "key": "vmj384",
   "lang": "en",
-  "text": "wood"
+  "text": "arm"
  },
  {
   "dir": "academy",
-  "key": "rlcmk2",
+  "key": "kduqwb",
   "lang": "en",
-  "text": "food"
+  "text": "spoon"
+ },
+ {
+  "dir": "academy",
+  "key": "i9e4jf",
+  "lang": "en",
+  "text": "storm"
+ },
+ {
+  "dir": "academy",
+  "key": "1q2ojlg",
+  "lang": "en",
+  "text": "torch"
  },
  {
   "dir": "academy",
@@ -1135,15 +1165,33 @@
  },
  {
   "dir": "academy",
-  "key": "tcxdev",
+  "key": "mnrafx",
   "lang": "en",
-  "text": "book"
+  "text": "hook"
  },
  {
   "dir": "academy",
-  "key": "vmj384",
+  "key": "1uhwmfv",
   "lang": "en",
-  "text": "arm"
+  "text": "wood"
+ },
+ {
+  "dir": "academy",
+  "key": "lv83om",
+  "lang": "en",
+  "text": "boot"
+ },
+ {
+  "dir": "academy",
+  "key": "rlcmk2",
+  "lang": "en",
+  "text": "food"
+ },
+ {
+  "dir": "academy",
+  "key": "1pj8jl6",
+  "lang": "en",
+  "text": "park"
  },
  {
   "dir": "academy",
@@ -1152,124 +1200,82 @@
   "text": "shark"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "2ylq54",
   "lang": "vi",
   "text": "mặt trăng"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1udwave",
   "lang": "vi",
   "text": "cái thìa"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "e7ways",
   "lang": "vi",
   "text": "sở thú"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1lvzqx3",
   "lang": "vi",
   "text": "quyển sách"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "zxlghd",
   "lang": "vi",
   "text": "nấu ăn"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1nj6eq7",
   "lang": "vi",
   "text": "bàn chân"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "cnwqz1",
   "lang": "vi",
   "text": "xe hơi"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1n884jt",
   "lang": "vi",
   "text": "ngôi sao"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "16dp6al",
   "lang": "vi",
   "text": "công viên"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1pc48gj",
   "lang": "vi",
   "text": "cái nĩa"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "myw221",
   "lang": "vi",
   "text": "con ngựa"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "vfadwo",
   "lang": "vi",
   "text": "bắp ngô"
  },
  {
   "dir": "academy",
-  "key": "h6itl6",
+  "key": "1i2v2o9",
   "lang": "en",
-  "text": "town"
- },
- {
-  "dir": "academy",
-  "key": "1dgy2z0",
-  "lang": "en",
-  "text": "noise"
- },
- {
-  "dir": "academy",
-  "key": "19ah3xx",
-  "lang": "en",
-  "text": "crown"
- },
- {
-  "dir": "academy",
-  "key": "1nnzctz",
-  "lang": "en",
-  "text": "hurt"
- },
- {
-  "dir": "academy",
-  "key": "1e7kreq",
-  "lang": "en",
-  "text": "oil"
- },
- {
-  "dir": "academy",
-  "key": "w4f823",
-  "lang": "en",
-  "text": "coin"
- },
- {
-  "dir": "academy",
-  "key": "dt9bk8",
-  "lang": "en",
-  "text": "turtle"
- },
- {
-  "dir": "academy",
-  "key": "1451ffo",
-  "lang": "en",
-  "text": "owl"
+  "text": "flower"
  },
  {
   "dir": "academy",
@@ -1285,9 +1291,39 @@
  },
  {
   "dir": "academy",
+  "key": "w4f823",
+  "lang": "en",
+  "text": "coin"
+ },
+ {
+  "dir": "academy",
+  "key": "1451ffo",
+  "lang": "en",
+  "text": "owl"
+ },
+ {
+  "dir": "academy",
+  "key": "1dgy2z0",
+  "lang": "en",
+  "text": "noise"
+ },
+ {
+  "dir": "academy",
+  "key": "1e7kreq",
+  "lang": "en",
+  "text": "oil"
+ },
+ {
+  "dir": "academy",
   "key": "u33bpf",
   "lang": "en",
   "text": "toilet"
+ },
+ {
+  "dir": "academy",
+  "key": "dt9bk8",
+  "lang": "en",
+  "text": "turtle"
  },
  {
   "dir": "academy",
@@ -1297,9 +1333,15 @@
  },
  {
   "dir": "academy",
-  "key": "1i2v2o9",
+  "key": "19ah3xx",
   "lang": "en",
-  "text": "flower"
+  "text": "crown"
+ },
+ {
+  "dir": "academy",
+  "key": "1nnzctz",
+  "lang": "en",
+  "text": "hurt"
  },
  {
   "dir": "academy",
@@ -1309,87 +1351,63 @@
  },
  {
   "dir": "academy",
+  "key": "h6itl6",
+  "lang": "en",
+  "text": "town"
+ },
+ {
+  "dir": "academy_anh",
   "key": "18fc21f",
   "lang": "vi",
   "text": "ví tiền"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1ul1wfo",
   "lang": "vi",
   "text": "con rùa"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "3v1z86",
   "lang": "vi",
   "text": "y tá"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1trolng",
   "lang": "vi",
   "text": "con bò"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1ubt655",
   "lang": "vi",
   "text": "con cú"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1rg88qq",
   "lang": "vi",
   "text": "thị trấn"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "c8wgve",
   "lang": "vi",
   "text": "đồng xu"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "85pfmo",
   "lang": "vi",
   "text": "dầu"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1b9vpq4",
   "lang": "vi",
   "text": "chỉ tay"
- },
- {
-  "dir": "academy",
-  "key": "1we84n1",
-  "lang": "en",
-  "text": "gear"
- },
- {
-  "dir": "academy",
-  "key": "1yn77ha",
-  "lang": "en",
-  "text": "letter"
- },
- {
-  "dir": "academy",
-  "key": "o4iqkk",
-  "lang": "en",
-  "text": "butter"
- },
- {
-  "dir": "academy",
-  "key": "11yi444",
-  "lang": "en",
-  "text": "beard"
- },
- {
-  "dir": "academy",
-  "key": "vywt5d",
-  "lang": "en",
-  "text": "airport"
  },
  {
   "dir": "academy",
@@ -1399,9 +1417,9 @@
  },
  {
   "dir": "academy",
-  "key": "1h7qz6g",
+  "key": "1yn77ha",
   "lang": "en",
-  "text": "fair"
+  "text": "letter"
  },
  {
   "dir": "academy",
@@ -1417,15 +1435,27 @@
  },
  {
   "dir": "academy",
+  "key": "11yi444",
+  "lang": "en",
+  "text": "beard"
+ },
+ {
+  "dir": "academy",
   "key": "1uu3p7f",
   "lang": "en",
   "text": "spider"
  },
  {
   "dir": "academy",
-  "key": "1ocz03j",
+  "key": "vywt5d",
   "lang": "en",
-  "text": "year"
+  "text": "airport"
+ },
+ {
+  "dir": "academy",
+  "key": "1h7qz6g",
+  "lang": "en",
+  "text": "fair"
  },
  {
   "dir": "academy",
@@ -1435,54 +1465,96 @@
  },
  {
   "dir": "academy",
+  "key": "1we84n1",
+  "lang": "en",
+  "text": "gear"
+ },
+ {
+  "dir": "academy",
+  "key": "o4iqkk",
+  "lang": "en",
+  "text": "butter"
+ },
+ {
+  "dir": "academy",
+  "key": "1ocz03j",
+  "lang": "en",
+  "text": "year"
+ },
+ {
+  "dir": "academy_anh",
   "key": "1mlufpx",
   "lang": "vi",
   "text": "cái tai"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1kilaxu",
   "lang": "vi",
   "text": "bộ râu"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1cn3o1a",
   "lang": "vi",
   "text": "năm"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "dutzy7",
   "lang": "vi",
   "text": "mái tóc"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "e947pm",
   "lang": "vi",
   "text": "hội chợ"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "lu9c0v",
   "lang": "vi",
   "text": "lá thư"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "98kpa4",
   "lang": "vi",
   "text": "cái búa"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "r999pj",
   "lang": "vi",
   "text": "con nhện"
  },
  {
+  "dir": "academy_anh",
+  "key": "lj6bg4",
+  "lang": "vi",
+  "text": "Nghe từ, rồi chọn chữ ghép thành từ."
+ },
+ {
   "dir": "academy",
+  "key": "rpiyv7",
+  "lang": "en",
+  "text": "Listen, then build the word with the letters."
+ },
+ {
+  "dir": "academy",
+  "key": "d3kdlv",
+  "lang": "el",
+  "text": "Άκου και γράψε τη λέξη."
+ },
+ {
+  "dir": "academy_anh",
+  "key": "1s70jfi",
+  "lang": "vi",
+  "text": "Tự đọc từ này, rồi chọn hình đúng."
+ },
+ {
+  "dir": "academy_anh",
   "key": "10om9hx",
   "lang": "vi",
   "text": "Ghép các âm lại, đó là từ nào? Chọn hình đúng."
@@ -1500,22 +1572,46 @@
   "text": "Ένωσε τους ήχους."
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
+  "key": "1lsgmrh",
+  "lang": "vi",
+  "text": "Nghe và chọn từ đúng."
+ },
+ {
+  "dir": "academy_anh",
+  "key": "gdbk7",
+  "lang": "vi",
+  "text": "Nghe và chọn cách viết đúng."
+ },
+ {
+  "dir": "academy_anh",
+  "key": "qv3hx7",
+  "lang": "vi",
+  "text": "đã ngồi"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "1dw5ttl",
+  "lang": "vi",
+  "text": "vòi nước"
+ },
+ {
+  "dir": "academy_anh",
   "key": "1bn6yt9",
   "lang": "vi",
   "text": "bản đồ"
  },
  {
-  "dir": "academy",
-  "key": "1bvc6gu",
+  "dir": "academy_anh",
+  "key": "1y51z6o",
   "lang": "vi",
-  "text": "cái túi"
+  "text": "cái chảo"
  },
  {
-  "dir": "academy",
-  "key": "vbdt99",
+  "dir": "academy_anh",
+  "key": "ztlen5",
   "lang": "vi",
-  "text": "cái giường"
+  "text": "đinh ghim"
  },
  {
   "dir": "academy",
@@ -1525,96 +1621,102 @@
  },
  {
   "dir": "academy",
-  "key": "5auf6z",
+  "key": "1lq4wfx",
   "lang": "en",
-  "text": "lip"
+  "text": "pot"
  },
  {
-  "dir": "academy",
-  "key": "mw34zm",
+  "dir": "academy_anh",
+  "key": "vbdt99",
   "lang": "vi",
-  "text": "thùng rác"
+  "text": "cái giường"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "1ifhjip",
+  "lang": "vi",
+  "text": "con bọ"
  },
  {
   "dir": "academy",
+  "key": "1qjkja3",
+  "lang": "en",
+  "text": "fan"
+ },
+ {
+  "dir": "academy_anh",
+  "key": "17rg8za",
+  "lang": "vi",
+  "text": "cái hộp"
+ },
+ {
+  "dir": "academy_anh",
   "key": "1lpy2jf",
   "lang": "vi",
   "text": "số sáu"
  },
  {
-  "dir": "academy",
-  "key": "1fdxmqg",
+  "dir": "academy_anh",
+  "key": "1kw0rsy",
   "lang": "vi",
-  "text": "đôi môi"
+  "text": "khúc gỗ"
  },
  {
-  "dir": "academy",
-  "key": "1fxuspa",
-  "lang": "vi",
-  "text": "ổ khóa"
- },
- {
-  "dir": "academy",
-  "key": "1puvavz",
-  "lang": "vi",
-  "text": "ngọn đồi"
- },
- {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1pwx07j",
   "lang": "vi",
   "text": "gà con"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1t9cd4t",
   "lang": "vi",
   "text": "khoai tây chiên"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "liosk3",
   "lang": "vi",
   "text": "đôi bàn chân"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1myweeq",
   "lang": "vi",
   "text": "bị đau"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1vx65hi",
   "lang": "vi",
   "text": "con ếch"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "6wnj11",
   "lang": "vi",
   "text": "cái trống"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1tql5fm",
   "lang": "vi",
   "text": "bàn tay"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "3vzn0p",
   "lang": "vi",
   "text": "cái lều"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "yz0d1o",
   "lang": "vi",
   "text": "bãi cỏ"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "msmqmx",
   "lang": "vi",
   "text": "Nhìn hình, chọn từ đúng."
@@ -1632,118 +1734,112 @@
   "text": "Δες την εικόνα, διάλεξε τη λέξη."
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "cehowl",
   "lang": "vi",
   "text": "xe buýt"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "15dkg3e",
   "lang": "vi",
   "text": "bé gái"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1crf39m",
   "lang": "vi",
   "text": "chùm nho"
  },
  {
   "dir": "academy",
+  "key": "5auf6z",
+  "lang": "en",
+  "text": "lip"
+ },
+ {
+  "dir": "academy_anh",
   "key": "16idbcg",
   "lang": "vi",
   "text": "túp lều"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
+  "key": "mw34zm",
+  "lang": "vi",
+  "text": "thùng rác"
+ },
+ {
+  "dir": "academy_anh",
   "key": "vllhw1",
   "lang": "vi",
   "text": "nước ép"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "ha6iks",
   "lang": "vi",
   "text": "áo khoác"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1q3610r",
   "lang": "vi",
   "text": "chìa khóa"
  },
  {
-  "dir": "academy",
-  "key": "1kw0rsy",
-  "lang": "vi",
-  "text": "khúc gỗ"
- },
- {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "y6s4lv",
   "lang": "vi",
   "text": "quả chanh"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1ph0k52",
   "lang": "vi",
   "text": "cái cốc"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1i5a252",
   "lang": "vi",
   "text": "cái mũi"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "q326wg",
   "lang": "vi",
   "text": "số chín"
  },
  {
-  "dir": "academy",
-  "key": "17rg8za",
-  "lang": "vi",
-  "text": "cái hộp"
- },
- {
-  "dir": "academy",
-  "key": "1y51z6o",
-  "lang": "vi",
-  "text": "cái chảo"
- },
- {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1ar4t1h",
   "lang": "vi",
   "text": "bánh pizza"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1dhw2nb",
   "lang": "vi",
   "text": "yên lặng"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "lfhh52",
   "lang": "vi",
   "text": "người máy"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1a2c2un",
   "lang": "vi",
   "text": "con rắn"
  },
  {
   "dir": "academy",
-  "key": "1dw5ttl",
-  "lang": "vi",
-  "text": "vòi nước"
+  "key": "vb3ybh",
+  "lang": "en",
+  "text": "ox"
  },
  {
   "dir": "academy",
@@ -1758,61 +1854,55 @@
   "text": "taxi"
  },
  {
-  "dir": "academy",
-  "key": "vb3ybh",
-  "lang": "en",
-  "text": "ox"
- },
- {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1o2qke1",
   "lang": "vi",
   "text": "đàn vi-ô-lông"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1ng6lip",
   "lang": "vi",
   "text": "núi lửa"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "y2mlt2",
   "lang": "vi",
   "text": "cá voi"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1enauon",
   "lang": "vi",
   "text": "con giun"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1jaepcb",
   "lang": "vi",
   "text": "con bò đực"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "m5m1lw",
   "lang": "vi",
   "text": "du thuyền"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "p63rrd",
   "lang": "vi",
   "text": "màu vàng"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "13tcuda",
   "lang": "vi",
   "text": "số không"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "axtj65",
   "lang": "vi",
   "text": "Tự đọc câu này, rồi chọn hình đúng."
@@ -1831,15 +1921,33 @@
  },
  {
   "dir": "academy",
-  "key": "1lg6d5n",
+  "key": "s0r8q2",
   "lang": "en",
-  "text": "The bell is on the hill."
+  "text": "Mum has a red dress."
+ },
+ {
+  "dir": "academy",
+  "key": "13q994",
+  "lang": "en",
+  "text": "A snail in the rain."
  },
  {
   "dir": "academy",
   "key": "we69cl",
   "lang": "en",
   "text": "The king can sing."
+ },
+ {
+  "dir": "academy",
+  "key": "i8mfxb",
+  "lang": "en",
+  "text": "I have a bath."
+ },
+ {
+  "dir": "academy",
+  "key": "ga461r",
+  "lang": "en",
+  "text": "A bee is in the tree."
  },
  {
   "dir": "academy",
@@ -1855,21 +1963,9 @@
  },
  {
   "dir": "academy",
-  "key": "7n7vai",
+  "key": "70fjy4",
   "lang": "en",
-  "text": "I sit on a chair."
- },
- {
-  "dir": "academy",
-  "key": "ga461r",
-  "lang": "en",
-  "text": "A bee is in the tree."
- },
- {
-  "dir": "academy",
-  "key": "s0r8q2",
-  "lang": "en",
-  "text": "Mum has a red dress."
+  "text": "A fish is in the sea."
  },
  {
   "dir": "academy",
@@ -1879,21 +1975,15 @@
  },
  {
   "dir": "academy",
-  "key": "i8mfxb",
+  "key": "7n7vai",
   "lang": "en",
-  "text": "I have a bath."
+  "text": "I sit on a chair."
  },
  {
   "dir": "academy",
-  "key": "70fjy4",
+  "key": "1lg6d5n",
   "lang": "en",
-  "text": "A fish is in the sea."
- },
- {
-  "dir": "academy",
-  "key": "13q994",
-  "lang": "en",
-  "text": "A snail in the rain."
+  "text": "The bell is on the hill."
  },
  {
   "dir": "academy",
@@ -1902,64 +1992,58 @@
   "text": "I can see a duck."
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
+  "key": "1fxuspa",
+  "lang": "vi",
+  "text": "ổ khóa"
+ },
+ {
+  "dir": "academy_anh",
   "key": "oaisz2",
   "lang": "vi",
   "text": "cái ly"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "w2242h",
   "lang": "vi",
   "text": "hươu cao cổ"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1u9m8xf",
   "lang": "vi",
   "text": "chiếc giày"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1e1n7p7",
   "lang": "vi",
   "text": "bồn tắm"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1ov5gis",
   "lang": "vi",
   "text": "bùm"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "18dwzvn",
   "lang": "vi",
   "text": "con mực"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "15o7av7",
   "lang": "vi",
   "text": "sơn vẽ"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "tmkgl8",
   "lang": "vi",
   "text": "chuyến bay"
- },
- {
-  "dir": "academy",
-  "key": "wxr4ve",
-  "lang": "en",
-  "text": "A spider on a letter."
- },
- {
-  "dir": "academy",
-  "key": "okj5m0",
-  "lang": "en",
-  "text": "She has long hair."
  },
  {
   "dir": "academy",
@@ -1969,21 +2053,15 @@
  },
  {
   "dir": "academy",
-  "key": "1ij1mvr",
+  "key": "cvw31k",
   "lang": "en",
-  "text": "A horse eats corn."
+  "text": "The goat is in the boat."
  },
  {
   "dir": "academy",
-  "key": "fbypvq",
+  "key": "okj5m0",
   "lang": "en",
-  "text": "The nurse has a purse."
- },
- {
-  "dir": "academy",
-  "key": "t5b50n",
-  "lang": "en",
-  "text": "I look at a book."
+  "text": "She has long hair."
  },
  {
   "dir": "academy",
@@ -1993,9 +2071,15 @@
  },
  {
   "dir": "academy",
-  "key": "cvw31k",
+  "key": "ghrcin",
   "lang": "en",
-  "text": "The goat is in the boat."
+  "text": "The moon is up."
+ },
+ {
+  "dir": "academy",
+  "key": "wxr4ve",
+  "lang": "en",
+  "text": "A spider on a letter."
  },
  {
   "dir": "academy",
@@ -2005,84 +2089,102 @@
  },
  {
   "dir": "academy",
+  "key": "fbypvq",
+  "lang": "en",
+  "text": "The nurse has a purse."
+ },
+ {
+  "dir": "academy",
   "key": "f5gcuz",
   "lang": "en",
   "text": "I can hear with my ear."
  },
  {
   "dir": "academy",
-  "key": "ghrcin",
+  "key": "1ij1mvr",
   "lang": "en",
-  "text": "The moon is up."
+  "text": "A horse eats corn."
  },
  {
   "dir": "academy",
+  "key": "t5b50n",
+  "lang": "en",
+  "text": "I look at a book."
+ },
+ {
+  "dir": "academy_anh",
   "key": "1v5s5ur",
   "lang": "vi",
   "text": "con đường"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "ikkvpl",
   "lang": "vi",
   "text": "đồ ăn"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "yyzhmi",
   "lang": "vi",
   "text": "gỗ"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "ds5ieu",
   "lang": "vi",
   "text": "cá mập"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "38yjya",
   "lang": "vi",
   "text": "cơn bão"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "p4dhe0",
   "lang": "vi",
   "text": "bánh hamburger"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "txarnh",
   "lang": "vi",
   "text": "vương miện"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1qs7pzp",
   "lang": "vi",
   "text": "nhà vệ sinh"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "6aa89l",
   "lang": "vi",
   "text": "bánh răng"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "705q7x",
   "lang": "vi",
   "text": "sân bay"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1g4pyzd",
   "lang": "vi",
   "text": "bơ"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
+  "key": "1b2ns52",
+  "lang": "vi",
+  "text": "Nghe số tiếng Anh rồi chọn số đúng."
+ },
+ {
+  "dir": "academy_anh",
   "key": "1hkoj1",
   "lang": "vi",
   "text": "Số này viết bằng chữ tiếng Anh là gì?"
@@ -2094,43 +2196,43 @@
   "text": "Πώς γράφεται ο αριθμός;"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "xe1ziu",
   "lang": "vi",
   "text": "số một"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1cw5tbm",
   "lang": "vi",
   "text": "số hai"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "i752n9",
   "lang": "vi",
   "text": "số bốn"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1vooqry",
   "lang": "vi",
   "text": "số năm"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "lhywgu",
   "lang": "vi",
   "text": "số bảy"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1qmvzay",
   "lang": "vi",
   "text": "số tám"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "9gbgn8",
   "lang": "vi",
   "text": "Ngày này tiếng Việt là ngày nào?"
@@ -2149,12 +2251,18 @@
  },
  {
   "dir": "academy",
-  "key": "1cqkk81",
+  "key": "172tcpd",
   "lang": "en",
-  "text": "Friday"
+  "text": "Tuesday"
  },
  {
   "dir": "academy",
+  "key": "1kjq0f2",
+  "lang": "en",
+  "text": "Sunday"
+ },
+ {
+  "dir": "academy_anh",
   "key": "1svidp4",
   "lang": "vi",
   "text": "Ngày tiếp theo là ngày nào?"
@@ -2173,33 +2281,9 @@
  },
  {
   "dir": "academy",
-  "key": "172tcpd",
-  "lang": "en",
-  "text": "Tuesday"
- },
- {
-  "dir": "academy",
-  "key": "1eaky1q",
-  "lang": "en",
-  "text": "Wednesday"
- },
- {
-  "dir": "academy",
-  "key": "1kjq0f2",
-  "lang": "en",
-  "text": "Sunday"
- },
- {
-  "dir": "academy",
   "key": "v15agi",
   "lang": "en",
   "text": "Monday"
- },
- {
-  "dir": "academy",
-  "key": "1ksxweh",
-  "lang": "en",
-  "text": "Saturday"
  },
  {
   "dir": "academy",
@@ -2209,42 +2293,60 @@
  },
  {
   "dir": "academy",
+  "key": "1eaky1q",
+  "lang": "en",
+  "text": "Wednesday"
+ },
+ {
+  "dir": "academy",
+  "key": "1ksxweh",
+  "lang": "en",
+  "text": "Saturday"
+ },
+ {
+  "dir": "academy",
+  "key": "1cqkk81",
+  "lang": "en",
+  "text": "Friday"
+ },
+ {
+  "dir": "academy_anh",
   "key": "1pef5gd",
   "lang": "vi",
   "text": "thứ Hai"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "y9lw3k",
   "lang": "vi",
   "text": "thứ Ba"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1o1al0l",
   "lang": "vi",
   "text": "thứ Tư"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "s2irrx",
   "lang": "vi",
   "text": "thứ Năm"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1vxups8",
   "lang": "vi",
   "text": "thứ Sáu"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "3qq0i5",
   "lang": "vi",
   "text": "thứ Bảy"
  },
  {
-  "dir": "academy",
+  "dir": "academy_anh",
   "key": "1sbqbrz",
   "lang": "vi",
   "text": "Chủ nhật"
@@ -2257,15 +2359,9 @@
  },
  {
   "dir": "academy",
-  "key": "u8zat7",
+  "key": "1yogp5f",
   "lang": "en",
-  "text": "said"
- },
- {
-  "dir": "academy",
-  "key": "r8mjdm",
-  "lang": "en",
-  "text": "says"
+  "text": "were"
  },
  {
   "dir": "academy",
@@ -2275,21 +2371,27 @@
  },
  {
   "dir": "academy",
-  "key": "xsc3gn",
+  "key": "r8mjdm",
   "lang": "en",
-  "text": "do"
+  "text": "says"
  },
  {
   "dir": "academy",
-  "key": "1yogp5f",
+  "key": "u8zat7",
   "lang": "en",
-  "text": "were"
+  "text": "said"
  },
  {
   "dir": "academy",
   "key": "vv35pf",
   "lang": "en",
   "text": "of"
+ },
+ {
+  "dir": "academy",
+  "key": "xsc3gn",
+  "lang": "en",
+  "text": "do"
  },
  {
   "dir": "academy",
@@ -2305,9 +2407,9 @@
  },
  {
   "dir": "academy",
-  "key": "zh4aq0",
+  "key": "c7d80d",
   "lang": "en",
-  "text": "me"
+  "text": "your"
  },
  {
   "dir": "academy",
@@ -2317,15 +2419,39 @@
  },
  {
   "dir": "academy",
-  "key": "c7d80d",
-  "lang": "en",
-  "text": "your"
- },
- {
-  "dir": "academy",
   "key": "botl4",
   "lang": "en",
   "text": "they"
+ },
+ {
+  "dir": "academy",
+  "key": "zh4aq0",
+  "lang": "en",
+  "text": "me"
+ },
+ {
+  "dir": "academy",
+  "key": "10s6n38",
+  "lang": "en",
+  "text": "there"
+ },
+ {
+  "dir": "academy",
+  "key": "17hk3wa",
+  "lang": "en",
+  "text": "come"
+ },
+ {
+  "dir": "academy",
+  "key": "rnzpln",
+  "lang": "en",
+  "text": "by"
+ },
+ {
+  "dir": "academy",
+  "key": "1xluckq",
+  "lang": "en",
+  "text": "love"
  },
  {
   "dir": "academy",
@@ -2341,45 +2467,39 @@
  },
  {
   "dir": "academy",
-  "key": "14kmy2y",
-  "lang": "en",
-  "text": "some"
- },
- {
-  "dir": "academy",
-  "key": "17hk3wa",
-  "lang": "en",
-  "text": "come"
- },
- {
-  "dir": "academy",
-  "key": "10s6n38",
-  "lang": "en",
-  "text": "there"
- },
- {
-  "dir": "academy",
-  "key": "1xluckq",
-  "lang": "en",
-  "text": "love"
- },
- {
-  "dir": "academy",
   "key": "oxrwys",
   "lang": "en",
   "text": "so"
  },
  {
   "dir": "academy",
-  "key": "rnzpln",
+  "key": "14kmy2y",
   "lang": "en",
-  "text": "by"
+  "text": "some"
  },
  {
   "dir": "academy",
-  "key": "ylzb6q",
+  "key": "n6be6",
   "lang": "en",
-  "text": "push"
+  "text": "friend"
+ },
+ {
+  "dir": "academy",
+  "key": "xadjvz",
+  "lang": "en",
+  "text": "ask"
+ },
+ {
+  "dir": "academy",
+  "key": "1kk0a9j",
+  "lang": "en",
+  "text": "put"
+ },
+ {
+  "dir": "academy",
+  "key": "p7fxax",
+  "lang": "en",
+  "text": "pull"
  },
  {
   "dir": "academy",
@@ -2395,15 +2515,9 @@
  },
  {
   "dir": "academy",
-  "key": "1kk0a9j",
+  "key": "ylzb6q",
   "lang": "en",
-  "text": "put"
- },
- {
-  "dir": "academy",
-  "key": "n6be6",
-  "lang": "en",
-  "text": "friend"
+  "text": "push"
  },
  {
   "dir": "academy",
@@ -2413,9 +2527,9 @@
  },
  {
   "dir": "academy",
-  "key": "p7fxax",
+  "key": "vhj5zr",
   "lang": "en",
-  "text": "pull"
+  "text": "once"
  },
  {
   "dir": "academy",
@@ -2425,21 +2539,9 @@
  },
  {
   "dir": "academy",
-  "key": "xadjvz",
+  "key": "1fjhc0d",
   "lang": "en",
-  "text": "ask"
- },
- {
-  "dir": "academy",
-  "key": "vhj5zr",
-  "lang": "en",
-  "text": "once"
- },
- {
-  "dir": "academy",
-  "key": "xjbyof",
-  "lang": "en",
-  "text": "The dog is big."
+  "text": "My name is Tin Tin."
  },
  {
   "dir": "academy",
@@ -2449,9 +2551,9 @@
  },
  {
   "dir": "academy",
-  "key": "1fjhc0d",
+  "key": "1ptexqj",
   "lang": "en",
-  "text": "My name is Tin Tin."
+  "text": "I like red."
  },
  {
   "dir": "academy",
@@ -2461,21 +2563,9 @@
  },
  {
   "dir": "academy",
-  "key": "1ptexqj",
+  "key": "xjbyof",
   "lang": "en",
-  "text": "I like red."
- },
- {
-  "dir": "academy",
-  "key": "ob13gf",
-  "lang": "en",
-  "text": "I have a hat and a bag."
- },
- {
-  "dir": "academy",
-  "key": "g60ugg",
-  "lang": "en",
-  "text": "The sun is up."
+  "text": "The dog is big."
  },
  {
   "dir": "academy",
@@ -2491,1695 +2581,63 @@
  },
  {
   "dir": "academy",
+  "key": "ob13gf",
+  "lang": "en",
+  "text": "I have a hat and a bag."
+ },
+ {
+  "dir": "academy",
+  "key": "g60ugg",
+  "lang": "en",
+  "text": "The sun is up."
+ },
+ {
+  "dir": "academy",
   "key": "35uhg6",
   "lang": "en",
   "text": "Can a fish swim?"
  },
  {
-  "dir": "academy_pub",
-  "key": "1pgsga3",
+  "dir": "academy_anh",
+  "key": "7dxajh",
   "lang": "vi",
-  "text": "quả táo"
+  "text": "Màu này tiếng Anh là gì?"
  },
  {
-  "dir": "academy_pub",
-  "key": "1a38wmx",
+  "dir": "academy_anh",
+  "key": "16ehwje",
   "lang": "vi",
-  "text": "quả bóng"
+  "text": "Số này tiếng Anh viết thế nào?"
  },
  {
-  "dir": "academy_pub",
-  "key": "19s3xt2",
+  "dir": "academy_anh",
+  "key": "z4eott",
   "lang": "vi",
-  "text": "con mèo"
+  "text": "Chữ to này giống chữ nhỏ nào?"
  },
  {
-  "dir": "academy_pub",
-  "key": "1t0dy5s",
+  "dir": "academy_anh",
+  "key": "1179jp1",
   "lang": "vi",
-  "text": "con chó"
+  "text": "Nghe tên chữ cái tiếng Anh rồi chạm vào chữ đúng."
  },
  {
-  "dir": "academy_pub",
-  "key": "161u1sl",
-  "lang": "vi",
-  "text": "quả trứng"
- },
- {
-  "dir": "academy_pub",
-  "key": "14grqg",
-  "lang": "vi",
-  "text": "con cá"
- },
- {
-  "dir": "academy_pub",
-  "key": "1rjy33m",
-  "lang": "vi",
-  "text": "con dê"
- },
- {
-  "dir": "academy_pub",
-  "key": "rm8o6z",
-  "lang": "vi",
-  "text": "cái mũ"
- },
- {
-  "dir": "academy_pub",
-  "key": "1mnns79",
-  "lang": "vi",
-  "text": "côn trùng"
- },
- {
-  "dir": "academy_pub",
-  "key": "19oqv02",
-  "lang": "vi",
-  "text": "máy bay phản lực"
- },
- {
-  "dir": "academy_pub",
-  "key": "1tg5qxp",
-  "lang": "vi",
-  "text": "con diều"
- },
- {
-  "dir": "academy_pub",
-  "key": "10q13ci",
-  "lang": "vi",
-  "text": "sư tử"
- },
- {
-  "dir": "academy_pub",
-  "key": "kua0pi",
-  "lang": "vi",
-  "text": "con khỉ"
- },
- {
-  "dir": "academy_pub",
-  "key": "sj6b0l",
-  "lang": "vi",
-  "text": "hạt lạc"
- },
- {
-  "dir": "academy_pub",
-  "key": "13dp8ll",
-  "lang": "vi",
-  "text": "bạch tuộc"
- },
- {
-  "dir": "academy_pub",
-  "key": "10xbgwo",
-  "lang": "vi",
-  "text": "con heo"
- },
- {
-  "dir": "academy_pub",
-  "key": "tg7jdv",
-  "lang": "vi",
-  "text": "nữ hoàng"
- },
- {
-  "dir": "academy_pub",
-  "key": "8y6p2h",
-  "lang": "vi",
-  "text": "con thỏ"
- },
- {
-  "dir": "academy_pub",
-  "key": "cdbdxg",
-  "lang": "vi",
-  "text": "mặt trời"
- },
- {
-  "dir": "academy_pub",
-  "key": "6ozn4n",
-  "lang": "vi",
-  "text": "con hổ"
- },
- {
-  "dir": "academy_pub",
-  "key": "zhv91n",
-  "lang": "vi",
-  "text": "cái ô"
- },
- {
-  "dir": "academy_pub",
-  "key": "ot3n0k",
-  "lang": "vi",
-  "text": "xe tải nhỏ"
- },
- {
-  "dir": "academy_pub",
-  "key": "1u0fy5g",
-  "lang": "vi",
-  "text": "mạng nhện"
- },
- {
-  "dir": "academy_pub",
-  "key": "sqygp1",
-  "lang": "vi",
-  "text": "con cáo"
- },
- {
-  "dir": "academy_pub",
-  "key": "ev9pzk",
-  "lang": "vi",
-  "text": "cái yo-yo"
- },
- {
-  "dir": "academy_pub",
-  "key": "71rrk8",
-  "lang": "vi",
-  "text": "ngựa vằn"
- },
- {
-  "dir": "academy_pub",
-  "key": "1vsmfqy",
-  "lang": "vi",
-  "text": "con dơi"
- },
- {
-  "dir": "academy_pub",
-  "key": "1a8ec4",
-  "lang": "vi",
-  "text": "mũ lưỡi trai"
- },
- {
-  "dir": "academy_pub",
-  "key": "1xw0jdl",
-  "lang": "vi",
-  "text": "ba"
- },
- {
-  "dir": "academy_pub",
-  "key": "40jem8",
-  "lang": "vi",
-  "text": "món quà"
- },
- {
-  "dir": "academy_pub",
-  "key": "241vw2",
-  "lang": "vi",
-  "text": "gà mái"
- },
- {
-  "dir": "academy_pub",
-  "key": "1xyf9ql",
-  "lang": "vi",
-  "text": "quần bò"
- },
- {
-  "dir": "academy_pub",
-  "key": "bh3wtj",
-  "lang": "vi",
-  "text": "em bé"
- },
- {
-  "dir": "academy_pub",
-  "key": "jwuyfq",
-  "lang": "vi",
-  "text": "cái chân"
- },
- {
-  "dir": "academy_pub",
-  "key": "1mtkuli",
-  "lang": "vi",
-  "text": "mẹ"
- },
- {
-  "dir": "academy_pub",
-  "key": "gab0gd",
-  "lang": "vi",
-  "text": "cái lưới"
- },
- {
-  "dir": "academy_pub",
-  "key": "cu1gmk",
-  "lang": "vi",
-  "text": "quả cam"
- },
- {
-  "dir": "academy_pub",
-  "key": "h4hm98",
-  "lang": "vi",
-  "text": "cây bút"
- },
- {
-  "dir": "academy_pub",
-  "key": "wmhue",
-  "lang": "vi",
-  "text": "câu đố"
- },
- {
-  "dir": "academy_pub",
-  "key": "1rlsekv",
-  "lang": "vi",
-  "text": "con chuột"
- },
- {
-  "dir": "academy_pub",
-  "key": "1g3dau1",
-  "lang": "vi",
-  "text": "chiếc tất"
- },
- {
-  "dir": "academy_pub",
-  "key": "1bkid7b",
-  "lang": "vi",
-  "text": "số mười"
- },
- {
-  "dir": "academy_pub",
-  "key": "19j93w2",
-  "lang": "vi",
-  "text": "lên trên"
- },
- {
-  "dir": "academy_pub",
-  "key": "1att47k",
-  "lang": "vi",
-  "text": "bình hoa"
- },
- {
-  "dir": "academy_pub",
-  "key": "162wmr9",
-  "lang": "vi",
-  "text": "đồng hồ đeo tay"
- },
- {
-  "dir": "academy_pub",
-  "key": "1nhpswt",
-  "lang": "vi",
-  "text": "vâng, có"
- },
- {
-  "dir": "academy_pub",
-  "key": "1nj6o0a",
-  "lang": "vi",
-  "text": "khóa kéo"
- },
- {
-  "dir": "academy_pub",
-  "key": "1l5wij1",
-  "lang": "vi",
-  "text": "con vịt"
- },
- {
-  "dir": "academy_pub",
-  "key": "1iys7e0",
-  "lang": "vi",
-  "text": "đồng hồ"
- },
- {
-  "dir": "academy_pub",
-  "key": "1weyhpw",
-  "lang": "vi",
-  "text": "cái chuông"
- },
- {
-  "dir": "academy_pub",
-  "key": "1j59wwc",
-  "lang": "vi",
-  "text": "búp bê"
- },
- {
-  "dir": "academy_pub",
-  "key": "tl340k",
-  "lang": "vi",
-  "text": "váy"
- },
- {
-  "dir": "academy_pub",
-  "key": "md4gbn",
-  "lang": "vi",
-  "text": "nụ hôn"
- },
- {
-  "dir": "academy_pub",
-  "key": "95psj8",
-  "lang": "vi",
-  "text": "cờ vua"
- },
- {
-  "dir": "academy_pub",
-  "key": "1i11bvj",
-  "lang": "vi",
-  "text": "bánh nướng"
- },
- {
-  "dir": "academy_pub",
-  "key": "gp6abp",
-  "lang": "vi",
-  "text": "cà phê"
- },
- {
-  "dir": "academy_pub",
-  "key": "fm1tm0",
-  "lang": "vi",
-  "text": "bánh tổ ong"
- },
- {
-  "dir": "academy_pub",
-  "key": "1evou8n",
-  "lang": "vi",
-  "text": "cái ghế"
- },
- {
-  "dir": "academy_pub",
-  "key": "bw2789",
-  "lang": "vi",
-  "text": "phô mai"
- },
- {
-  "dir": "academy_pub",
-  "key": "vh1rco",
-  "lang": "vi",
-  "text": "quả anh đào"
- },
- {
-  "dir": "academy_pub",
-  "key": "19udqxf",
-  "lang": "vi",
-  "text": "con tàu"
- },
- {
-  "dir": "academy_pub",
-  "key": "1pb2hek",
-  "lang": "vi",
-  "text": "vỏ sò"
- },
- {
-  "dir": "academy_pub",
-  "key": "j286m1",
-  "lang": "vi",
-  "text": "số ba"
- },
- {
-  "dir": "academy_pub",
-  "key": "temjix",
-  "lang": "vi",
-  "text": "ngón cái"
- },
- {
-  "dir": "academy_pub",
-  "key": "ni8n0w",
-  "lang": "vi",
-  "text": "răng"
- },
- {
-  "dir": "academy_pub",
-  "key": "bpv08u",
-  "lang": "vi",
-  "text": "nhà vua"
- },
- {
-  "dir": "academy_pub",
-  "key": "nbv4x3",
-  "lang": "vi",
-  "text": "chiếc nhẫn"
- },
- {
-  "dir": "academy_pub",
-  "key": "10jbext",
-  "lang": "vi",
-  "text": "hát"
- },
- {
-  "dir": "academy_pub",
-  "key": "6c9qcx",
-  "lang": "vi",
-  "text": "vịt kêu cạc cạc"
- },
- {
-  "dir": "academy_pub",
-  "key": "dimes0",
-  "lang": "vi",
-  "text": "mưa"
- },
- {
-  "dir": "academy_pub",
-  "key": "13a2bth",
-  "lang": "vi",
-  "text": "con ốc sên"
- },
- {
-  "dir": "academy_pub",
-  "key": "1osp77",
-  "lang": "vi",
-  "text": "tàu hỏa"
- },
- {
-  "dir": "academy_pub",
-  "key": "1afva2r",
-  "lang": "vi",
-  "text": "cái cây"
- },
- {
-  "dir": "academy_pub",
-  "key": "11iw7be",
-  "lang": "vi",
-  "text": "con ong"
- },
- {
-  "dir": "academy_pub",
-  "key": "17vtr95",
-  "lang": "vi",
-  "text": "con cừu"
- },
- {
-  "dir": "academy_pub",
-  "key": "smlg8t",
-  "lang": "vi",
-  "text": "bóng đèn"
- },
- {
-  "dir": "academy_pub",
-  "key": "1lec16v",
-  "lang": "vi",
-  "text": "ban đêm"
- },
- {
-  "dir": "academy_pub",
-  "key": "ysf556",
-  "lang": "vi",
-  "text": "bên phải"
- },
- {
-  "dir": "academy_pub",
-  "key": "1hh1esh",
-  "lang": "vi",
-  "text": "con thuyền"
- },
- {
-  "dir": "academy_pub",
-  "key": "m5gheb",
-  "lang": "vi",
-  "text": "áo choàng"
- },
- {
-  "dir": "academy_pub",
-  "key": "2ylq54",
-  "lang": "vi",
-  "text": "mặt trăng"
- },
- {
-  "dir": "academy_pub",
-  "key": "1udwave",
-  "lang": "vi",
-  "text": "cái thìa"
- },
- {
-  "dir": "academy_pub",
-  "key": "e7ways",
-  "lang": "vi",
-  "text": "sở thú"
- },
- {
-  "dir": "academy_pub",
-  "key": "1lvzqx3",
-  "lang": "vi",
-  "text": "quyển sách"
- },
- {
-  "dir": "academy_pub",
-  "key": "zxlghd",
-  "lang": "vi",
-  "text": "nấu ăn"
- },
- {
-  "dir": "academy_pub",
-  "key": "1nj6eq7",
-  "lang": "vi",
-  "text": "bàn chân"
- },
- {
-  "dir": "academy_pub",
-  "key": "cnwqz1",
-  "lang": "vi",
-  "text": "xe hơi"
- },
- {
-  "dir": "academy_pub",
-  "key": "1n884jt",
-  "lang": "vi",
-  "text": "ngôi sao"
- },
- {
-  "dir": "academy_pub",
-  "key": "16dp6al",
-  "lang": "vi",
-  "text": "công viên"
- },
- {
-  "dir": "academy_pub",
-  "key": "1pc48gj",
-  "lang": "vi",
-  "text": "cái nĩa"
- },
- {
-  "dir": "academy_pub",
-  "key": "myw221",
-  "lang": "vi",
-  "text": "con ngựa"
- },
- {
-  "dir": "academy_pub",
-  "key": "vfadwo",
-  "lang": "vi",
-  "text": "bắp ngô"
- },
- {
-  "dir": "academy_pub",
-  "key": "18fc21f",
-  "lang": "vi",
-  "text": "ví tiền"
- },
- {
-  "dir": "academy_pub",
-  "key": "1ul1wfo",
-  "lang": "vi",
-  "text": "con rùa"
- },
- {
-  "dir": "academy_pub",
-  "key": "3v1z86",
-  "lang": "vi",
-  "text": "y tá"
- },
- {
-  "dir": "academy_pub",
-  "key": "1trolng",
-  "lang": "vi",
-  "text": "con bò"
- },
- {
-  "dir": "academy_pub",
-  "key": "1ubt655",
-  "lang": "vi",
-  "text": "con cú"
- },
- {
-  "dir": "academy_pub",
-  "key": "1rg88qq",
-  "lang": "vi",
-  "text": "thị trấn"
- },
- {
-  "dir": "academy_pub",
-  "key": "c8wgve",
-  "lang": "vi",
-  "text": "đồng xu"
- },
- {
-  "dir": "academy_pub",
-  "key": "85pfmo",
-  "lang": "vi",
-  "text": "dầu"
- },
- {
-  "dir": "academy_pub",
-  "key": "1b9vpq4",
-  "lang": "vi",
-  "text": "chỉ tay"
- },
- {
-  "dir": "academy_pub",
-  "key": "1mlufpx",
-  "lang": "vi",
-  "text": "cái tai"
- },
- {
-  "dir": "academy_pub",
-  "key": "1kilaxu",
-  "lang": "vi",
-  "text": "bộ râu"
- },
- {
-  "dir": "academy_pub",
-  "key": "1cn3o1a",
-  "lang": "vi",
-  "text": "năm"
- },
- {
-  "dir": "academy_pub",
-  "key": "dutzy7",
-  "lang": "vi",
-  "text": "mái tóc"
- },
- {
-  "dir": "academy_pub",
-  "key": "e947pm",
-  "lang": "vi",
-  "text": "hội chợ"
- },
- {
-  "dir": "academy_pub",
-  "key": "lu9c0v",
-  "lang": "vi",
-  "text": "lá thư"
- },
- {
-  "dir": "academy_pub",
-  "key": "98kpa4",
-  "lang": "vi",
-  "text": "cái búa"
- },
- {
-  "dir": "academy_pub",
-  "key": "r999pj",
-  "lang": "vi",
-  "text": "con nhện"
- },
- {
-  "dir": "academy_pub",
-  "key": "10om9hx",
-  "lang": "vi",
-  "text": "Ghép các âm lại, đó là từ nào? Chọn hình đúng."
- },
- {
-  "dir": "academy_pub",
-  "key": "1bn6yt9",
-  "lang": "vi",
-  "text": "bản đồ"
- },
- {
-  "dir": "academy_pub",
-  "key": "1bvc6gu",
-  "lang": "vi",
-  "text": "cái túi"
- },
- {
-  "dir": "academy_pub",
-  "key": "vbdt99",
-  "lang": "vi",
-  "text": "cái giường"
- },
- {
-  "dir": "academy_pub",
-  "key": "mw34zm",
-  "lang": "vi",
-  "text": "thùng rác"
- },
- {
-  "dir": "academy_pub",
-  "key": "1lpy2jf",
-  "lang": "vi",
-  "text": "số sáu"
- },
- {
-  "dir": "academy_pub",
-  "key": "1fdxmqg",
-  "lang": "vi",
-  "text": "đôi môi"
- },
- {
-  "dir": "academy_pub",
-  "key": "1fxuspa",
-  "lang": "vi",
-  "text": "ổ khóa"
- },
- {
-  "dir": "academy_pub",
-  "key": "1puvavz",
-  "lang": "vi",
-  "text": "ngọn đồi"
- },
- {
-  "dir": "academy_pub",
-  "key": "1pwx07j",
-  "lang": "vi",
-  "text": "gà con"
- },
- {
-  "dir": "academy_pub",
-  "key": "1t9cd4t",
-  "lang": "vi",
-  "text": "khoai tây chiên"
- },
- {
-  "dir": "academy_pub",
-  "key": "liosk3",
-  "lang": "vi",
-  "text": "đôi bàn chân"
- },
- {
-  "dir": "academy_pub",
-  "key": "1myweeq",
-  "lang": "vi",
-  "text": "bị đau"
- },
- {
-  "dir": "academy_pub",
-  "key": "1vx65hi",
-  "lang": "vi",
-  "text": "con ếch"
- },
- {
-  "dir": "academy_pub",
-  "key": "6wnj11",
-  "lang": "vi",
-  "text": "cái trống"
- },
- {
-  "dir": "academy_pub",
-  "key": "1tql5fm",
-  "lang": "vi",
-  "text": "bàn tay"
- },
- {
-  "dir": "academy_pub",
-  "key": "3vzn0p",
-  "lang": "vi",
-  "text": "cái lều"
- },
- {
-  "dir": "academy_pub",
-  "key": "yz0d1o",
-  "lang": "vi",
-  "text": "bãi cỏ"
- },
- {
-  "dir": "academy_pub",
-  "key": "msmqmx",
-  "lang": "vi",
-  "text": "Nhìn hình, chọn từ đúng."
- },
- {
-  "dir": "academy_pub",
-  "key": "cehowl",
-  "lang": "vi",
-  "text": "xe buýt"
- },
- {
-  "dir": "academy_pub",
-  "key": "15dkg3e",
-  "lang": "vi",
-  "text": "bé gái"
- },
- {
-  "dir": "academy_pub",
-  "key": "1crf39m",
-  "lang": "vi",
-  "text": "chùm nho"
- },
- {
-  "dir": "academy_pub",
-  "key": "16idbcg",
-  "lang": "vi",
-  "text": "túp lều"
- },
- {
-  "dir": "academy_pub",
-  "key": "vllhw1",
-  "lang": "vi",
-  "text": "nước ép"
- },
- {
-  "dir": "academy_pub",
-  "key": "ha6iks",
-  "lang": "vi",
-  "text": "áo khoác"
- },
- {
-  "dir": "academy_pub",
-  "key": "1q3610r",
-  "lang": "vi",
-  "text": "chìa khóa"
- },
- {
-  "dir": "academy_pub",
-  "key": "1kw0rsy",
-  "lang": "vi",
-  "text": "khúc gỗ"
- },
- {
-  "dir": "academy_pub",
-  "key": "y6s4lv",
-  "lang": "vi",
-  "text": "quả chanh"
- },
- {
-  "dir": "academy_pub",
-  "key": "1ph0k52",
-  "lang": "vi",
-  "text": "cái cốc"
- },
- {
-  "dir": "academy_pub",
-  "key": "1i5a252",
-  "lang": "vi",
-  "text": "cái mũi"
- },
- {
-  "dir": "academy_pub",
-  "key": "q326wg",
-  "lang": "vi",
-  "text": "số chín"
- },
- {
-  "dir": "academy_pub",
-  "key": "17rg8za",
-  "lang": "vi",
-  "text": "cái hộp"
- },
- {
-  "dir": "academy_pub",
-  "key": "1y51z6o",
-  "lang": "vi",
-  "text": "cái chảo"
- },
- {
-  "dir": "academy_pub",
-  "key": "1ar4t1h",
-  "lang": "vi",
-  "text": "bánh pizza"
- },
- {
-  "dir": "academy_pub",
-  "key": "1dhw2nb",
-  "lang": "vi",
-  "text": "yên lặng"
- },
- {
-  "dir": "academy_pub",
-  "key": "lfhh52",
-  "lang": "vi",
-  "text": "người máy"
- },
- {
-  "dir": "academy_pub",
-  "key": "1a2c2un",
-  "lang": "vi",
-  "text": "con rắn"
- },
- {
-  "dir": "academy_pub",
-  "key": "1dw5ttl",
-  "lang": "vi",
-  "text": "vòi nước"
- },
- {
-  "dir": "academy_pub",
-  "key": "1o2qke1",
-  "lang": "vi",
-  "text": "đàn vi-ô-lông"
- },
- {
-  "dir": "academy_pub",
-  "key": "1ng6lip",
-  "lang": "vi",
-  "text": "núi lửa"
- },
- {
-  "dir": "academy_pub",
-  "key": "y2mlt2",
-  "lang": "vi",
-  "text": "cá voi"
- },
- {
-  "dir": "academy_pub",
-  "key": "1enauon",
-  "lang": "vi",
-  "text": "con giun"
- },
- {
-  "dir": "academy_pub",
-  "key": "1jaepcb",
-  "lang": "vi",
-  "text": "con bò đực"
- },
- {
-  "dir": "academy_pub",
-  "key": "m5m1lw",
-  "lang": "vi",
-  "text": "du thuyền"
- },
- {
-  "dir": "academy_pub",
-  "key": "p63rrd",
-  "lang": "vi",
-  "text": "màu vàng"
- },
- {
-  "dir": "academy_pub",
-  "key": "13tcuda",
-  "lang": "vi",
-  "text": "số không"
- },
- {
-  "dir": "academy_pub",
-  "key": "axtj65",
-  "lang": "vi",
-  "text": "Tự đọc câu này, rồi chọn hình đúng."
- },
- {
-  "dir": "academy_pub",
-  "key": "oaisz2",
-  "lang": "vi",
-  "text": "cái ly"
- },
- {
-  "dir": "academy_pub",
-  "key": "w2242h",
-  "lang": "vi",
-  "text": "hươu cao cổ"
- },
- {
-  "dir": "academy_pub",
-  "key": "1u9m8xf",
-  "lang": "vi",
-  "text": "chiếc giày"
- },
- {
-  "dir": "academy_pub",
-  "key": "1e1n7p7",
-  "lang": "vi",
-  "text": "bồn tắm"
- },
- {
-  "dir": "academy_pub",
-  "key": "1ov5gis",
-  "lang": "vi",
-  "text": "bùm"
- },
- {
-  "dir": "academy_pub",
-  "key": "18dwzvn",
-  "lang": "vi",
-  "text": "con mực"
- },
- {
-  "dir": "academy_pub",
-  "key": "15o7av7",
-  "lang": "vi",
-  "text": "sơn vẽ"
- },
- {
-  "dir": "academy_pub",
-  "key": "tmkgl8",
-  "lang": "vi",
-  "text": "chuyến bay"
- },
- {
-  "dir": "academy_pub",
-  "key": "1v5s5ur",
-  "lang": "vi",
-  "text": "con đường"
- },
- {
-  "dir": "academy_pub",
-  "key": "ikkvpl",
-  "lang": "vi",
-  "text": "đồ ăn"
- },
- {
-  "dir": "academy_pub",
-  "key": "yyzhmi",
-  "lang": "vi",
-  "text": "gỗ"
- },
- {
-  "dir": "academy_pub",
-  "key": "ds5ieu",
-  "lang": "vi",
-  "text": "cá mập"
- },
- {
-  "dir": "academy_pub",
-  "key": "38yjya",
-  "lang": "vi",
-  "text": "cơn bão"
- },
- {
-  "dir": "academy_pub",
-  "key": "p4dhe0",
-  "lang": "vi",
-  "text": "bánh hamburger"
- },
- {
-  "dir": "academy_pub",
-  "key": "txarnh",
-  "lang": "vi",
-  "text": "vương miện"
- },
- {
-  "dir": "academy_pub",
-  "key": "1qs7pzp",
-  "lang": "vi",
-  "text": "nhà vệ sinh"
- },
- {
-  "dir": "academy_pub",
-  "key": "6aa89l",
-  "lang": "vi",
-  "text": "bánh răng"
- },
- {
-  "dir": "academy_pub",
-  "key": "705q7x",
-  "lang": "vi",
-  "text": "sân bay"
- },
- {
-  "dir": "academy_pub",
-  "key": "1g4pyzd",
-  "lang": "vi",
-  "text": "bơ"
- },
- {
-  "dir": "academy_pub",
-  "key": "1b2ns52",
-  "lang": "vi",
-  "text": "Nghe số tiếng Anh rồi chọn số đúng."
- },
- {
-  "dir": "academy_pub",
-  "key": "1hkoj1",
-  "lang": "vi",
-  "text": "Số này viết bằng chữ tiếng Anh là gì?"
- },
- {
-  "dir": "academy_pub",
-  "key": "xe1ziu",
-  "lang": "vi",
-  "text": "số một"
- },
- {
-  "dir": "academy_pub",
-  "key": "1cw5tbm",
-  "lang": "vi",
-  "text": "số hai"
- },
- {
-  "dir": "academy_pub",
-  "key": "i752n9",
-  "lang": "vi",
-  "text": "số bốn"
- },
- {
-  "dir": "academy_pub",
-  "key": "1vooqry",
-  "lang": "vi",
-  "text": "số năm"
- },
- {
-  "dir": "academy_pub",
-  "key": "lhywgu",
-  "lang": "vi",
-  "text": "số bảy"
- },
- {
-  "dir": "academy_pub",
-  "key": "1qmvzay",
-  "lang": "vi",
-  "text": "số tám"
- },
- {
-  "dir": "academy_pub",
-  "key": "1svidp4",
-  "lang": "vi",
-  "text": "Ngày tiếp theo là ngày nào?"
- },
- {
-  "dir": "academy_pub",
-  "key": "9gbgn8",
-  "lang": "vi",
-  "text": "Ngày này tiếng Việt là ngày nào?"
- },
- {
-  "dir": "academy_pub",
-  "key": "1pef5gd",
-  "lang": "vi",
-  "text": "thứ Hai"
- },
- {
-  "dir": "academy_pub",
-  "key": "y9lw3k",
-  "lang": "vi",
-  "text": "thứ Ba"
- },
- {
-  "dir": "academy_pub",
-  "key": "1o1al0l",
-  "lang": "vi",
-  "text": "thứ Tư"
- },
- {
-  "dir": "academy_pub",
-  "key": "s2irrx",
-  "lang": "vi",
-  "text": "thứ Năm"
- },
- {
-  "dir": "academy_pub",
-  "key": "1vxups8",
-  "lang": "vi",
-  "text": "thứ Sáu"
- },
- {
-  "dir": "academy_pub",
-  "key": "3qq0i5",
-  "lang": "vi",
-  "text": "thứ Bảy"
- },
- {
-  "dir": "academy_pub",
-  "key": "1sbqbrz",
-  "lang": "vi",
-  "text": "Chủ nhật"
- },
- {
-  "dir": "academy_mia",
-  "key": "1pgsga3",
-  "lang": "vi",
-  "text": "quả táo"
- },
- {
-  "dir": "academy_mia",
-  "key": "1a38wmx",
-  "lang": "vi",
-  "text": "quả bóng"
- },
- {
-  "dir": "academy_mia",
-  "key": "19s3xt2",
-  "lang": "vi",
-  "text": "con mèo"
- },
- {
-  "dir": "academy_mia",
-  "key": "1t0dy5s",
-  "lang": "vi",
-  "text": "con chó"
- },
- {
-  "dir": "academy_mia",
-  "key": "161u1sl",
-  "lang": "vi",
-  "text": "quả trứng"
- },
- {
-  "dir": "academy_mia",
-  "key": "14grqg",
-  "lang": "vi",
-  "text": "con cá"
- },
- {
-  "dir": "academy_mia",
-  "key": "1rjy33m",
-  "lang": "vi",
-  "text": "con dê"
- },
- {
-  "dir": "academy_mia",
-  "key": "rm8o6z",
-  "lang": "vi",
-  "text": "cái mũ"
- },
- {
-  "dir": "academy_mia",
-  "key": "1mnns79",
-  "lang": "vi",
-  "text": "côn trùng"
- },
- {
-  "dir": "academy_mia",
-  "key": "19oqv02",
-  "lang": "vi",
-  "text": "máy bay phản lực"
- },
- {
-  "dir": "academy_mia",
-  "key": "1tg5qxp",
-  "lang": "vi",
-  "text": "con diều"
- },
- {
-  "dir": "academy_mia",
-  "key": "10q13ci",
-  "lang": "vi",
-  "text": "sư tử"
- },
- {
-  "dir": "academy_mia",
-  "key": "kua0pi",
-  "lang": "vi",
-  "text": "con khỉ"
- },
- {
-  "dir": "academy_mia",
-  "key": "sj6b0l",
-  "lang": "vi",
-  "text": "hạt lạc"
- },
- {
-  "dir": "academy_mia",
-  "key": "13dp8ll",
-  "lang": "vi",
-  "text": "bạch tuộc"
- },
- {
-  "dir": "academy_mia",
-  "key": "10xbgwo",
-  "lang": "vi",
-  "text": "con heo"
- },
- {
-  "dir": "academy_mia",
-  "key": "tg7jdv",
-  "lang": "vi",
-  "text": "nữ hoàng"
- },
- {
-  "dir": "academy_mia",
-  "key": "8y6p2h",
-  "lang": "vi",
-  "text": "con thỏ"
- },
- {
-  "dir": "academy_mia",
-  "key": "cdbdxg",
-  "lang": "vi",
-  "text": "mặt trời"
- },
- {
-  "dir": "academy_mia",
-  "key": "6ozn4n",
-  "lang": "vi",
-  "text": "con hổ"
- },
- {
-  "dir": "academy_mia",
-  "key": "zhv91n",
-  "lang": "vi",
-  "text": "cái ô"
- },
- {
-  "dir": "academy_mia",
-  "key": "ot3n0k",
-  "lang": "vi",
-  "text": "xe tải nhỏ"
- },
- {
-  "dir": "academy_mia",
-  "key": "1u0fy5g",
-  "lang": "vi",
-  "text": "mạng nhện"
- },
- {
-  "dir": "academy_mia",
-  "key": "sqygp1",
-  "lang": "vi",
-  "text": "con cáo"
- },
- {
-  "dir": "academy_mia",
-  "key": "ev9pzk",
-  "lang": "vi",
-  "text": "cái yo-yo"
- },
- {
-  "dir": "academy_mia",
-  "key": "71rrk8",
-  "lang": "vi",
-  "text": "ngựa vằn"
- },
- {
-  "dir": "academy_mia",
-  "key": "1vsmfqy",
-  "lang": "vi",
-  "text": "con dơi"
- },
- {
-  "dir": "academy_mia",
-  "key": "1a8ec4",
-  "lang": "vi",
-  "text": "mũ lưỡi trai"
- },
- {
-  "dir": "academy_mia",
-  "key": "1xw0jdl",
-  "lang": "vi",
-  "text": "ba"
- },
- {
-  "dir": "academy_mia",
-  "key": "40jem8",
-  "lang": "vi",
-  "text": "món quà"
- },
- {
-  "dir": "academy_mia",
-  "key": "241vw2",
-  "lang": "vi",
-  "text": "gà mái"
- },
- {
-  "dir": "academy_mia",
-  "key": "1xyf9ql",
-  "lang": "vi",
-  "text": "quần bò"
- },
- {
-  "dir": "academy_mia",
-  "key": "bh3wtj",
-  "lang": "vi",
-  "text": "em bé"
- },
- {
-  "dir": "academy_mia",
-  "key": "jwuyfq",
-  "lang": "vi",
-  "text": "cái chân"
- },
- {
-  "dir": "academy_mia",
-  "key": "1mtkuli",
-  "lang": "vi",
-  "text": "mẹ"
- },
- {
-  "dir": "academy_mia",
-  "key": "gab0gd",
-  "lang": "vi",
-  "text": "cái lưới"
- },
- {
-  "dir": "academy_mia",
-  "key": "cu1gmk",
-  "lang": "vi",
-  "text": "quả cam"
- },
- {
-  "dir": "academy_mia",
-  "key": "h4hm98",
-  "lang": "vi",
-  "text": "cây bút"
- },
- {
-  "dir": "academy_mia",
-  "key": "wmhue",
-  "lang": "vi",
-  "text": "câu đố"
- },
- {
-  "dir": "academy_mia",
-  "key": "1rlsekv",
-  "lang": "vi",
-  "text": "con chuột"
- },
- {
-  "dir": "academy_mia",
-  "key": "1g3dau1",
-  "lang": "vi",
-  "text": "chiếc tất"
- },
- {
-  "dir": "academy_mia",
-  "key": "1bkid7b",
-  "lang": "vi",
-  "text": "số mười"
- },
- {
-  "dir": "academy_mia",
-  "key": "19j93w2",
-  "lang": "vi",
-  "text": "lên trên"
- },
- {
-  "dir": "academy_mia",
-  "key": "1att47k",
-  "lang": "vi",
-  "text": "bình hoa"
- },
- {
-  "dir": "academy_mia",
-  "key": "162wmr9",
-  "lang": "vi",
-  "text": "đồng hồ đeo tay"
- },
- {
-  "dir": "academy_mia",
-  "key": "1nhpswt",
-  "lang": "vi",
-  "text": "vâng, có"
- },
- {
-  "dir": "academy_mia",
-  "key": "1nj6o0a",
-  "lang": "vi",
-  "text": "khóa kéo"
- },
- {
-  "dir": "academy_mia",
-  "key": "1l5wij1",
-  "lang": "vi",
-  "text": "con vịt"
- },
- {
-  "dir": "academy_mia",
-  "key": "1weyhpw",
-  "lang": "vi",
-  "text": "cái chuông"
- },
- {
-  "dir": "academy_mia",
-  "key": "tl340k",
-  "lang": "vi",
-  "text": "váy"
- },
- {
-  "dir": "academy_mia",
-  "key": "md4gbn",
-  "lang": "vi",
-  "text": "nụ hôn"
- },
- {
-  "dir": "academy_mia",
-  "key": "1i11bvj",
-  "lang": "vi",
-  "text": "bánh nướng"
- },
- {
-  "dir": "academy_mia",
-  "key": "gp6abp",
-  "lang": "vi",
-  "text": "cà phê"
- },
- {
-  "dir": "academy_mia",
-  "key": "1evou8n",
-  "lang": "vi",
-  "text": "cái ghế"
- },
- {
-  "dir": "academy_mia",
-  "key": "bw2789",
-  "lang": "vi",
-  "text": "phô mai"
- },
- {
-  "dir": "academy_mia",
-  "key": "19udqxf",
-  "lang": "vi",
-  "text": "con tàu"
- },
- {
-  "dir": "academy_mia",
-  "key": "1pb2hek",
-  "lang": "vi",
-  "text": "vỏ sò"
- },
- {
-  "dir": "academy_mia",
-  "key": "j286m1",
-  "lang": "vi",
-  "text": "số ba"
- },
- {
-  "dir": "academy_mia",
-  "key": "temjix",
-  "lang": "vi",
-  "text": "ngón cái"
- },
- {
-  "dir": "academy_mia",
-  "key": "bpv08u",
-  "lang": "vi",
-  "text": "nhà vua"
- },
- {
-  "dir": "academy_mia",
-  "key": "nbv4x3",
-  "lang": "vi",
-  "text": "chiếc nhẫn"
- },
- {
-  "dir": "academy_mia",
-  "key": "6c9qcx",
-  "lang": "vi",
-  "text": "vịt kêu cạc cạc"
- },
- {
-  "dir": "academy_mia",
-  "key": "dimes0",
-  "lang": "vi",
-  "text": "mưa"
- },
- {
-  "dir": "academy_mia",
-  "key": "13a2bth",
-  "lang": "vi",
-  "text": "con ốc sên"
- },
- {
-  "dir": "academy_mia",
-  "key": "1afva2r",
-  "lang": "vi",
-  "text": "cái cây"
- },
- {
-  "dir": "academy_mia",
-  "key": "11iw7be",
-  "lang": "vi",
-  "text": "con ong"
- },
- {
-  "dir": "academy_mia",
-  "key": "smlg8t",
-  "lang": "vi",
-  "text": "bóng đèn"
- },
- {
-  "dir": "academy_mia",
-  "key": "1lec16v",
-  "lang": "vi",
-  "text": "ban đêm"
- },
- {
-  "dir": "academy_mia",
-  "key": "1hh1esh",
-  "lang": "vi",
-  "text": "con thuyền"
- },
- {
-  "dir": "academy_mia",
-  "key": "2ylq54",
-  "lang": "vi",
-  "text": "mặt trăng"
- },
- {
-  "dir": "academy_mia",
-  "key": "1udwave",
-  "lang": "vi",
-  "text": "cái thìa"
- },
- {
-  "dir": "academy_mia",
-  "key": "1lvzqx3",
-  "lang": "vi",
-  "text": "quyển sách"
- },
- {
-  "dir": "academy_mia",
-  "key": "zxlghd",
-  "lang": "vi",
-  "text": "nấu ăn"
- },
- {
-  "dir": "academy_mia",
-  "key": "cnwqz1",
-  "lang": "vi",
-  "text": "xe hơi"
- },
- {
-  "dir": "academy_mia",
-  "key": "1n884jt",
-  "lang": "vi",
-  "text": "ngôi sao"
- },
- {
-  "dir": "academy_mia",
-  "key": "1pc48gj",
-  "lang": "vi",
-  "text": "cái nĩa"
- },
- {
-  "dir": "academy_mia",
-  "key": "myw221",
-  "lang": "vi",
-  "text": "con ngựa"
- },
- {
-  "dir": "academy_mia",
-  "key": "18fc21f",
-  "lang": "vi",
-  "text": "ví tiền"
- },
- {
-  "dir": "academy_mia",
-  "key": "1ul1wfo",
-  "lang": "vi",
-  "text": "con rùa"
- },
- {
-  "dir": "academy_mia",
-  "key": "1trolng",
-  "lang": "vi",
-  "text": "con bò"
- },
- {
-  "dir": "academy_mia",
-  "key": "1ubt655",
-  "lang": "vi",
-  "text": "con cú"
- },
- {
-  "dir": "academy_mia",
-  "key": "c8wgve",
-  "lang": "vi",
-  "text": "đồng xu"
- },
- {
-  "dir": "academy_mia",
-  "key": "85pfmo",
-  "lang": "vi",
-  "text": "dầu"
- },
- {
-  "dir": "academy_mia",
-  "key": "1mlufpx",
-  "lang": "vi",
-  "text": "cái tai"
- },
- {
-  "dir": "academy_mia",
-  "key": "1kilaxu",
-  "lang": "vi",
-  "text": "bộ râu"
- },
- {
-  "dir": "academy_mia",
-  "key": "dutzy7",
-  "lang": "vi",
-  "text": "mái tóc"
- },
- {
   "dir": "academy_mia",
-  "key": "lu9c0v",
-  "lang": "vi",
-  "text": "lá thư"
+  "key": "fpu8te",
+  "lang": "el",
+  "text": "Άκου και πες το."
  },
  {
-  "dir": "academy_mia",
-  "key": "98kpa4",
+  "dir": "academy_anh",
+  "key": "z98n51",
   "lang": "vi",
-  "text": "cái búa"
+  "text": "Nghe và chạm vào chữ đúng nhé."
  },
  {
   "dir": "academy_mia",
-  "key": "10om9hx",
-  "lang": "vi",
-  "text": "Ghép các âm lại, đó là từ nào? Chọn hình đúng."
+  "key": "d3kdlv",
+  "lang": "el",
+  "text": "Άκου και γράψε τη λέξη."
  },
  {
   "dir": "academy_mia",
@@ -4188,298 +2646,10 @@
   "text": "Ένωσε τους ήχους."
  },
  {
-  "dir": "academy_mia",
-  "key": "1bn6yt9",
+  "dir": "academy_anh",
+  "key": "1dj6eer",
   "lang": "vi",
-  "text": "bản đồ"
- },
- {
-  "dir": "academy_mia",
-  "key": "1lpy2jf",
-  "lang": "vi",
-  "text": "số sáu"
- },
- {
-  "dir": "academy_mia",
-  "key": "1fxuspa",
-  "lang": "vi",
-  "text": "ổ khóa"
- },
- {
-  "dir": "academy_mia",
-  "key": "1j59wwc",
-  "lang": "vi",
-  "text": "búp bê"
- },
- {
-  "dir": "academy_mia",
-  "key": "1pwx07j",
-  "lang": "vi",
-  "text": "gà con"
- },
- {
-  "dir": "academy_mia",
-  "key": "95psj8",
-  "lang": "vi",
-  "text": "cờ vua"
- },
- {
-  "dir": "academy_mia",
-  "key": "1e1n7p7",
-  "lang": "vi",
-  "text": "bồn tắm"
- },
- {
-  "dir": "academy_mia",
-  "key": "1myweeq",
-  "lang": "vi",
-  "text": "bị đau"
- },
- {
-  "dir": "academy_mia",
-  "key": "txarnh",
-  "lang": "vi",
-  "text": "vương miện"
- },
- {
-  "dir": "academy_mia",
-  "key": "1vx65hi",
-  "lang": "vi",
-  "text": "con ếch"
- },
- {
-  "dir": "academy_mia",
-  "key": "3vzn0p",
-  "lang": "vi",
-  "text": "cái lều"
- },
- {
-  "dir": "academy_mia",
-  "key": "oaisz2",
-  "lang": "vi",
-  "text": "cái ly"
- },
- {
-  "dir": "academy_mia",
-  "key": "vbdt99",
-  "lang": "vi",
-  "text": "cái giường"
- },
- {
-  "dir": "academy_mia",
-  "key": "15dkg3e",
-  "lang": "vi",
-  "text": "bé gái"
- },
- {
-  "dir": "academy_mia",
-  "key": "16idbcg",
-  "lang": "vi",
-  "text": "túp lều"
- },
- {
-  "dir": "academy_mia",
-  "key": "mw34zm",
-  "lang": "vi",
-  "text": "thùng rác"
- },
- {
-  "dir": "academy_mia",
-  "key": "vllhw1",
-  "lang": "vi",
-  "text": "nước ép"
- },
- {
-  "dir": "academy_mia",
-  "key": "1kw0rsy",
-  "lang": "vi",
-  "text": "khúc gỗ"
- },
- {
-  "dir": "academy_mia",
-  "key": "1ph0k52",
-  "lang": "vi",
-  "text": "cái cốc"
- },
- {
-  "dir": "academy_mia",
-  "key": "1i5a252",
-  "lang": "vi",
-  "text": "cái mũi"
- },
- {
-  "dir": "academy_mia",
-  "key": "1y51z6o",
-  "lang": "vi",
-  "text": "cái chảo"
- },
- {
-  "dir": "academy_mia",
-  "key": "1dhw2nb",
-  "lang": "vi",
-  "text": "yên lặng"
- },
- {
-  "dir": "academy_mia",
-  "key": "1dw5ttl",
-  "lang": "vi",
-  "text": "vòi nước"
- },
- {
-  "dir": "academy_mia",
-  "key": "cehowl",
-  "lang": "vi",
-  "text": "xe buýt"
- },
- {
-  "dir": "academy_mia",
-  "key": "1o2qke1",
-  "lang": "vi",
-  "text": "đàn vi-ô-lông"
- },
- {
-  "dir": "academy_mia",
-  "key": "y2mlt2",
-  "lang": "vi",
-  "text": "cá voi"
- },
- {
-  "dir": "academy_mia",
-  "key": "17rg8za",
-  "lang": "vi",
-  "text": "cái hộp"
- },
- {
-  "dir": "academy_mia",
-  "key": "m5m1lw",
-  "lang": "vi",
-  "text": "du thuyền"
- },
- {
-  "dir": "academy_mia",
-  "key": "13tcuda",
-  "lang": "vi",
-  "text": "số không"
- },
- {
-  "dir": "academy_mia",
-  "key": "1iys7e0",
-  "lang": "vi",
-  "text": "đồng hồ"
- },
- {
-  "dir": "academy_mia",
-  "key": "fm1tm0",
-  "lang": "vi",
-  "text": "bánh tổ ong"
- },
- {
-  "dir": "academy_mia",
-  "key": "vh1rco",
-  "lang": "vi",
-  "text": "quả anh đào"
- },
- {
-  "dir": "academy_mia",
-  "key": "ni8n0w",
-  "lang": "vi",
-  "text": "răng"
- },
- {
-  "dir": "academy_mia",
-  "key": "10jbext",
-  "lang": "vi",
-  "text": "hát"
- },
- {
-  "dir": "academy_mia",
-  "key": "1osp77",
-  "lang": "vi",
-  "text": "tàu hỏa"
- },
- {
-  "dir": "academy_mia",
-  "key": "17vtr95",
-  "lang": "vi",
-  "text": "con cừu"
- },
- {
-  "dir": "academy_mia",
-  "key": "ysf556",
-  "lang": "vi",
-  "text": "bên phải"
- },
- {
-  "dir": "academy_mia",
-  "key": "m5gheb",
-  "lang": "vi",
-  "text": "áo choàng"
- },
- {
-  "dir": "academy_mia",
-  "key": "e7ways",
-  "lang": "vi",
-  "text": "sở thú"
- },
- {
-  "dir": "academy_mia",
-  "key": "1nj6eq7",
-  "lang": "vi",
-  "text": "bàn chân"
- },
- {
-  "dir": "academy_mia",
-  "key": "16dp6al",
-  "lang": "vi",
-  "text": "công viên"
- },
- {
-  "dir": "academy_mia",
-  "key": "vfadwo",
-  "lang": "vi",
-  "text": "bắp ngô"
- },
- {
-  "dir": "academy_mia",
-  "key": "3v1z86",
-  "lang": "vi",
-  "text": "y tá"
- },
- {
-  "dir": "academy_mia",
-  "key": "1rg88qq",
-  "lang": "vi",
-  "text": "thị trấn"
- },
- {
-  "dir": "academy_mia",
-  "key": "1b9vpq4",
-  "lang": "vi",
-  "text": "chỉ tay"
- },
- {
-  "dir": "academy_mia",
-  "key": "1cn3o1a",
-  "lang": "vi",
-  "text": "năm"
- },
- {
-  "dir": "academy_mia",
-  "key": "e947pm",
-  "lang": "vi",
-  "text": "hội chợ"
- },
- {
-  "dir": "academy_mia",
-  "key": "r999pj",
-  "lang": "vi",
-  "text": "con nhện"
- },
- {
-  "dir": "academy_mia",
-  "key": "1hkoj1",
-  "lang": "vi",
-  "text": "Số này viết bằng chữ tiếng Anh là gì?"
+  "text": "ngồi"
  },
  {
   "dir": "academy_mia",
@@ -4489,98 +2659,32 @@
  },
  {
   "dir": "academy_mia",
-  "key": "xe1ziu",
-  "lang": "vi",
-  "text": "số một"
- },
- {
-  "dir": "academy_mia",
-  "key": "1cw5tbm",
-  "lang": "vi",
-  "text": "số hai"
- },
- {
-  "dir": "academy_mia",
-  "key": "i752n9",
-  "lang": "vi",
-  "text": "số bốn"
- },
- {
-  "dir": "academy_mia",
-  "key": "1vooqry",
-  "lang": "vi",
-  "text": "số năm"
- },
- {
-  "dir": "academy_mia",
-  "key": "lhywgu",
-  "lang": "vi",
-  "text": "số bảy"
- },
- {
-  "dir": "academy_mia",
-  "key": "1qmvzay",
-  "lang": "vi",
-  "text": "số tám"
- },
- {
-  "dir": "academy_mia",
-  "key": "q326wg",
-  "lang": "vi",
-  "text": "số chín"
- },
- {
-  "dir": "academy_mia",
-  "key": "1pef5gd",
-  "lang": "vi",
-  "text": "thứ Hai"
- },
- {
-  "dir": "academy_mia",
-  "key": "y9lw3k",
-  "lang": "vi",
-  "text": "thứ Ba"
- },
- {
-  "dir": "academy_mia",
-  "key": "1o1al0l",
-  "lang": "vi",
-  "text": "thứ Tư"
- },
- {
-  "dir": "academy_mia",
-  "key": "s2irrx",
-  "lang": "vi",
-  "text": "thứ Năm"
- },
- {
-  "dir": "academy_mia",
-  "key": "1vxups8",
-  "lang": "vi",
-  "text": "thứ Sáu"
- },
- {
-  "dir": "academy_mia",
-  "key": "3qq0i5",
-  "lang": "vi",
-  "text": "thứ Bảy"
- },
- {
-  "dir": "academy_mia",
-  "key": "1sbqbrz",
-  "lang": "vi",
-  "text": "Chủ nhật"
- },
- {
-  "dir": "academy_mia",
-  "key": "axtj65",
-  "lang": "vi",
-  "text": "Tự đọc câu này, rồi chọn hình đúng."
- },
- {
-  "dir": "academy_mia",
   "key": "k01qxe",
   "lang": "el",
   "text": "Διάβασε την πρόταση."
+ },
+ {
+  "dir": "academy_anh",
+  "key": "1rxamxk",
+  "lang": "vi",
+  "text": "Nghe màu tiếng Anh rồi chạm vào màu đúng."
+ },
+ {
+  "dir": "academy_anh",
+  "key": "s27fwx",
+  "lang": "vi",
+  "text": "Nghe rồi chạm vào con vật đúng."
+ },
+ {
+  "dir": "academy_anh",
+  "key": "tyt8l",
+  "lang": "vi",
+  "text": "Nghe rồi chạm vào quả đúng."
+ },
+ {
+  "dir": "academy_anh",
+  "key": "vvbp0g",
+  "lang": "vi",
+  "text": "Nghe rồi chạm vào hình đúng."
  }
 ]

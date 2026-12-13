@@ -18,7 +18,7 @@
         <div v-if="s.big" class="big" data-test="teach-big">{{ s.big }}</div>
         <div v-if="s.ipa" class="ipa">{{ s.ipa }}</div>
         <div v-if="s.words.length" class="words">
-          <div v-for="w in s.words" :key="w.word" class="word-card" @click="sayWord(w)">
+          <div v-for="w in s.words" :key="w.word" class="word-card" tabindex="0" role="button" @click="sayWord(w)">
             <span v-if="w.pic" class="pic">{{ w.pic }}</span>
             <span class="en">{{ w.word }}</span>
             <span v-if="w.vi && lang === 'vi'" class="vi">{{ w.vi }}</span>
