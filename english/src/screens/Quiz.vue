@@ -5,7 +5,7 @@
       <div class="dots">
         <span v-for="(r, k) in qs" :key="k" :class="k < i ? (results[k] ? 'ok' : 'bad') : k === i ? 'now' : ''" />
       </div>
-      <span class="title right">Câu {{ i + 1 }} / {{ qs.length }}</span>
+      <span class="title count">Câu {{ i + 1 }} / {{ qs.length }}</span>
     </header>
 
     <div class="prompt">
@@ -123,7 +123,9 @@
       focusFirst() {
         this.$nextTick(() => {
           if (!document.documentElement.classList.contains('tv-nav')) return;
-          const b = this.$el.querySelector('.body .choice:not([disabled])') || this.$el.querySelector('.body button');
+          // ô sáng đặt ngẫu nhiên, để bấm OK ngay không mặc nhiên trúng một vị trí cố định
+          const opts = [...this.$el.querySelectorAll('.body .opt:not([disabled])')];
+          const b = opts.length ? opts[Math.floor(Math.random() * opts.length)] : this.$el.querySelector('.body button');
           if (b) b.focus();
         });
       },
@@ -180,7 +182,7 @@
   .quiz { gap: 1.1rem; }
   .top { display: flex; align-items: center; gap: 1.4rem; border-radius: 999px; padding: 0.7rem 1.8rem 0.7rem 0.9rem; }
   .tag { font-size: 1.6rem; color: #fff; padding: 0.2rem 1.6rem; border-radius: 999px; letter-spacing: 0.06rem; }
-  .right { margin-left: auto; font-size: 1.5rem; }
+  .count { margin-left: auto; font-size: 1.5rem; }
   .prompt { display: flex; align-items: flex-end; gap: 1.2rem; }
   .kidimg { height: 10.5rem; margin-bottom: -0.6rem; }
   .ask { display: flex; flex-direction: column; gap: 0.6rem; flex-grow: 1; }
