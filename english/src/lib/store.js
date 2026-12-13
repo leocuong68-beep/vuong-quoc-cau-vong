@@ -52,8 +52,9 @@ const merge = (s) => {
 };
 const loaded = load();
 merge(loaded);
+// 13/12 22:00 sếp đổi lại: trên TV vẫn 2 tài khoản riêng Tin và Mia (hồ sơ chung 'both' để dành, không dùng)
 if (MIA_ONLY) loaded.current = 'mia';
-else if (loaded.current === 'tin' || loaded.current === 'mia') loaded.current = 'both';
+else if (loaded.current === 'both') loaded.current = null;
 try {
   localStorage.setItem(KEY, JSON.stringify(loaded));
 } catch (e) {
