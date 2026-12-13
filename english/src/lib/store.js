@@ -53,6 +53,26 @@ const merge = (s) => {
 const loaded = load();
 merge(loaded);
 // 13/12 22:00 sếp đổi lại: trên TV vẫn 2 tài khoản riêng Tin và Mia (hồ sơ chung 'both' để dành, không dùng)
+// Sếp chốt 13/12 22:15: phần học chung tối 13/12 (hồ sơ 'both') cộng cho cả Tin và Mia (chạy 1 lần).
+const splitBoth = (st) => {
+  const b = st.profiles.both;
+  if (!b || st.bothSplit) return;
+  const t = st.profiles.tin;
+  const m = st.profiles.mia;
+  const extra = Math.max(0, b.stars - b.spent - ((t.stars - t.spent) + (m.stars - m.spent)));
+  [t, m].forEach((p) => {
+    Object.entries(b.best || {}).forEach(([k, v]) => (p.best[k] = Math.max(Number(p.best[k]) || 0, Number(v) || 0)));
+    Object.entries(b.pending || {}).forEach(([k, v]) => {
+      if (!p.best[k] && (!p.pending[k] || v.got > p.pending[k].got)) p.pending[k] = v;
+    });
+    if (extra) {
+      p.stars += extra;
+      p.log.unshift({ lesson: 'Học chung tối 13/12', note: 'Tin và Mia cùng học', plus: extra, at: Date.now() });
+    }
+  });
+  st.bothSplit = true;
+};
+if (!MIA_ONLY) splitBoth(loaded);
 if (MIA_ONLY) loaded.current = 'mia';
 else if (loaded.current === 'both') loaded.current = null;
 try {
