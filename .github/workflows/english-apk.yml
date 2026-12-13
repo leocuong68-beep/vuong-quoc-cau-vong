@@ -34,13 +34,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            english/android/*.gradle*
+            english/android/**/gradle-wrapper.properties
       - run: npm ci
       - run: npx vitest run
       - run: npm run build
       - run: npx cap sync android
       - name: Build APK
         working-directory: english/android
-        run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug
+        run: |
+          chmod +x gradlew
+          # Maven Central đôi khi trả 429 (quá nhiều yêu cầu): thử lại tối đa 3 lần
+          for i in 1 2 3; do ./gradlew --no-daemon assembleDebug && exit 0; echo "Thử lại lần $i sau 60s"; sleep 60; done; exit 1
       - name: Publish release english-apk
         env:
           GH_TOKEN: ${{ github.token }}
