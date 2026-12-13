@@ -160,21 +160,29 @@ const startPads = () => {
 
 // Giữ nút OK trên remote thì Android gửi Enter lặp lại: một lần giữ vừa chọn đáp án vừa bấm luôn "Tiếp".
 // Chặn phím OK lặp và OK bấm dồn trong 400 ms (sếp báo 13/12: app tự chạy).
+// Cách chặn chắc nhất: đã nhận OK thì bỏ qua mọi OK tiếp theo cho tới khi nút được nhả ra (keyup).
 let lastOk = 0;
+let okHeld = false;
+const isOk = (e) => e.key === 'Enter' || e.key === ' ' || e.key === 'Select';
 const guardOk = (e) => {
-  if (!(e.key === 'Enter' || e.key === ' ' || e.key === 'Select')) return;
+  if (!isOk(e)) return;
   const now = Date.now();
-  if (e.repeat || (!window.__tvNavOff && now - lastOk < 400)) {
+  if (e.repeat || (okHeld && now - lastOk < 5000) || (!window.__tvNavOff && now - lastOk < 400)) {
     e.preventDefault();
     e.stopImmediatePropagation();
     return;
   }
+  okHeld = true;
   lastOk = now;
+};
+const releaseOk = (e) => {
+  if (isOk(e)) okHeld = false;
 };
 
 export const installTvNav = () => {
   if (typeof window === 'undefined') return;
   window.addEventListener('keydown', guardOk, true);
+  window.addEventListener('keyup', releaseOk, true);
   window.addEventListener('keydown', onKey);
   window.addEventListener('gamepadconnected', startPads);
   // chuột / chạm thì tắt khung sáng
