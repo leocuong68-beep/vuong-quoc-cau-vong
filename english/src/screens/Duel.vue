@@ -44,6 +44,9 @@
         <span class="spkwrap"><button type="button" class="speaker" :class="{ 'cur-t': cur.tin === -1 && !out.tin && !done, 'cur-m': cur.mia === -1 && !out.mia && !done }" aria-label="Nghe lại" @click="sayTarget">🔊</button>
         <span v-if="cur.tin === -1 && !out.tin && !done" class="tag tt spk">Tin</span>
         <span v-if="cur.mia === -1 && !out.mia && !done" class="tag tm spk">Mia</span></span>
+        <span class="spkwrap"><button type="button" class="hintbtn" :class="{ on: hintOn, 'cur-t': cur.tin === -2 && !out.tin && !done, 'cur-m': cur.mia === -2 && !out.mia && !done }" @click="showHint">💡 Gợi ý</button>
+        <span v-if="cur.tin === -2 && !out.tin && !done" class="tag tt spk">Tin</span>
+        <span v-if="cur.mia === -2 && !out.mia && !done" class="tag tm spk">Mia</span></span>
       </div>
       <main class="body" :key="i">
         <section v-if="q.show.kind !== 'listen'" class="showbox card pop">
@@ -56,7 +59,7 @@
             v-for="(c, k) in q.choices"
             :key="k"
             class="opt card"
-            :class="{ right: (winner || bothOut) && c.correct, 'wr-t': wrong.tin === k, 'wr-m': wrong.mia === k, 'cur-t': cur.tin === k && !out.tin && !done, 'cur-m': cur.mia === k && !out.mia && !done }"
+            :class="{ right: (winner || bothOut) && c.correct, hinted: hintOn && !done && c.correct, 'wr-t': wrong.tin === k, 'wr-m': wrong.mia === k, 'cur-t': cur.tin === k && !out.tin && !done, 'cur-m': cur.mia === k && !out.mia && !done }"
             @click="pickWith(clickAs, k)"
           >
             <span v-if="cur.tin === k && !out.tin && !done" class="tag tt top">Tin</span>
@@ -69,7 +72,7 @@
           </div>
         </section>
       </main>
-      <p class="hint pill foot">Gạt cần hoặc D-pad để di chuyển ô của mình (gạt lên loa để nghe lại) · nút dưới (A) chọn · sai thì B chọn lại 1 lần · Y chơi lại · X thoát</p>
+      <p class="hint pill foot">Gạt cần hoặc D-pad để di chuyển ô của mình (gạt lên: loa nghe lại, 💡 gợi ý) · nút dưới (A) chọn · sai thì B chọn lại 1 lần · Y chơi lại · X thoát</p>
     </template>
 
     <div v-else class="end">
@@ -152,6 +155,7 @@
         cur: { tin: 0, mia: 0 },
         retry: { tin: 0, mia: 0 },
         clickAs: 'tin',
+        hintOn: false,
         timer: null,
       };
     },
@@ -201,15 +205,24 @@
         this.winner = null;
         this.retry = { tin: 0, mia: 0 };
         this.lastCol = { tin: 0, mia: 0 };
+        this.hintOn = false;
         this.cur = { tin: 0, mia: Math.min(this.q.choices.length - 1, this.cols - 1) };
         window.__esQ = this.q; // cho kiểm thử tự động
         Speech.say([vi(this.q.ask.vi), ...(this.q.target || [])]);
+      },
+      // nút Gợi ý (sếp thêm 13/12): sáng ô đáp án cho cả hai bạn và đọc đáp án
+      showHint() {
+        if (!this.q || this.done) return;
+        this.hintOn = true;
+        const c = this.q.choices.find((x) => x.correct);
+        if (c) Speech.say([vi('Đáp án là'), ...choiceSay(this.q, c)]);
       },
       sayTarget() {
         Speech.say(this.q.target && this.q.target.length ? this.q.target : [vi(this.q.ask.vi)]);
       },
       pickWith(who, k) {
         if (k === -1) return this.q && this.sayTarget(); // ô loa: nghe lại
+        if (k === -2) return this.showHint(); // ô gợi ý
         if (!this.ready || this.over || this.done || this.out[who] || !this.q || k >= this.q.choices.length) return;
         const c = this.q.choices[k];
         if (c.correct) {
@@ -299,8 +312,10 @@
         const c = this.cols;
         let k = this.cur[who];
         // hàng trên cùng gạt lên = lên nút loa; từ loa gạt xuống = về cột cũ
-        if (k === -1) {
+        if (k < 0) {
           if (dir === 'down') this.cur[who] = Math.min(this.lastCol[who] || 0, total - 1);
+          else if (dir === 'right') this.cur[who] = -2;
+          else if (dir === 'left') this.cur[who] = -1;
           return;
         }
         if (dir === 'up' && k < c) {
@@ -386,6 +401,12 @@
   .opt.cur-t.cur-m { outline-offset: 1rem; }
   .tag.top { top: -0.9rem; }
   .spkwrap { position: relative; display: inline-block; }
+  .hintbtn { height: 4.4rem; border: none; border-radius: 999px; background: #fff3c4; box-shadow: 0 0.3rem 0 #e8c95a; font-family: var(--title); font-weight: 800; font-size: 1.5rem; padding: 0 1.3rem; }
+  .hintbtn.on { background: var(--sun); }
+  .hintbtn.cur-t { outline: 0.5rem solid var(--blue); outline-offset: 0.2rem; }
+  .hintbtn.cur-m { outline: 0.5rem solid var(--pink); outline-offset: 0.2rem; }
+  .hintbtn.cur-t.cur-m { outline-offset: 0.9rem; }
+  .opt.hinted { background: #fff8d6; }
   .speaker.cur-t { outline: 0.5rem solid var(--blue); outline-offset: 0.2rem; }
   .speaker.cur-m { outline: 0.5rem solid var(--pink); outline-offset: 0.2rem; }
   .speaker.cur-t.cur-m { outline-offset: 0.9rem; }

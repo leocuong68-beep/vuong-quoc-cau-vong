@@ -6,6 +6,7 @@
         <span v-for="(r, k) in qs" :key="k" :class="k < i ? (results[k] ? 'ok' : 'bad') : k === i ? 'now' : ''" />
       </div>
       <span class="title count">Câu {{ i + 1 }} / {{ qs.length }}</span>
+      <button type="button" class="hintbtn" :class="{ on: hinted }" :disabled="answered" @click="showHint">💡 Gợi ý</button>
     </header>
 
     <div class="prompt">
@@ -37,7 +38,7 @@
           :key="k"
           type="button"
           class="opt card"
-          :class="{ choice: k === 0, right: answered && c.correct, wrong: answered && picked === k && !c.correct }"
+          :class="{ choice: k === 0, right: answered && c.correct, hinted: hinted && !answered && c.correct, wrong: answered && picked === k && !c.correct }"
           :disabled="answered"
           @click="answer(k)"
         >
@@ -55,7 +56,7 @@
     </main>
 
     <div v-if="answered" class="feedback pop" :class="lastOk ? 'good' : 'bad'">
-      <span class="title">{{ lastOk ? 'Đúng rồi! 🎉' : 'Chưa đúng, nhớ nhé!' }}</span>
+      <span class="title">{{ lastOk ? (hinted ? 'Đúng rồi! (có gợi ý nên chưa tính điểm)' : 'Đúng rồi! 🎉') : 'Chưa đúng, nhớ nhé!' }}</span>
       <span v-if="!lastOk && rightText" class="title fix">{{ rightText }}</span>
       <button type="button" class="btn white primary" @click="next">{{ i + 1 < qs.length ? 'Tiếp ▶' : 'Xem kết quả ▶' }}</button>
     </div>
@@ -85,7 +86,7 @@
     emits: ['go', 'back'],
     data() {
       const lesson = lessonById(this.id);
-      return { lesson, qs: lesson ? lesson.make() : [], i: 0, results: [], answered: false, picked: -1, lastOk: false, mood: 'idle', timer: null };
+      return { lesson, qs: lesson ? lesson.make() : [], i: 0, results: [], answered: false, hinted: false, picked: -1, lastOk: false, mood: 'idle', timer: null };
     },
     computed: {
       q() {
@@ -132,6 +133,18 @@
       sayTarget() {
         Speech.say(this.q.target || []);
       },
+      // nút Gợi ý (sếp thêm 13/12): sáng ô đáp án và đọc đáp án; câu đã xem gợi ý không tính đúng
+      showHint() {
+        if (this.answered) return;
+        this.hinted = true;
+        const c = this.q.choices.find((x) => x.correct);
+        if (c) Speech.say([vi('Đáp án là'), ...choiceSay(this.q, c)]);
+        else if (this.q.word) Speech.say([vi('Đáp án là'), en(this.q.word)]);
+        this.$nextTick(() => {
+          const b = this.$el.querySelector('.opt.hinted');
+          if (b && document.documentElement.classList.contains('tv-nav')) b.focus();
+        });
+      },
       answer(k) {
         if (this.answered) return;
         this.picked = k;
@@ -143,7 +156,7 @@
       record(ok, picked = []) {
         this.answered = true;
         this.lastOk = ok;
-        this.results.push(ok);
+        this.results.push(ok && !this.hinted); // đã xem gợi ý: không tính điểm câu này
         this.mood = ok ? 'cheer' : 'oops';
         if (ok) sfx.ok();
         else sfx.bad();
@@ -161,6 +174,7 @@
         if (this.i + 1 >= this.qs.length) return this.finish();
         this.i++;
         this.answered = false;
+        this.hinted = false;
         this.picked = -1;
         this.start();
       },
@@ -183,6 +197,10 @@
   .top { display: flex; align-items: center; gap: 1.4rem; border-radius: 999px; padding: 0.7rem 1.8rem 0.7rem 0.9rem; }
   .tag { font-size: 1.6rem; color: #fff; padding: 0.2rem 1.6rem; border-radius: 999px; letter-spacing: 0.06rem; }
   .count { margin-left: auto; font-size: 1.5rem; }
+  .hintbtn { border: none; border-radius: 999px; background: #fff3c4; box-shadow: 0 0.3rem 0 #e8c95a; font-family: var(--title); font-weight: 800; font-size: 1.3rem; padding: 0.35rem 1.1rem; }
+  .hintbtn.on { background: var(--sun); }
+  .hintbtn[disabled] { opacity: 0.5; }
+  .opt.hinted { box-shadow: 0 0 0 0.5rem var(--sun), 0 0 2rem 0.6rem rgba(255, 201, 60, 0.7); }
   .prompt { display: flex; align-items: flex-end; gap: 1.2rem; }
   .kidimg { height: 10.5rem; margin-bottom: -0.6rem; }
   .ask { display: flex; flex-direction: column; gap: 0.6rem; flex-grow: 1; }
