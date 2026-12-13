@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">English Steps</string>
+    <string name="title_activity_main">English Steps</string>
+    <string name="package_name">com.leocuong.englishsteps</string>
+    <string name="custom_url_scheme">com.leocuong.englishsteps</string>
+</resources>

@@ -92,3 +92,10 @@ Fork từ https://github.com/timmalich/edukiz (MIT), ngày 12/11/2026.
 - Tiếng Anh trong Lớp học của Mia dùng giọng giáo viên của Tin Tin (`sounds/academy/en`, Wiselady), không dùng giọng bé; tiếng Việt và Hy Lạp của Mia giữ Lovely_Girl.
 - Cập nhật (23/11/2026): chỉ lưu sẵn mã game (js/css/html/svg, ~130 file); hình và âm thanh lưu khi dùng tới. Service worker `skipWaiting` + `clientsClaim`; mỗi lần mở game (và 10 phút một lần ngoài màn câu hỏi) so `version.json` với `APP_BUILD`, khác thì tự cập nhật.
 - Bài viết in (23/11/2026): mỗi bài Tiếng Anh (bảng chữ cái + 27 bài phonics) có phiếu PDF ở `public/worksheets/ph-*.pdf` (trang tập viết đồ theo + trang bài tập). Qua phần chơi 8/10 thì bài ở trạng thái "✏️ Chờ duyệt": ba mẹ bấm In, bé làm trên giấy, ba mẹ nhập mã 6868 → mới tính qua bài (sao, mở bài sau). Tạo lại phiếu: `node scripts/make-worksheets.mjs > /tmp/worksheets.json && python3 scripts/worksheets.py /tmp/worksheets.json public/worksheets` (cần reportlab; chữ vẽ bằng nét trong `scripts/tracing.py`).
+
+## App học tiếng Anh mới "English Steps" (13/12/2026)
+
+- Sếp chốt làm app mới, không dựa giao diện và giáo trình Rainbow cũ; Rainbow giữ nguyên. App ở thư mục `english/` (Vue 3 + Vite + Capacitor), ghi chú vận hành ở `english/README.md`.
+- Trước khi thêm, nội dung repo được lưu ở nhánh `luu-tru-rainbow-2026-12-13`.
+- Web: build `english/` rồi chép `english/dist/` vào `rainbow/english/` của repo `leocuong-www`. Khi deploy Rainbow vào `rainbow/`, đừng xoá thư mục con `english/`.
+- App Google TV: workflow `english-apk.yml` build APK, đăng ở release `english-apk`.

@@ -1,0 +1,50 @@
+name: English Steps APK (Google TV)
+
+# Đóng gói app học tiếng Anh (thư mục english/) thành APK cho Google TV / Android.
+# APK mới nhất ở release "english-apk": https://github.com/leocuong68-beep/vuong-quoc-cau-vong/releases/tag/english-apk
+on:
+  push:
+    branches: [main]
+    paths: ['english/**', '.github/workflows/english-apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: english-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: english
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            english
+            .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - run: npx vitest run
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Build APK
+        working-directory: english/android
+        run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug
+      - name: Publish release english-apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk english-steps.apk
+          gh release view english-apk >/dev/null 2>&1 || gh release create english-apk --title "English Steps (Google TV)" --notes "APK mới nhất của app học tiếng Anh, tự build từ thư mục english/."
+          gh release upload english-apk english-steps.apk --clobber

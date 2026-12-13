@@ -1,0 +1,87 @@
+// Tiến độ, sao và ví quà — lưu trên máy (localStorage), mỗi nhân vật một hồ sơ riêng.
+// Luật sếp chốt 13/12/2026:
+//  - 8/9/10 câu đúng = 1/2/3 sao.
+//  - Chỉ cộng phần vượt kỷ lục của bài: 2 → 3 sao cộng 1; bài đã 3 sao làm lại không cộng.
+//  - Bài có trang vở: tô vở xong, ba mẹ nhập mã thì sao mới vào ví.
+//  - 1 sao = 1 cent (10 sao = 10 cent, 100 sao = 1 €). Đủ 2 € (200 sao) bé chọn quà hoặc để dành.
+import { reactive, watch } from 'vue';
+
+export const PARENT_CODE = '6868';
+export const GIFT_AT = 200;
+export const CHARACTERS = {
+  tin: { id: 'tin', name: 'Tin', kidName: 'Tin Tin', vo: 'tintin', color: '#3AA0FF', img: { idle: 'img/tin/idle.webp', cheer: 'img/tin/cheer.webp', wow: 'img/tin/wow.webp', think: 'img/tin/think.webp', oops: 'img/tin/oops.webp' } },
+  mia: { id: 'mia', name: 'Mia', kidName: 'Mia', vo: 'mia', color: '#FF5FA2', img: { idle: 'img/mia/think.webp', cheer: 'img/mia/cheer.webp', wow: 'img/mia/wow.webp', think: 'img/mia/think.webp', oops: 'img/mia/oops.webp' } },
+};
+
+const KEY = 'english-steps-v1';
+const blank = () => ({ best: {}, pending: {}, stars: 0, spent: 0, log: [], gifts: [] });
+const load = () => {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && s.profiles) return s;
+  } catch (e) {
+    // dữ liệu hỏng: làm lại từ đầu
+  }
+  return { current: null, profiles: { tin: blank(), mia: blank() } };
+};
+
+export const state = reactive(load());
+watch(state, (s) => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(s));
+  } catch (e) {
+    // hết chỗ lưu
+  }
+}, { deep: true });
+
+export const profile = () => state.profiles[state.current] || state.profiles.tin;
+export const character = () => CHARACTERS[state.current] || CHARACTERS.tin;
+export const starsFor = (score) => (score >= 10 ? 3 : score >= 9 ? 2 : score >= 8 ? 1 : 0);
+export const wallet = () => {
+  const p = profile();
+  return { stars: p.stars - p.spent, euro: (p.stars - p.spent) / 100 };
+};
+export const euro = (stars) => (stars / 100).toFixed(2).replace('.', ',') + ' €';
+
+const credit = (p, lessonId, title, got) => {
+  const before = Number(p.best[lessonId]) || 0;
+  const plus = Math.max(0, got - before);
+  if (got > before) p.best[lessonId] = got;
+  p.stars += plus;
+  p.log.unshift({ lesson: title, note: before ? before + ' → ' + got + ' sao' : 'lần đầu ' + got + ' sao', plus, at: Date.now() });
+  p.log.splice(20);
+  return plus;
+};
+
+// Kết quả một lần làm bài. needsBook: bài có trang vở → giữ chờ ba mẹ xác nhận.
+// Trả về số sao sẽ cộng (ngay, hoặc sau khi xác nhận).
+export const finishLesson = (lessonId, title, score, needsBook) => {
+  const p = profile();
+  const got = starsFor(score);
+  const before = Math.max(Number(p.best[lessonId]) || 0, (p.pending[lessonId] && p.pending[lessonId].got) || 0);
+  if (!got) return { got, plus: 0, waiting: false };
+  if (needsBook && !p.best[lessonId]) {
+    // chưa từng hoàn thành bài này: phải tô vở trước
+    if (got > before || !p.pending[lessonId]) p.pending[lessonId] = { got: Math.max(got, before), title };
+    return { got, plus: Math.max(0, got - (Number(p.best[lessonId]) || 0)), waiting: true };
+  }
+  return { got, plus: credit(p, lessonId, title, got), waiting: false };
+};
+export const confirmBook = (lessonId) => {
+  const p = profile();
+  const w = p.pending[lessonId];
+  if (!w) return 0;
+  delete p.pending[lessonId];
+  return credit(p, lessonId, w.title, w.got);
+};
+export const isDone = (lessonId) => (Number(profile().best[lessonId]) || 0) > 0;
+export const bestOf = (lessonId) => Number(profile().best[lessonId]) || 0;
+export const isPending = (lessonId) => !!profile().pending[lessonId];
+export const redeemGift = (what) => {
+  const p = profile();
+  if (p.stars - p.spent < GIFT_AT) return false;
+  p.spent += GIFT_AT;
+  p.gifts.unshift({ what: what || 'Quà 2 €', at: Date.now() });
+  p.log.unshift({ lesson: 'Đổi quà', note: what || 'quà 2 €', plus: -GIFT_AT, at: Date.now() });
+  return true;
+};

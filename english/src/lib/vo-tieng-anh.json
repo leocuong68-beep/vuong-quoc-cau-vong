@@ -1,0 +1,1841 @@
+{
+ "_nguon": "Vở tập tô tiếng Anh Bộ 1 (a–z) + Bộ 2 (UK National Curriculum Year 1). Dữ liệu dùng chung cho Rainbow và Vườn Từ Nhí. Hình: emoji (Noto Color Emoji, Apache 2.0). Giọng: Anh–Anh.",
+ "chu_cai": [
+  {
+   "chu": "a",
+   "tu_khoa": "apple",
+   "am": "/a/",
+   "tu": [
+    "apple",
+    "cat",
+    "hat",
+    "map",
+    "bag"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 1
+   }
+  },
+  {
+   "chu": "b",
+   "tu_khoa": "ball",
+   "am": "/b/",
+   "tu": [
+    "ball",
+    "bat",
+    "bed",
+    "bus",
+    "bug"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 2
+   }
+  },
+  {
+   "chu": "c",
+   "tu_khoa": "cat",
+   "am": "/k/",
+   "tu": [
+    "cat",
+    "cap",
+    "car",
+    "cow",
+    "cake"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 3
+   }
+  },
+  {
+   "chu": "d",
+   "tu_khoa": "dog",
+   "am": "/d/",
+   "tu": [
+    "dog",
+    "dad",
+    "duck",
+    "drum",
+    "red"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 4
+   }
+  },
+  {
+   "chu": "e",
+   "tu_khoa": "egg",
+   "am": "/e/",
+   "tu": [
+    "egg",
+    "bed",
+    "hen",
+    "pen",
+    "ten"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 5
+   }
+  },
+  {
+   "chu": "f",
+   "tu_khoa": "fish",
+   "am": "/f/",
+   "tu": [
+    "fish",
+    "fox",
+    "frog",
+    "foot",
+    "fire"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 6
+   }
+  },
+  {
+   "chu": "g",
+   "tu_khoa": "goat",
+   "am": "/g/",
+   "tu": [
+    "goat",
+    "gift",
+    "girl",
+    "grapes",
+    "bag"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 7
+   }
+  },
+  {
+   "chu": "h",
+   "tu_khoa": "hat",
+   "am": "/h/",
+   "tu": [
+    "hat",
+    "hen",
+    "hut",
+    "hand",
+    "horse"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 8
+   }
+  },
+  {
+   "chu": "i",
+   "tu_khoa": "insect",
+   "am": "/i/",
+   "tu": [
+    "insect",
+    "pig",
+    "bin",
+    "six",
+    "lip"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 9
+   }
+  },
+  {
+   "chu": "j",
+   "tu_khoa": "jet",
+   "am": "/j/",
+   "tu": [
+    "jet",
+    "jeans",
+    "juice",
+    "jacket",
+    "jigsaw"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 10
+   }
+  },
+  {
+   "chu": "k",
+   "tu_khoa": "kite",
+   "am": "/k/",
+   "tu": [
+    "kite",
+    "kid",
+    "king",
+    "key",
+    "kiwi"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 11
+   }
+  },
+  {
+   "chu": "l",
+   "tu_khoa": "lion",
+   "am": "/l/",
+   "tu": [
+    "lion",
+    "leg",
+    "log",
+    "lemon",
+    "leaf"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 12
+   }
+  },
+  {
+   "chu": "m",
+   "tu_khoa": "monkey",
+   "am": "/m/",
+   "tu": [
+    "monkey",
+    "mum",
+    "mug",
+    "map",
+    "moon"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 13
+   }
+  },
+  {
+   "chu": "n",
+   "tu_khoa": "nut",
+   "am": "/n/",
+   "tu": [
+    "nut",
+    "net",
+    "nose",
+    "nine",
+    "ten"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 14
+   }
+  },
+  {
+   "chu": "o",
+   "tu_khoa": "octopus",
+   "am": "/o/",
+   "tu": [
+    "octopus",
+    "orange",
+    "dog",
+    "box",
+    "fox"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 15
+   }
+  },
+  {
+   "chu": "p",
+   "tu_khoa": "pig",
+   "am": "/p/",
+   "tu": [
+    "pig",
+    "pen",
+    "pan",
+    "pizza",
+    "panda"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 16
+   }
+  },
+  {
+   "chu": "q",
+   "tu_khoa": "queen",
+   "am": "/kw/",
+   "tu": [
+    "queen",
+    "quiz",
+    "quiet",
+    "duck",
+    "squid"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 17
+   }
+  },
+  {
+   "chu": "r",
+   "tu_khoa": "rabbit",
+   "am": "/r/",
+   "tu": [
+    "rabbit",
+    "rat",
+    "ring",
+    "robot",
+    "rain"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 18
+   }
+  },
+  {
+   "chu": "s",
+   "tu_khoa": "sun",
+   "am": "/s/",
+   "tu": [
+    "sun",
+    "sock",
+    "star",
+    "snake",
+    "bus"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 19
+   }
+  },
+  {
+   "chu": "t",
+   "tu_khoa": "tiger",
+   "am": "/t/",
+   "tu": [
+    "tiger",
+    "ten",
+    "tap",
+    "tent",
+    "tree"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 20
+   }
+  },
+  {
+   "chu": "u",
+   "tu_khoa": "umbrella",
+   "am": "/u/",
+   "tu": [
+    "umbrella",
+    "up",
+    "bus",
+    "cup",
+    "duck"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 21
+   }
+  },
+  {
+   "chu": "v",
+   "tu_khoa": "van",
+   "am": "/v/",
+   "tu": [
+    "van",
+    "vase",
+    "violin",
+    "volcano",
+    "five"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 22
+   }
+  },
+  {
+   "chu": "w",
+   "tu_khoa": "web",
+   "am": "/w/",
+   "tu": [
+    "web",
+    "watch",
+    "whale",
+    "worm",
+    "window"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 23
+   }
+  },
+  {
+   "chu": "x",
+   "tu_khoa": "fox",
+   "am": "/ks/",
+   "tu": [
+    "fox",
+    "box",
+    "six",
+    "ox",
+    "taxi"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 24
+   }
+  },
+  {
+   "chu": "y",
+   "tu_khoa": "yoyo",
+   "am": "/y/",
+   "tu": [
+    "yes",
+    "yacht",
+    "yellow",
+    "yarn",
+    "toy"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 25
+   }
+  },
+  {
+   "chu": "z",
+   "tu_khoa": "zebra",
+   "am": "/z/",
+   "tu": [
+    "zebra",
+    "zip",
+    "zero",
+    "zoo",
+    "pizza"
+   ],
+   "vo": {
+    "bo": 1,
+    "trang": 26
+   }
+  }
+ ],
+ "am_ghep": [
+  {
+   "id": "ck",
+   "am": "ck",
+   "tu_khoa": "duck",
+   "goi_y_vi": "ck đọc /k/, đứng cuối từ sau nguyên âm ngắn",
+   "tu": [
+    "duck",
+    "sock",
+    "clock",
+    "lock",
+    "chick"
+   ],
+   "cau": "I can see a duck.",
+   "vo": {
+    "bo": 2,
+    "trang": 1
+   }
+  },
+  {
+   "id": "ll",
+   "am": "ll",
+   "tu_khoa": "bell",
+   "goi_y_vi": "ll đọc /l/, hai chữ l đứng cuối từ",
+   "tu": [
+    "bell",
+    "ball",
+    "doll",
+    "shell",
+    "hill"
+   ],
+   "cau": "The bell is on the hill.",
+   "vo": {
+    "bo": 2,
+    "trang": 2
+   }
+  },
+  {
+   "id": "ss",
+   "am": "ss",
+   "tu_khoa": "dress",
+   "goi_y_vi": "ss đọc /s/, hai chữ s đứng cuối từ",
+   "tu": [
+    "dress",
+    "kiss",
+    "chess",
+    "glass",
+    "grass"
+   ],
+   "cau": "Mum has a red dress.",
+   "vo": {
+    "bo": 2,
+    "trang": 3
+   }
+  },
+  {
+   "id": "ff",
+   "am": "ff",
+   "tu_khoa": "muffin",
+   "goi_y_vi": "ff đọc /f/",
+   "tu": [
+    "muffin",
+    "coffee",
+    "waffle",
+    "giraffe",
+    "cliff"
+   ],
+   "cau": "Dad has a muffin.",
+   "vo": {
+    "bo": 2,
+    "trang": 4
+   }
+  },
+  {
+   "id": "ch",
+   "am": "ch",
+   "tu_khoa": "chair",
+   "goi_y_vi": "ch đọc /ch/ như “ch” tiếng Việt",
+   "tu": [
+    "chair",
+    "cheese",
+    "cherry",
+    "chips",
+    "church"
+   ],
+   "cau": "I sit on a chair.",
+   "vo": {
+    "bo": 2,
+    "trang": 5
+   }
+  },
+  {
+   "id": "sh",
+   "am": "sh",
+   "tu_khoa": "ship",
+   "goi_y_vi": "sh đọc /sh/, như khi bảo “suỵt”",
+   "tu": [
+    "ship",
+    "shell",
+    "fish",
+    "shoe",
+    "sheep"
+   ],
+   "cau": "A fish is in the sea.",
+   "vo": {
+    "bo": 2,
+    "trang": 6
+   }
+  },
+  {
+   "id": "th",
+   "am": "th",
+   "tu_khoa": "three",
+   "goi_y_vi": "th: lưỡi đặt giữa hai hàm răng rồi thổi hơi",
+   "tu": [
+    "three",
+    "thumb",
+    "teeth",
+    "bath",
+    "mouth"
+   ],
+   "cau": "I have a bath.",
+   "vo": {
+    "bo": 2,
+    "trang": 7
+   }
+  },
+  {
+   "id": "ng",
+   "am": "ng",
+   "tu_khoa": "king",
+   "goi_y_vi": "ng đọc /ng/ như “ng” tiếng Việt",
+   "tu": [
+    "king",
+    "ring",
+    "sing",
+    "bang",
+    "spring"
+   ],
+   "cau": "The king can sing.",
+   "vo": {
+    "bo": 2,
+    "trang": 8
+   }
+  },
+  {
+   "id": "qu",
+   "am": "qu",
+   "tu_khoa": "queen",
+   "goi_y_vi": "qu đọc /kw/",
+   "tu": [
+    "queen",
+    "quack",
+    "quiz",
+    "squid",
+    "liquid"
+   ],
+   "cau": "The duck can quack.",
+   "vo": {
+    "bo": 2,
+    "trang": 9
+   }
+  },
+  {
+   "id": "ai",
+   "am": "ai",
+   "tu_khoa": "rain",
+   "goi_y_vi": "ai đọc /ây/",
+   "tu": [
+    "rain",
+    "snail",
+    "train",
+    "paint",
+    "mail"
+   ],
+   "cau": "A snail in the rain.",
+   "vo": {
+    "bo": 2,
+    "trang": 10
+   }
+  },
+  {
+   "id": "ee",
+   "am": "ee",
+   "tu_khoa": "tree",
+   "goi_y_vi": "ee đọc /i/ kéo dài",
+   "tu": [
+    "tree",
+    "bee",
+    "sheep",
+    "feet",
+    "green"
+   ],
+   "cau": "A bee is in the tree.",
+   "vo": {
+    "bo": 2,
+    "trang": 11
+   }
+  },
+  {
+   "id": "igh",
+   "am": "igh",
+   "tu_khoa": "light",
+   "goi_y_vi": "igh đọc /ai/, chữ g và h không đọc",
+   "tu": [
+    "light",
+    "night",
+    "right",
+    "flight",
+    "bright"
+   ],
+   "cau": "The light is on at night.",
+   "vo": {
+    "bo": 2,
+    "trang": 12
+   }
+  },
+  {
+   "id": "oa",
+   "am": "oa",
+   "tu_khoa": "boat",
+   "goi_y_vi": "oa đọc /âu/",
+   "tu": [
+    "boat",
+    "goat",
+    "coat",
+    "road",
+    "toast"
+   ],
+   "cau": "The goat is in the boat.",
+   "vo": {
+    "bo": 2,
+    "trang": 13
+   }
+  },
+  {
+   "id": "oo-dai",
+   "am": "oo",
+   "tu_khoa": "moon",
+   "goi_y_vi": "oo dài đọc /u/ kéo dài",
+   "tu": [
+    "moon",
+    "spoon",
+    "zoo",
+    "food",
+    "boot"
+   ],
+   "cau": "The moon is up.",
+   "vo": {
+    "bo": 2,
+    "trang": 14
+   }
+  },
+  {
+   "id": "oo-ngan",
+   "am": "oo",
+   "tu_khoa": "book",
+   "goi_y_vi": "oo ngắn đọc /u/ ngắn",
+   "tu": [
+    "book",
+    "cook",
+    "foot",
+    "wood",
+    "hook"
+   ],
+   "cau": "I look at a book.",
+   "vo": {
+    "bo": 2,
+    "trang": 15
+   }
+  },
+  {
+   "id": "ar",
+   "am": "ar",
+   "tu_khoa": "car",
+   "goi_y_vi": "ar đọc /a/ kéo dài, không uốn lưỡi (giọng Anh)",
+   "tu": [
+    "car",
+    "star",
+    "park",
+    "shark",
+    "arm"
+   ],
+   "cau": "I can see a star.",
+   "vo": {
+    "bo": 2,
+    "trang": 16
+   }
+  },
+  {
+   "id": "or",
+   "am": "or",
+   "tu_khoa": "fork",
+   "goi_y_vi": "or đọc /o/ kéo dài",
+   "tu": [
+    "fork",
+    "horse",
+    "corn",
+    "storm",
+    "torch"
+   ],
+   "cau": "A horse eats corn.",
+   "vo": {
+    "bo": 2,
+    "trang": 17
+   }
+  },
+  {
+   "id": "ur",
+   "am": "ur",
+   "tu_khoa": "purse",
+   "goi_y_vi": "ur đọc /ơ/ kéo dài",
+   "tu": [
+    "purse",
+    "turtle",
+    "nurse",
+    "burger",
+    "hurt"
+   ],
+   "cau": "The nurse has a purse.",
+   "vo": {
+    "bo": 2,
+    "trang": 18
+   }
+  },
+  {
+   "id": "ow",
+   "am": "ow",
+   "tu_khoa": "cow",
+   "goi_y_vi": "ow đọc /ao/",
+   "tu": [
+    "cow",
+    "owl",
+    "town",
+    "crown",
+    "flower"
+   ],
+   "cau": "A cow and an owl.",
+   "vo": {
+    "bo": 2,
+    "trang": 19
+   }
+  },
+  {
+   "id": "oi",
+   "am": "oi",
+   "tu_khoa": "coin",
+   "goi_y_vi": "oi đọc /oi/",
+   "tu": [
+    "coin",
+    "oil",
+    "point",
+    "toilet",
+    "noise"
+   ],
+   "cau": "I have a coin.",
+   "vo": {
+    "bo": 2,
+    "trang": 20
+   }
+  },
+  {
+   "id": "ear",
+   "am": "ear",
+   "tu_khoa": "ear",
+   "goi_y_vi": "ear đọc /ia/",
+   "tu": [
+    "ear",
+    "beard",
+    "year",
+    "gear",
+    "hear"
+   ],
+   "cau": "I can hear with my ear.",
+   "vo": {
+    "bo": 2,
+    "trang": 21
+   }
+  },
+  {
+   "id": "air",
+   "am": "air",
+   "tu_khoa": "chair",
+   "goi_y_vi": "air đọc /e-ơ/",
+   "tu": [
+    "chair",
+    "hair",
+    "fair",
+    "airport",
+    "air"
+   ],
+   "cau": "She has long hair.",
+   "vo": {
+    "bo": 2,
+    "trang": 22
+   }
+  },
+  {
+   "id": "er",
+   "am": "er",
+   "tu_khoa": "letter",
+   "goi_y_vi": "er cuối từ đọc nhẹ /ơ/",
+   "tu": [
+    "letter",
+    "hammer",
+    "spider",
+    "butter",
+    "tiger"
+   ],
+   "cau": "A spider on a letter.",
+   "vo": {
+    "bo": 2,
+    "trang": 23
+   }
+  }
+ ],
+ "so": [
+  {
+   "chu_so": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "tu": [
+    "one",
+    "two",
+    "three",
+    "four",
+    "five"
+   ]
+  },
+  {
+   "chu_so": [
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "tu": [
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten"
+   ]
+  }
+ ],
+ "ngay": [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday"
+ ],
+ "tu_nho_mat_chu": [
+  "the",
+  "a",
+  "do",
+  "to",
+  "today",
+  "of",
+  "said",
+  "says",
+  "are",
+  "were",
+  "was",
+  "is",
+  "his",
+  "has",
+  "I",
+  "you",
+  "your",
+  "they",
+  "be",
+  "he",
+  "me",
+  "she",
+  "we",
+  "no",
+  "go",
+  "so",
+  "by",
+  "my",
+  "here",
+  "there",
+  "where",
+  "love",
+  "come",
+  "some",
+  "one",
+  "once",
+  "ask",
+  "friend",
+  "school",
+  "put",
+  "push",
+  "pull",
+  "full",
+  "house",
+  "our"
+ ],
+ "cau": [
+  [
+   "I can see a cat.",
+   "The dog is big.",
+   "My name is <tên bé>.",
+   "I like red.",
+   "We go to school."
+  ],
+  [
+   "Can a fish swim?",
+   "I have a hat and a bag.",
+   "Mum and Dad can sing.",
+   "Is it hot today?",
+   "The sun is up."
+  ]
+ ],
+ "tu": {
+  "Friday": {
+   "hinh": "",
+   "vi": "thứ Sáu"
+  },
+  "Monday": {
+   "hinh": "",
+   "vi": "thứ Hai"
+  },
+  "Saturday": {
+   "hinh": "",
+   "vi": "thứ Bảy"
+  },
+  "Sunday": {
+   "hinh": "",
+   "vi": "Chủ nhật"
+  },
+  "Thursday": {
+   "hinh": "",
+   "vi": "thứ Năm"
+  },
+  "Tuesday": {
+   "hinh": "",
+   "vi": "thứ Ba"
+  },
+  "Wednesday": {
+   "hinh": "",
+   "vi": "thứ Tư"
+  },
+  "air": {
+   "hinh": "💨",
+   "vi": "không khí"
+  },
+  "airport": {
+   "hinh": "🛬",
+   "vi": "sân bay"
+  },
+  "apple": {
+   "hinh": "🍎",
+   "vi": "quả táo"
+  },
+  "arm": {
+   "hinh": "💪",
+   "vi": "cánh tay"
+  },
+  "bag": {
+   "hinh": "👜",
+   "vi": "cái túi"
+  },
+  "ball": {
+   "hinh": "⚽",
+   "vi": "quả bóng"
+  },
+  "bang": {
+   "hinh": "💥",
+   "vi": "bùm"
+  },
+  "bat": {
+   "hinh": "🦇",
+   "vi": "con dơi"
+  },
+  "bath": {
+   "hinh": "🛁",
+   "vi": "bồn tắm"
+  },
+  "beard": {
+   "hinh": "🧔",
+   "vi": "bộ râu"
+  },
+  "bed": {
+   "hinh": "🛏️",
+   "vi": "cái giường"
+  },
+  "bee": {
+   "hinh": "🐝",
+   "vi": "con ong"
+  },
+  "bell": {
+   "hinh": "🔔",
+   "vi": "cái chuông"
+  },
+  "bin": {
+   "hinh": "🗑️",
+   "vi": "thùng rác"
+  },
+  "boat": {
+   "hinh": "⛵",
+   "vi": "con thuyền"
+  },
+  "book": {
+   "hinh": "📖",
+   "vi": "quyển sách"
+  },
+  "boot": {
+   "hinh": "🥾",
+   "vi": "chiếc ủng"
+  },
+  "box": {
+   "hinh": "📦",
+   "vi": "cái hộp"
+  },
+  "bright": {
+   "hinh": "🌟",
+   "vi": "sáng chói"
+  },
+  "bug": {
+   "hinh": "🐛",
+   "vi": "con bọ"
+  },
+  "burger": {
+   "hinh": "🍔",
+   "vi": "bánh hamburger"
+  },
+  "bus": {
+   "hinh": "🚌",
+   "vi": "xe buýt"
+  },
+  "butter": {
+   "hinh": "🧈",
+   "vi": "bơ"
+  },
+  "cake": {
+   "hinh": "🎂",
+   "vi": "bánh kem"
+  },
+  "cap": {
+   "hinh": "🧢",
+   "vi": "mũ lưỡi trai"
+  },
+  "car": {
+   "hinh": "🚗",
+   "vi": "xe hơi"
+  },
+  "cat": {
+   "hinh": "🐱",
+   "vi": "con mèo"
+  },
+  "chair": {
+   "hinh": "🪑",
+   "vi": "cái ghế"
+  },
+  "cheese": {
+   "hinh": "🧀",
+   "vi": "phô mai"
+  },
+  "cherry": {
+   "hinh": "🍒",
+   "vi": "quả anh đào"
+  },
+  "chess": {
+   "hinh": "♟️",
+   "vi": "cờ vua"
+  },
+  "chick": {
+   "hinh": "🐤",
+   "vi": "gà con"
+  },
+  "chips": {
+   "hinh": "🍟",
+   "vi": "khoai tây chiên"
+  },
+  "church": {
+   "hinh": "⛪",
+   "vi": "nhà thờ"
+  },
+  "cliff": {
+   "hinh": "🏔️",
+   "vi": "vách đá"
+  },
+  "clock": {
+   "hinh": "⏰",
+   "vi": "đồng hồ"
+  },
+  "coat": {
+   "hinh": "🧥",
+   "vi": "áo choàng"
+  },
+  "coffee": {
+   "hinh": "☕",
+   "vi": "cà phê"
+  },
+  "coin": {
+   "hinh": "🪙",
+   "vi": "đồng xu"
+  },
+  "cook": {
+   "hinh": "🧑‍🍳",
+   "vi": "nấu ăn"
+  },
+  "corn": {
+   "hinh": "🌽",
+   "vi": "bắp ngô"
+  },
+  "cow": {
+   "hinh": "🐄",
+   "vi": "con bò"
+  },
+  "crown": {
+   "hinh": "👑",
+   "vi": "vương miện"
+  },
+  "cup": {
+   "hinh": "🥤",
+   "vi": "cái cốc"
+  },
+  "dad": {
+   "hinh": "👨",
+   "vi": "ba"
+  },
+  "dog": {
+   "hinh": "🐶",
+   "vi": "con chó"
+  },
+  "doll": {
+   "hinh": "🪆",
+   "vi": "búp bê"
+  },
+  "dress": {
+   "hinh": "👗",
+   "vi": "váy"
+  },
+  "drum": {
+   "hinh": "🥁",
+   "vi": "cái trống"
+  },
+  "duck": {
+   "hinh": "🦆",
+   "vi": "con vịt"
+  },
+  "ear": {
+   "hinh": "👂",
+   "vi": "cái tai"
+  },
+  "egg": {
+   "hinh": "🥚",
+   "vi": "quả trứng"
+  },
+  "eight": {
+   "hinh": "8️⃣",
+   "vi": "số tám"
+  },
+  "fair": {
+   "hinh": "🎡",
+   "vi": "hội chợ"
+  },
+  "fan": {
+   "hinh": "🪭",
+   "vi": "cái quạt"
+  },
+  "feet": {
+   "hinh": "🦶",
+   "vi": "đôi bàn chân"
+  },
+  "fire": {
+   "hinh": "🔥",
+   "vi": "ngọn lửa"
+  },
+  "fish": {
+   "hinh": "🐟",
+   "vi": "con cá"
+  },
+  "five": {
+   "hinh": "5️⃣",
+   "vi": "số năm"
+  },
+  "flight": {
+   "hinh": "🛫",
+   "vi": "chuyến bay"
+  },
+  "flower": {
+   "hinh": "🌸",
+   "vi": "bông hoa"
+  },
+  "food": {
+   "hinh": "🍲",
+   "vi": "đồ ăn"
+  },
+  "foot": {
+   "hinh": "🦶",
+   "vi": "bàn chân"
+  },
+  "fork": {
+   "hinh": "🍴",
+   "vi": "cái nĩa"
+  },
+  "four": {
+   "hinh": "4️⃣",
+   "vi": "số bốn"
+  },
+  "fox": {
+   "hinh": "🦊",
+   "vi": "con cáo"
+  },
+  "frog": {
+   "hinh": "🐸",
+   "vi": "con ếch"
+  },
+  "gear": {
+   "hinh": "⚙️",
+   "vi": "bánh răng"
+  },
+  "gift": {
+   "hinh": "🎁",
+   "vi": "món quà"
+  },
+  "giraffe": {
+   "hinh": "🦒",
+   "vi": "hươu cao cổ"
+  },
+  "girl": {
+   "hinh": "👧",
+   "vi": "bé gái"
+  },
+  "glass": {
+   "hinh": "🥛",
+   "vi": "cái ly"
+  },
+  "goat": {
+   "hinh": "🐐",
+   "vi": "con dê"
+  },
+  "grapes": {
+   "hinh": "🍇",
+   "vi": "chùm nho"
+  },
+  "grass": {
+   "hinh": "🌱",
+   "vi": "bãi cỏ"
+  },
+  "green": {
+   "hinh": "🟩",
+   "vi": "màu xanh lá"
+  },
+  "hair": {
+   "hinh": "💇",
+   "vi": "mái tóc"
+  },
+  "hammer": {
+   "hinh": "🔨",
+   "vi": "cái búa"
+  },
+  "hand": {
+   "hinh": "✋",
+   "vi": "bàn tay"
+  },
+  "hat": {
+   "hinh": "🎩",
+   "vi": "cái mũ"
+  },
+  "hear": {
+   "hinh": "👂",
+   "vi": "nghe"
+  },
+  "hen": {
+   "hinh": "🐔",
+   "vi": "gà mái"
+  },
+  "hill": {
+   "hinh": "⛰️",
+   "vi": "ngọn đồi"
+  },
+  "hook": {
+   "hinh": "🪝",
+   "vi": "cái móc"
+  },
+  "horse": {
+   "hinh": "🐴",
+   "vi": "con ngựa"
+  },
+  "hurt": {
+   "hinh": "🤕",
+   "vi": "bị đau"
+  },
+  "hut": {
+   "hinh": "🛖",
+   "vi": "túp lều"
+  },
+  "insect": {
+   "hinh": "🐜",
+   "vi": "côn trùng"
+  },
+  "jacket": {
+   "hinh": "🧥",
+   "vi": "áo khoác"
+  },
+  "jeans": {
+   "hinh": "👖",
+   "vi": "quần bò"
+  },
+  "jet": {
+   "hinh": "✈️",
+   "vi": "máy bay phản lực"
+  },
+  "jigsaw": {
+   "hinh": "🧩",
+   "vi": "tranh ghép"
+  },
+  "juice": {
+   "hinh": "🧃",
+   "vi": "nước ép"
+  },
+  "key": {
+   "hinh": "🔑",
+   "vi": "chìa khóa"
+  },
+  "kid": {
+   "hinh": "🧒",
+   "vi": "em bé"
+  },
+  "king": {
+   "hinh": "🤴",
+   "vi": "nhà vua"
+  },
+  "kiss": {
+   "hinh": "😘",
+   "vi": "nụ hôn"
+  },
+  "kite": {
+   "hinh": "🪁",
+   "vi": "con diều"
+  },
+  "kiwi": {
+   "hinh": "🥝",
+   "vi": "quả kiwi"
+  },
+  "leaf": {
+   "hinh": "🍃",
+   "vi": "chiếc lá"
+  },
+  "leg": {
+   "hinh": "🦵",
+   "vi": "cái chân"
+  },
+  "lemon": {
+   "hinh": "🍋",
+   "vi": "quả chanh"
+  },
+  "letter": {
+   "hinh": "✉️",
+   "vi": "lá thư"
+  },
+  "light": {
+   "hinh": "💡",
+   "vi": "bóng đèn"
+  },
+  "lion": {
+   "hinh": "🦁",
+   "vi": "sư tử"
+  },
+  "lip": {
+   "hinh": "👄",
+   "vi": "đôi môi"
+  },
+  "liquid": {
+   "hinh": "💧",
+   "vi": "chất lỏng"
+  },
+  "lock": {
+   "hinh": "🔒",
+   "vi": "ổ khóa"
+  },
+  "log": {
+   "hinh": "🪵",
+   "vi": "khúc gỗ"
+  },
+  "mail": {
+   "hinh": "📬",
+   "vi": "thư từ"
+  },
+  "man": {
+   "hinh": "👨",
+   "vi": "người đàn ông"
+  },
+  "map": {
+   "hinh": "🗺️",
+   "vi": "bản đồ"
+  },
+  "mat": {
+   "hinh": "🧘",
+   "vi": "tấm thảm"
+  },
+  "monkey": {
+   "hinh": "🐒",
+   "vi": "con khỉ"
+  },
+  "moon": {
+   "hinh": "🌙",
+   "vi": "mặt trăng"
+  },
+  "mouth": {
+   "hinh": "👄",
+   "vi": "cái miệng"
+  },
+  "muffin": {
+   "hinh": "🧁",
+   "vi": "bánh nướng"
+  },
+  "mug": {
+   "hinh": "☕",
+   "vi": "cái cốc"
+  },
+  "mum": {
+   "hinh": "👩",
+   "vi": "mẹ"
+  },
+  "nap": {
+   "hinh": "😴",
+   "vi": "ngủ trưa"
+  },
+  "net": {
+   "hinh": "🥅",
+   "vi": "cái lưới"
+  },
+  "night": {
+   "hinh": "🌃",
+   "vi": "ban đêm"
+  },
+  "nine": {
+   "hinh": "9️⃣",
+   "vi": "số chín"
+  },
+  "noise": {
+   "hinh": "📢",
+   "vi": "tiếng ồn"
+  },
+  "nose": {
+   "hinh": "👃",
+   "vi": "cái mũi"
+  },
+  "nurse": {
+   "hinh": "🧑‍⚕️",
+   "vi": "y tá"
+  },
+  "nut": {
+   "hinh": "🥜",
+   "vi": "hạt lạc"
+  },
+  "octopus": {
+   "hinh": "🐙",
+   "vi": "bạch tuộc"
+  },
+  "oil": {
+   "hinh": "🛢️",
+   "vi": "dầu"
+  },
+  "one": {
+   "hinh": "1️⃣",
+   "vi": "số một"
+  },
+  "orange": {
+   "hinh": "🍊",
+   "vi": "quả cam"
+  },
+  "owl": {
+   "hinh": "🦉",
+   "vi": "con cú"
+  },
+  "ox": {
+   "hinh": "🐂",
+   "vi": "con bò đực"
+  },
+  "paint": {
+   "hinh": "🎨",
+   "vi": "sơn vẽ"
+  },
+  "pan": {
+   "hinh": "🍳",
+   "vi": "cái chảo"
+  },
+  "panda": {
+   "hinh": "🐼",
+   "vi": "gấu trúc"
+  },
+  "park": {
+   "hinh": "🏞️",
+   "vi": "công viên"
+  },
+  "pen": {
+   "hinh": "🖊️",
+   "vi": "cây bút"
+  },
+  "pig": {
+   "hinh": "🐷",
+   "vi": "con heo"
+  },
+  "pin": {
+   "hinh": "📌",
+   "vi": "đinh ghim"
+  },
+  "pizza": {
+   "hinh": "🍕",
+   "vi": "bánh pizza"
+  },
+  "point": {
+   "hinh": "👆",
+   "vi": "chỉ tay"
+  },
+  "pot": {
+   "hinh": "🍯",
+   "vi": "cái hũ"
+  },
+  "purse": {
+   "hinh": "👛",
+   "vi": "ví tiền"
+  },
+  "quack": {
+   "hinh": "🦆",
+   "vi": "vịt kêu cạc cạc"
+  },
+  "queen": {
+   "hinh": "👸",
+   "vi": "nữ hoàng"
+  },
+  "quiet": {
+   "hinh": "🤫",
+   "vi": "yên lặng"
+  },
+  "quiz": {
+   "hinh": "❓",
+   "vi": "câu đố"
+  },
+  "rabbit": {
+   "hinh": "🐰",
+   "vi": "con thỏ"
+  },
+  "rain": {
+   "hinh": "🌧️",
+   "vi": "mưa"
+  },
+  "rat": {
+   "hinh": "🐀",
+   "vi": "con chuột"
+  },
+  "red": {
+   "hinh": "🟥",
+   "vi": "màu đỏ"
+  },
+  "right": {
+   "hinh": "👉",
+   "vi": "bên phải"
+  },
+  "ring": {
+   "hinh": "💍",
+   "vi": "chiếc nhẫn"
+  },
+  "road": {
+   "hinh": "🛣️",
+   "vi": "con đường"
+  },
+  "robot": {
+   "hinh": "🤖",
+   "vi": "người máy"
+  },
+  "sat": {
+   "hinh": "🪑",
+   "vi": "đã ngồi"
+  },
+  "seven": {
+   "hinh": "7️⃣",
+   "vi": "số bảy"
+  },
+  "shark": {
+   "hinh": "🦈",
+   "vi": "cá mập"
+  },
+  "sheep": {
+   "hinh": "🐑",
+   "vi": "con cừu"
+  },
+  "shell": {
+   "hinh": "🐚",
+   "vi": "vỏ sò"
+  },
+  "ship": {
+   "hinh": "🚢",
+   "vi": "con tàu"
+  },
+  "shoe": {
+   "hinh": "👟",
+   "vi": "chiếc giày"
+  },
+  "sing": {
+   "hinh": "🎤",
+   "vi": "hát"
+  },
+  "sit": {
+   "hinh": "🪑",
+   "vi": "ngồi"
+  },
+  "six": {
+   "hinh": "6️⃣",
+   "vi": "số sáu"
+  },
+  "snail": {
+   "hinh": "🐌",
+   "vi": "con ốc sên"
+  },
+  "snake": {
+   "hinh": "🐍",
+   "vi": "con rắn"
+  },
+  "sock": {
+   "hinh": "🧦",
+   "vi": "chiếc tất"
+  },
+  "spider": {
+   "hinh": "🕷️",
+   "vi": "con nhện"
+  },
+  "spoon": {
+   "hinh": "🥄",
+   "vi": "cái thìa"
+  },
+  "spring": {
+   "hinh": "🌷",
+   "vi": "mùa xuân"
+  },
+  "squid": {
+   "hinh": "🦑",
+   "vi": "con mực"
+  },
+  "star": {
+   "hinh": "⭐",
+   "vi": "ngôi sao"
+  },
+  "storm": {
+   "hinh": "⛈️",
+   "vi": "cơn bão"
+  },
+  "sun": {
+   "hinh": "☀️",
+   "vi": "mặt trời"
+  },
+  "tap": {
+   "hinh": "🚰",
+   "vi": "vòi nước"
+  },
+  "taxi": {
+   "hinh": "🚕",
+   "vi": "xe taxi"
+  },
+  "teeth": {
+   "hinh": "🦷",
+   "vi": "răng"
+  },
+  "ten": {
+   "hinh": "🔟",
+   "vi": "số mười"
+  },
+  "tent": {
+   "hinh": "⛺",
+   "vi": "cái lều"
+  },
+  "three": {
+   "hinh": "3️⃣",
+   "vi": "số ba"
+  },
+  "thumb": {
+   "hinh": "👍",
+   "vi": "ngón cái"
+  },
+  "tiger": {
+   "hinh": "🐯",
+   "vi": "con hổ"
+  },
+  "tin": {
+   "hinh": "🥫",
+   "vi": "cái lon"
+  },
+  "toast": {
+   "hinh": "🍞",
+   "vi": "bánh mì nướng"
+  },
+  "toilet": {
+   "hinh": "🚽",
+   "vi": "nhà vệ sinh"
+  },
+  "torch": {
+   "hinh": "🔦",
+   "vi": "đèn pin"
+  },
+  "town": {
+   "hinh": "🏘️",
+   "vi": "thị trấn"
+  },
+  "toy": {
+   "hinh": "🧸",
+   "vi": "đồ chơi"
+  },
+  "train": {
+   "hinh": "🚆",
+   "vi": "tàu hỏa"
+  },
+  "tree": {
+   "hinh": "🌳",
+   "vi": "cái cây"
+  },
+  "turtle": {
+   "hinh": "🐢",
+   "vi": "con rùa"
+  },
+  "two": {
+   "hinh": "2️⃣",
+   "vi": "số hai"
+  },
+  "umbrella": {
+   "hinh": "☂️",
+   "vi": "cái ô"
+  },
+  "up": {
+   "hinh": "⬆️",
+   "vi": "lên trên"
+  },
+  "van": {
+   "hinh": "🚐",
+   "vi": "xe tải nhỏ"
+  },
+  "vase": {
+   "hinh": "🏺",
+   "vi": "bình hoa"
+  },
+  "violin": {
+   "hinh": "🎻",
+   "vi": "đàn vi-ô-lông"
+  },
+  "volcano": {
+   "hinh": "🌋",
+   "vi": "núi lửa"
+  },
+  "waffle": {
+   "hinh": "🧇",
+   "vi": "bánh tổ ong"
+  },
+  "watch": {
+   "hinh": "⌚",
+   "vi": "đồng hồ đeo tay"
+  },
+  "web": {
+   "hinh": "🕸️",
+   "vi": "mạng nhện"
+  },
+  "whale": {
+   "hinh": "🐳",
+   "vi": "cá voi"
+  },
+  "window": {
+   "hinh": "🪟",
+   "vi": "cửa sổ"
+  },
+  "wood": {
+   "hinh": "🪵",
+   "vi": "gỗ"
+  },
+  "worm": {
+   "hinh": "🪱",
+   "vi": "con giun"
+  },
+  "yacht": {
+   "hinh": "⛵",
+   "vi": "du thuyền"
+  },
+  "yarn": {
+   "hinh": "🧶",
+   "vi": "cuộn len"
+  },
+  "year": {
+   "hinh": "📅",
+   "vi": "năm"
+  },
+  "yellow": {
+   "hinh": "🟨",
+   "vi": "màu vàng"
+  },
+  "yes": {
+   "hinh": "👍",
+   "vi": "vâng, có"
+  },
+  "yoyo": {
+   "hinh": "🪀",
+   "vi": "cái yo-yo"
+  },
+  "zebra": {
+   "hinh": "🦓",
+   "vi": "ngựa vằn"
+  },
+  "zero": {
+   "hinh": "0️⃣",
+   "vi": "số không"
+  },
+  "zip": {
+   "hinh": "🤐",
+   "vi": "khóa kéo"
+  },
+  "zoo": {
+   "hinh": "🦒",
+   "vi": "sở thú"
+  }
+ }
+}

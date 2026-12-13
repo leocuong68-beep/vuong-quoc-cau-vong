@@ -1,0 +1,218 @@
+<template>
+  <div class="screen quiz">
+    <header class="top card">
+      <span class="tag title" :style="{ background: skill.color }">{{ skill.name.toUpperCase() }}</span>
+      <div class="dots">
+        <span v-for="(r, k) in qs" :key="k" :class="k < i ? (results[k] ? 'ok' : 'bad') : k === i ? 'now' : ''" />
+      </div>
+      <span class="title right">Câu {{ i + 1 }} / {{ qs.length }}</span>
+    </header>
+
+    <div class="prompt">
+      <Kid :mood="mood" class="kidimg" />
+      <div class="ask">
+        <div class="bubble">{{ q.ask.vi }}</div>
+        <span class="hint">{{ q.choices.length ? 'Chọn bằng ◀ ▶ ▲ ▼ rồi OK · Back để thoát bài' : '' }}</span>
+      </div>
+      <button v-if="q.target" type="button" class="speaker" aria-label="Nghe lại" @click="sayTarget">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 010 7" /><path d="M18.5 5.5a9 9 0 010 13" /></svg>
+      </button>
+    </div>
+
+    <main class="body" :key="i">
+      <section v-if="q.show.kind !== 'listen' || q.kind" class="showbox card pop" :class="{ wide: !q.choices.length }">
+        <template v-if="q.show.kind === 'emoji'">
+          <Pic :word="q.show.sub || q.word || ''" :emoji="q.show.value" size="11rem" />
+          <span v-if="q.show.sub && (q.kind === 'speak' || answered)" class="title sub">{{ q.show.sub }}</span>
+        </template>
+        <span v-else-if="q.show.kind === 'big'" class="letter-tile showbig">{{ q.show.value }}</span>
+        <span v-else-if="q.show.kind === 'text'" class="title showtext" :class="{ long: (q.show.value || '').length > 14 }">{{ q.show.value }}</span>
+        <span v-else class="title showtext">🔊</span>
+        <span v-if="q.kind === 'speak'" class="title spell">{{ blend }}</span>
+      </section>
+
+      <section v-if="q.choices.length" class="choices" :class="['n' + q.choices.length, q.choiceStyle]">
+        <button
+          v-for="(c, k) in q.choices"
+          :key="k"
+          type="button"
+          class="opt card"
+          :class="{ choice: k === 0, right: answered && c.correct, wrong: answered && picked === k && !c.correct }"
+          :disabled="answered"
+          @click="answer(k)"
+        >
+          <Pic v-if="q.choiceStyle === 'emoji'" :emoji="c.label" size="8rem" />
+          <span v-else class="title lab" :class="{ big: q.choiceStyle === 'big' }">{{ c.label }}</span>
+        </button>
+      </section>
+
+      <section v-else-if="q.kind === 'speak'" class="task">
+        <SpeakTask :text="q.word" @model="sayTarget" @done="taskDone" />
+      </section>
+      <section v-else-if="q.kind === 'build'" class="task">
+        <SpellBuild :word="q.word" :tiles="q.tiles" @done="taskDone" />
+      </section>
+    </main>
+
+    <div v-if="answered" class="feedback pop" :class="lastOk ? 'good' : 'bad'">
+      <span class="title">{{ lastOk ? 'Đúng rồi! 🎉' : 'Chưa đúng, nhớ nhé!' }}</span>
+      <span v-if="!lastOk && rightText" class="title fix">{{ rightText }}</span>
+      <button type="button" class="btn white primary" @click="next">{{ i + 1 < qs.length ? 'Tiếp ▶' : 'Xem kết quả ▶' }}</button>
+    </div>
+  </div>
+</template>
+<script>
+  import Kid from '../components/Kid.vue';
+  import Pic from '../components/Pic.vue';
+  import SpeakTask from '../components/SpeakTask.vue';
+  import SpellBuild from '../components/SpellBuild.vue';
+  import { lessonById } from '../lib/course.js';
+  import { segment } from '../lib/phonics.js';
+  import { Speech, vi, en } from '../lib/speech.js';
+  import { session, SKILLS, skillOf } from '../lib/session.js';
+  import { indexEmoji } from '../lib/pics.js';
+  import VO from '../lib/vo-tieng-anh.json';
+  import { sfx } from '../lib/sfx.js';
+
+  indexEmoji(Object.keys(VO.tu));
+  const PRAISE = ['Giỏi quá!', 'Đúng rồi!', 'Tuyệt vời!'];
+
+  export default {
+    name: 'Quiz',
+    components: { Kid, Pic, SpeakTask, SpellBuild },
+    props: { id: { type: String, required: true } },
+    emits: ['go', 'back'],
+    data() {
+      const lesson = lessonById(this.id);
+      return { lesson, qs: lesson ? lesson.make() : [], i: 0, results: [], answered: false, picked: -1, lastOk: false, mood: 'idle', timer: null };
+    },
+    computed: {
+      q() {
+        return this.qs[this.i] || { ask: { vi: '' }, show: { kind: 'text' }, choices: [] };
+      },
+      skill() {
+        const id = skillOf(this.q);
+        return SKILLS.find((s) => s.id === id);
+      },
+      blend() {
+        return this.q.word && /^[a-z]+$/.test(this.q.word) ? segment(this.q.word).map((g) => (g.startsWith('oo-') ? 'oo' : g)).join(' · ') : '';
+      },
+      rightText() {
+        if (this.q.kind) return this.q.word;
+        const c = this.q.choices.find((x) => x.correct);
+        return c && this.q.choiceStyle !== 'emoji' ? c.label : '';
+      },
+    },
+    created() {
+      if (!this.lesson) this.$emit('go', 'home', true);
+    },
+    mounted() {
+      this.start();
+    },
+    beforeUnmount() {
+      clearTimeout(this.timer);
+    },
+    methods: {
+      start() {
+        this.mood = 'idle';
+        window.__esQ = this.q; // cho kiểm thử tự động
+        Speech.say([vi(this.q.ask.vi), ...(this.q.target || [])]);
+        this.focusFirst();
+      },
+      focusFirst() {
+        this.$nextTick(() => {
+          if (!document.documentElement.classList.contains('tv-nav')) return;
+          const b = this.$el.querySelector('.body .choice:not([disabled])') || this.$el.querySelector('.body button');
+          if (b) b.focus();
+        });
+      },
+      sayTarget() {
+        Speech.say(this.q.target || []);
+      },
+      answer(k) {
+        if (this.answered) return;
+        this.picked = k;
+        this.record(!!this.q.choices[k].correct);
+      },
+      taskDone(ok) {
+        this.record(ok);
+      },
+      record(ok) {
+        this.answered = true;
+        this.lastOk = ok;
+        this.results.push(ok);
+        this.mood = ok ? 'cheer' : 'oops';
+        if (ok) sfx.ok();
+        else sfx.bad();
+        const say = [...(ok ? [vi(PRAISE[this.i % PRAISE.length])] : [vi('Chưa đúng rồi, nghe lại nhé.')]), ...(this.q.explainSay || (this.q.kind ? [en(this.q.word)] : []))];
+        Speech.say(say).then(() => {
+          // tự sang câu sau nếu bé chưa bấm
+          this.timer = setTimeout(() => this.answered && this.results.length === this.i + 1 && this.next(), ok ? 900 : 2200);
+        });
+        this.$nextTick(() => {
+          const b = this.$el.querySelector('.feedback .btn');
+          if (b && document.documentElement.classList.contains('tv-nav')) b.focus();
+        });
+      },
+      next() {
+        clearTimeout(this.timer);
+        if (!this.answered) return;
+        if (this.i + 1 >= this.qs.length) return this.finish();
+        this.i++;
+        this.answered = false;
+        this.picked = -1;
+        this.start();
+      },
+      finish() {
+        const skills = {};
+        this.qs.forEach((q, k) => {
+          const s = skillOf(q);
+          skills[s] = skills[s] || [0, 0];
+          skills[s][1]++;
+          if (this.results[k]) skills[s][0]++;
+        });
+        session.last = { id: this.id, score: this.results.filter(Boolean).length, total: this.qs.length, skills };
+        this.$emit('go', 'result/' + this.id, true);
+      },
+    },
+  };
+</script>
+<style scoped>
+  .quiz { gap: 1.1rem; }
+  .top { display: flex; align-items: center; gap: 1.4rem; border-radius: 999px; padding: 0.7rem 1.8rem 0.7rem 0.9rem; }
+  .tag { font-size: 1.6rem; color: #fff; padding: 0.2rem 1.6rem; border-radius: 999px; letter-spacing: 0.06rem; }
+  .right { margin-left: auto; font-size: 1.5rem; }
+  .prompt { display: flex; align-items: flex-end; gap: 1.2rem; }
+  .kidimg { height: 10.5rem; margin-bottom: -0.6rem; }
+  .ask { display: flex; flex-direction: column; gap: 0.6rem; flex-grow: 1; }
+  .speaker { width: 7.5rem; height: 7.5rem; border-radius: 50%; border: 0.45rem solid #fff; background: var(--blue); box-shadow: 0 0.45rem 0 var(--blue-d), 0 0.9rem 1.8rem rgba(58, 160, 255, 0.4); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .speaker svg { width: 3.6rem; height: 3.6rem; }
+  .body { display: flex; gap: 1.6rem; flex-grow: 1; min-height: 0; align-items: stretch; }
+  .showbox { width: 24rem; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 1rem; }
+  .showbox.wide { width: 26rem; }
+  .sub { font-size: 3.6rem; }
+  .showbig { width: 13rem; height: 13rem; font-size: 9rem; }
+  .showtext { font-size: 4rem; text-align: center; }
+  .showtext.long { font-size: 2.4rem; }
+  .spell { font-size: 1.9rem; color: var(--muted); letter-spacing: 0.2rem; }
+  .choices { flex-grow: 1; display: grid; gap: 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .choices.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .choices.n4.emoji, .choices.n4.big { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .choices.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .opt { border: none; display: flex; align-items: center; justify-content: center; padding: 0.8rem; min-height: 7rem; }
+  .opt.right { background: #dff6e8; outline: 0.4rem solid var(--green); }
+  .opt.wrong { background: #ffe1e1; outline: 0.4rem solid #ff8a8a; }
+  .opt[disabled] { opacity: 1; }
+  .lab { font-size: 2.8rem; }
+  .lab.big { font-size: 5rem; }
+  .task { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+  .feedback { position: fixed; left: 50%; bottom: 1.6rem; transform: translateX(-50%); display: flex; align-items: center; gap: 1.4rem; padding: 0.8rem 0.9rem 0.8rem 2rem; border-radius: 999px; color: #fff; font-size: 2rem; box-shadow: var(--shadow); z-index: 20; }
+  .feedback.good { background: #2fbf71; }
+  .feedback.bad { background: #ff7a7a; }
+  .fix { background: rgba(255, 255, 255, 0.25); padding: 0 1rem; border-radius: 999px; }
+  .feedback .btn { font-size: 1.6rem; padding: 0.6rem 1.4rem; }
+  html.portrait .body { flex-direction: column; }
+  html.portrait .showbox { width: auto; }
+  html.portrait .kidimg { height: 7rem; }
+  html.portrait .choices.n4.emoji, html.portrait .choices.n4.big, html.portrait .choices.n6, html.portrait .choices.n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+</style>

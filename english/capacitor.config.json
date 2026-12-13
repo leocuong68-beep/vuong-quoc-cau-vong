@@ -1,0 +1,6 @@
+{
+  "appId": "com.leocuong.englishsteps",
+  "appName": "English Steps",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false }
+}
