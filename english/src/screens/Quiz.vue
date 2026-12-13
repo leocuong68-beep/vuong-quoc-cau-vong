@@ -51,7 +51,7 @@
         <SpeakTask :text="q.word" @model="sayTarget" @done="taskDone" />
       </section>
       <section v-else-if="q.kind === 'build'" class="task">
-        <SpellBuild :word="q.word" :tiles="q.tiles" @done="taskDone" />
+        <SpellBuild :word="q.word" :tiles="q.tiles" :hint="hinted" @done="taskDone" />
       </section>
     </main>
 
@@ -75,7 +75,6 @@
   import VO from '../lib/vo-tieng-anh.json';
   import { sfx } from '../lib/sfx.js';
   import { choiceSay } from '../lib/choiceSay.js';
-  import { nextLead } from '../lib/store.js';
 
   indexEmoji(Object.keys(VO.tu));
   const PRAISE = ['Giỏi quá!', 'Đúng rồi!', 'Tuyệt vời!'];
@@ -118,7 +117,6 @@
     methods: {
       start() {
         this.mood = 'idle';
-        if (this.i > 0) nextLead(); // tài khoản chung: Tin và Mia thay phiên dẫn mỗi câu
         window.__esQ = this.q; // cho kiểm thử tự động
         // đọc theo: mẫu đọc 3 lần, có chỗ nghỉ cho bé đọc theo
         Speech.say([vi(this.q.ask.vi), ...(this.q.kind === 'speak' ? repeat3(this.q.target || []) : this.q.target || [])]);

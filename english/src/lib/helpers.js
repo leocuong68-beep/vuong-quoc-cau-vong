@@ -31,19 +31,26 @@ export const choicesFrom = (correct, wrongPool, n = 4, key = (x) => String(x)) =
   ]);
 };
 
-// Make `count` questions by cycling through the generators, never the same question twice in a row.
+// Make `count` questions by cycling through the generators.
+// Sếp báo 13/12: bài hay lặp → lần thử đầu không cho trùng câu (sig) lẫn trùng từ/chữ chính;
+// chỉ khi bộ dữ liệu quá ít mới nới dần (vẫn tránh 2 câu giống nhau liền nhau).
+const coreOf = (q) => {
+  const t = q.word || (q.show && q.show.value) || (q.target && q.target[0] && q.target[0].text) || '';
+  return String(t).toLowerCase();
+};
 export const build = (count, generators) => {
   const out = [];
   let guard = 0;
-  while (out.length < count && guard < count * 20) {
+  while (out.length < count && guard < count * 40) {
     guard++;
     const gen = generators[out.length % generators.length];
     const q = gen();
     const prev = out[out.length - 1];
-    // after many tries (small sets of items) allow more repeats, never twice in a row if avoidable
-    const relaxed = guard > count * 8;
-    if (prev && prev.sig && q.sig && prev.sig === q.sig && guard < count * 15) continue;
-    if (!relaxed && out.filter((x) => x.sig && x.sig === q.sig).length >= 2) continue;
+    const strict = guard < count * 15;
+    const relaxed = guard > count * 30;
+    if (prev && prev.sig && q.sig && prev.sig === q.sig && guard < count * 35) continue;
+    if (strict && out.some((x) => (x.sig && x.sig === q.sig) || (coreOf(q) && coreOf(x) === coreOf(q)))) continue;
+    if (!relaxed && out.filter((x) => x.sig && x.sig === q.sig).length >= 1) continue;
     out.push(q);
   }
   return shuffle(out);
