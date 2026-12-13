@@ -1,5 +1,6 @@
 // Lộ trình 4 chặng (dữ liệu và bài tập ở phonics.js, theo 2 bộ vở in + vở ghép âm mới).
 import { stages } from './phonics.js';
+import { MIA_ONLY } from './edition.js';
 
 const STAGE_LOOK = [
   { color: '#5DD39E', img: 'img/thing/book.webp', sub: 'a → z, chữ hoa và thường' },
@@ -12,7 +13,7 @@ const SHORT = ['Bảng chữ cái', 'Phiên âm', 'Ghép âm', 'Từ vựng và 
 let cache = null;
 export const course = () => {
   if (cache) return cache;
-  cache = stages('tin').map((s, i) => ({
+  cache = stages(MIA_ONLY ? 'mia' : 'tin').map((s, i) => ({
     n: i + 1,
     name: SHORT[i],
     title: s.title.vi,

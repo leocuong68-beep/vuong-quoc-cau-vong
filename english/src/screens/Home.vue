@@ -1,10 +1,10 @@
 <template>
   <div class="screen home">
     <header class="top">
-      <button type="button" class="avatar" aria-label="Đổi bạn đồng hành" @click="$emit('go', 'pick')">
+      <button type="button" class="avatar" aria-label="Đổi bạn đồng hành" @click="!MIA_ONLY && $emit('go', 'pick')">
         <span v-if="c.pair" class="face duo"><img src="img/tin/cheer.webp" alt="" /><img src="img/mia/cheer.webp" alt="" /></span>
         <span v-else class="face"><img :src="c.img.cheer" alt="" /></span>
-        <span class="swap">Đổi bạn</span>
+        <span v-if="!MIA_ONLY" class="swap">Đổi bạn</span>
       </button>
       <div class="hello">
         <span class="hi">Chào {{ c.kidName }}! Hôm nay mình học tiếp nhé</span>
@@ -58,12 +58,13 @@
   import { course, allLessons, unlocked } from '../lib/course.js';
   import { character, wallet, euro, isDone, isPending, bestOf } from '../lib/store.js';
   import { Speech, vi } from '../lib/speech.js';
+  import { MIA_ONLY } from '../lib/edition.js';
   export default {
     name: 'Home',
     components: { Kid },
     emits: ['go'],
     data() {
-      return { RAINBOW: ['#FF5FA2', '#FF9F43', '#F4B400', '#3CC47C', '#3AA0FF', '#8E6CFF', '#FF5FA2'] };
+      return { MIA_ONLY, RAINBOW: ['#FF5FA2', '#FF9F43', '#F4B400', '#3CC47C', '#3AA0FF', '#8E6CFF', '#FF5FA2'] };
     },
     computed: {
       c() {

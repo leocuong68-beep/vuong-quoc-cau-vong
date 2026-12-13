@@ -48,10 +48,19 @@ jobs:
           chmod +x gradlew
           # Maven Central đôi khi trả 429 (quá nhiều yêu cầu): thử lại tối đa 3 lần
           for i in 1 2 3; do ./gradlew --no-daemon assembleDebug && exit 0; echo "Thử lại lần $i sau 60s"; sleep 60; done; exit 1
+      - name: Keep TV APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk english-steps.apk
+      # Bản riêng cho tablet của Mia: chỉ Mia, không thi đua; appId .mia nên cài song song app Rainbow và bản TV
+      - name: Build Mia tablet APK
+        run: |
+          VITE_EDITION=mia npm run build
+          npx cap copy android
+          cd android
+          for i in 1 2 3; do ./gradlew --no-daemon assembleDebug -PappSuffix=.mia "-PappLabel=English Steps Mia" && break; echo "Thử lại lần $i sau 60s"; sleep 60; done
+          cp app/build/outputs/apk/debug/app-debug.apk ../english-steps-mia.apk
       - name: Publish release english-apk
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk english-steps.apk
           gh release view english-apk >/dev/null 2>&1 || gh release create english-apk --title "English Steps (Google TV)" --notes "APK mới nhất của app học tiếng Anh, tự build từ thư mục english/."
-          gh release upload english-apk english-steps.apk --clobber
+          gh release upload english-apk english-steps.apk english-steps-mia.apk --clobber

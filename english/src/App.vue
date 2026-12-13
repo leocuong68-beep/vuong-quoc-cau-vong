@@ -17,6 +17,7 @@
   import Game from './screens/Game.vue';
   import { state, character } from './lib/store.js';
   import { Speech } from './lib/speech.js';
+  import { MIA_ONLY } from './lib/edition.js';
 
   const VIEWS = { pick: Pick, home: Home, stage: Stage, teach: Teach, quiz: Quiz, result: Result, book: Book, wallet: Wallet, duo: Duo, duel: Duel, games: Games, game: Game };
   const NO_KID = ['pick', 'duo', 'duel', 'games', 'game']; // màn không cần chọn một bé
@@ -33,6 +34,7 @@
     computed: {
       name() {
         const n = this.route.name;
+        if (MIA_ONLY && ['pick', 'duo', 'duel', ''].includes(n)) return 'home';
         if (VIEWS[n] && NO_KID.includes(n)) return n;
         if (!state.current || !VIEWS[n]) return state.current && n !== 'pick' ? 'home' : 'pick';
         return n;
@@ -66,11 +68,11 @@
       },
       back() {
         Speech.stop();
-        if (this.name === 'pick') return;
+        if (this.name === 'pick' || (MIA_ONLY && this.name === 'home')) return;
         if (this.name === 'home' || this.name === 'duo') return this.go('pick');
         if (this.name === 'duel') return this.go('duo', true);
         if (this.name === 'game') return this.go('games', true);
-        if (this.name === 'games') return this.go(state.current ? 'home' : 'duo');
+        if (this.name === 'games') return this.go(state.current || MIA_ONLY ? 'home' : 'duo');
         if (window.history.length > 1) window.history.back();
         else this.go('home', true);
       },

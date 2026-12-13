@@ -12,7 +12,7 @@
         <span class="sub">{{ g.sub }}</span>
         <div class="btns">
           <button type="button" class="btn one" :class="{ choice: k === 0 }" @click="$emit('go', 'game/' + g.id + '-1')">1 bạn</button>
-          <button type="button" class="btn two" @click="$emit('go', 'game/' + g.id + '-2')">2 bạn 🎮🎮</button>
+          <button v-if="!MIA_ONLY" type="button" class="btn two" @click="$emit('go', 'game/' + g.id + '-2')">2 bạn 🎮🎮</button>
         </div>
       </div>
     </section>
@@ -22,12 +22,13 @@
 <script>
   import { GAMES } from '../lib/games.js';
   import { state } from '../lib/store.js';
+  import { MIA_ONLY } from '../lib/edition.js';
   import { Speech, vi } from '../lib/speech.js';
   export default {
     name: 'Games',
     emits: ['go'],
     data() {
-      return { GAMES };
+      return { GAMES, MIA_ONLY };
     },
     mounted() {
       Speech.say([vi('Chọn trò chơi, một bạn hay hai bạn.')]);
@@ -38,7 +39,7 @@
     },
     methods: {
       back() {
-        this.$emit('go', state.current ? 'home' : 'duo');
+        this.$emit('go', state.current || MIA_ONLY ? 'home' : 'duo');
       },
     },
   };

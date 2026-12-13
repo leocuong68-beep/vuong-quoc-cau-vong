@@ -5,6 +5,7 @@
 //  - Bài có trang vở: tô vở xong, ba mẹ nhập mã thì sao mới vào ví.
 //  - 1 sao = 1 cent (10 sao = 10 cent, 100 sao = 1 €). Đủ 2 € (200 sao) bé chọn quà hoặc để dành.
 import { reactive, watch } from 'vue';
+import { MIA_ONLY } from './edition.js';
 
 export const PARENT_CODE = '6868';
 export const GIFT_AT = 200;
@@ -51,7 +52,8 @@ const merge = (s) => {
 };
 const loaded = load();
 merge(loaded);
-if (loaded.current === 'tin' || loaded.current === 'mia') loaded.current = 'both';
+if (MIA_ONLY) loaded.current = 'mia';
+else if (loaded.current === 'tin' || loaded.current === 'mia') loaded.current = 'both';
 try {
   localStorage.setItem(KEY, JSON.stringify(loaded));
 } catch (e) {

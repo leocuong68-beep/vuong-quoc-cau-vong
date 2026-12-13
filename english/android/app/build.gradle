@@ -4,7 +4,9 @@ android {
     namespace "com.leocuong.englishsteps"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.leocuong.englishsteps"
+        // bản cho tablet của Mia: -PappSuffix=.mia -PappLabel="English Steps Mia" (cài song song bản TV)
+        applicationId "com.leocuong.englishsteps" + (project.findProperty('appSuffix') ?: '')
+        manifestPlaceholders = [appLabel: (project.findProperty('appLabel') ?: 'English Steps')]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

@@ -3,6 +3,7 @@ import App from './App.vue';
 import { installTvNav } from './lib/tvNav.js';
 import './style.css';
 import { Capacitor } from '@capacitor/core';
+import { MIA_ONLY } from './lib/edition.js';
 import { App as CapApp } from '@capacitor/app';
 
 // App Android / Google TV: nút Back của remote quay lại màn trước; ở trang chủ thì về màn chọn bạn; ở màn chọn bạn thì thoát app.
@@ -23,7 +24,7 @@ const toast = (text) => {
 if (Capacitor.isNativePlatform()) {
   document.documentElement.classList.add('tv-nav'); // hiện khung chọn ngay từ đầu trên TV
   CapApp.addListener('backButton', () => {
-    if (document.querySelector('.screen.pick')) {
+    if (document.querySelector('.screen.pick') || (MIA_ONLY && document.querySelector('.screen.home'))) {
       // bấm Back nhầm ở màn đầu thì không thoát ngay: phải bấm thêm lần nữa trong 3 giây
       if (Date.now() - lastBack < 3000) CapApp.exitApp();
       else {
