@@ -41,9 +41,10 @@ const bookLabel = (l) => {
   if (v.bo === 2) return 'Vở Bộ 2, trang ' + v.pages.join(', ');
   return 'Vở ghép âm, bài ' + v.pages.join(', ');
 };
-// Bài mở khi bài trước đã xong (hoặc đang chờ ba mẹ xác nhận vở). Bài đầu mỗi chặng mở khi chặng trước có ≥ 1 bài xong.
+// Sếp chốt 13/12: các chặng mở sẵn; trong mỗi chặng, bài mở khi bài trước của chặng đó đã xong
+// (hoặc đang chờ ba mẹ xác nhận vở). Bài đầu mỗi chặng luôn mở.
 export const unlocked = (lesson, doneOrPending) => {
-  const list = allLessons();
-  const i = list.indexOf(lesson);
-  return i <= 0 || doneOrPending(list[i - 1].id);
+  const st = course()[lesson.stage - 1];
+  const k = st.lessons.indexOf(lesson);
+  return k <= 0 || doneOrPending(st.lessons[k - 1].id);
 };

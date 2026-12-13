@@ -35,6 +35,15 @@ export const move = (key) => {
     focus(main);
     return true;
   }
+  // Màn hình có thể chỉ định ô kế tiếp: data-nav-up=".avatar" (tương tự down/left/right)
+  const hint = cur.dataset && cur.dataset['nav' + key.slice(5)];
+  if (hint) {
+    const t = list.find((el) => el.matches(hint));
+    if (t) {
+      focus(t);
+      return true;
+    }
+  }
   const a = center(cur);
   let best = null;
   let bestScore = Infinity;
@@ -45,8 +54,12 @@ export const move = (key) => {
     const vy = b.y - a.y;
     const along = vx * dx + vy * dy; // khoảng cách theo hướng bấm
     if (along <= 4) continue;
-    const across = Math.abs(vx * dy) + Math.abs(vy * dx); // lệch sang ngang
-    const score = along + across * 2.5;
+    // lệch sang ngang: tính khoảng hở giữa hai ô (0 nếu hai ô chồng nhau theo chiều ngang/dọc)
+    const gap = dy
+      ? Math.max(0, b.r.left - a.r.right, a.r.left - b.r.right)
+      : Math.max(0, b.r.top - a.r.bottom, a.r.top - b.r.bottom);
+    const across = Math.abs(vx * dy) + Math.abs(vy * dx);
+    const score = along + across * (gap > 0 ? 2.5 : 0.3);
     if (score < bestScore) {
       bestScore = score;
       best = el;

@@ -16,7 +16,7 @@
       </button>
     </header>
 
-    <button v-if="next" type="button" class="next card primary" @click="open(next)">
+    <button v-if="next" type="button" class="next card primary" data-nav-up=".avatar" @click="open(next)">
       <Kid mood="cheer" class="kidimg bob" />
       <span class="letter-tile big">{{ glyph(next) }}</span>
       <span class="info">
