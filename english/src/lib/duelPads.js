@@ -3,6 +3,15 @@
 // Trên trình duyệt: Gamepad API (nút 0–3), hoặc bàn phím: Tin = 1 2 3 4, Mia = 7 8 9 0 (để thử).
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
+// Vị trí 4 phím mặt trên mọi tay cầm (PS4 không in ký hiệu, GameSir in A B X Y):
+// nút 0 = dưới (✕ / A), 1 = phải (◯ / B), 2 = trái (▢ / X), 3 = trên (△ / Y).
+// Ô đáp án xếp hình thoi đúng như vị trí phím, nên bé nhìn ô ở đâu thì bấm phím ở đó.
+export const SLOTS = {
+  2: [2, 1], // trái, phải
+  3: [2, 3, 1], // trái, trên, phải
+  4: [3, 2, 1, 0], // trên, trái, phải, dưới
+};
+export const POS = { 0: 'bottom', 1: 'right', 2: 'left', 3: 'top' };
 export const BUTTONS = [
   // PS4 ✕ ◯ ▢ △ = tay cầm kiểu Xbox (GameSir…) A B X Y, cùng vị trí dưới / phải / trái / trên
   { id: 'cross', sym: '✕', alt: 'A', color: '#5b8def' },

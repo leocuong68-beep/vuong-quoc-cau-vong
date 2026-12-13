@@ -26,15 +26,15 @@
           <div class="slot t" :class="{ ok: seats.tin }">
             <img src="img/tin/cheer.webp" alt="" />
             <span class="title">Tin</span>
-            <span>{{ seats.tin ? '✓ Đã nhận tay cầm' : 'Tin bấm ✕ (hoặc A) trên tay cầm của mình' }}</span>
+            <span>{{ seats.tin ? '✓ Đã nhận tay cầm' : 'Tin bấm một phím bất kỳ trên tay cầm của mình' }}</span>
           </div>
           <div class="slot m" :class="{ ok: seats.mia }">
             <img src="img/mia/cheer.webp" alt="" />
             <span class="title">Mia</span>
-            <span>{{ seats.mia ? '✓ Đã nhận tay cầm' : seats.tin ? 'Mia bấm ✕ (hoặc A) trên tay cầm của mình' : 'Chờ Tin bấm trước' }}</span>
+            <span>{{ seats.mia ? '✓ Đã nhận tay cầm' : seats.tin ? 'Mia bấm một phím bất kỳ trên tay cầm của mình' : 'Chờ Tin bấm trước' }}</span>
           </div>
         </div>
-        <p class="small">Mỗi câu có tối đa 4 đáp án, mỗi đáp án gắn một phím ✕ ◯ ▢ △ (tay cầm A B X Y: cùng vị trí). Bấm thẳng phím của đáp án mình chọn.</p>
+        <p class="small">Các ô đáp án xếp như 4 phím bên phải tay cầm: ô trên, trái, phải, dưới. Ô ở đâu thì bấm phím ở đó.</p>
       </div>
     </div>
 
@@ -49,16 +49,15 @@
           <span v-else-if="q.show.kind === 'big'" class="letter-tile showbig">{{ q.show.value }}</span>
           <span v-else class="title showtext" :class="{ long: (q.show.value || '').length > 14 }">{{ q.show.value }}</span>
         </section>
-        <section class="choices" :style="{ gridTemplateColumns: 'repeat(' + cols + ', minmax(0, 1fr))' }">
+        <section class="choices diamond" :class="'n' + q.choices.length">
           <div
             v-for="(c, k) in q.choices"
             :key="k"
             class="opt card"
-            :class="{ right: (winner || bothOut) && c.correct, 'wr-t': wrong.tin === k, 'wr-m': wrong.mia === k }"
+            :class="['at-' + POS[slotOf(k)], { right: (winner || bothOut) && c.correct, 'wr-t': wrong.tin === k, 'wr-m': wrong.mia === k }]"
             @click="pickWith(clickAs, k)"
           >
-            <span class="btnsym" :style="{ background: BUTTONS[k].color }">{{ BUTTONS[k].sym }}</span>
-            <span class="btnalt">{{ BUTTONS[k].alt }}</span>
+            <span class="mini" :class="'p-' + POS[slotOf(k)]" aria-hidden="true"><i class="d-top" /><i class="d-left" /><i class="d-right" /><i class="d-bottom" /></span>
             <Pic v-if="q.choiceStyle === 'emoji'" :emoji="c.label" size="7rem" />
             <span v-else class="title lab" :class="{ big: q.choiceStyle === 'big' }">{{ c.label }}</span>
             <span v-if="wrong.tin === k" class="tag tt">Tin ✗</span>
@@ -67,7 +66,7 @@
           </div>
         </section>
       </main>
-      <p class="hint pill foot">Bấm thẳng phím ✕ ◯ ▢ △ của đáp án · ai đúng trước được 1 điểm · sai thì chờ câu sau</p>
+      <p class="hint pill foot">Ô ở đâu thì bấm phím ở đó (4 phím bên phải tay cầm) · ai đúng trước được 1 điểm · sai thì chờ câu sau</p>
     </template>
 
     <div v-else class="end">
@@ -76,7 +75,7 @@
         <div v-else class="both"><img src="img/tin/cheer.webp" alt="" class="wimg" /><img src="img/mia/cheer.webp" alt="" class="wimg" /></div>
         <p class="title big">{{ endText }}</p>
         <p class="title sc"><span class="t">Tin {{ score.tin }}</span> – <span class="m">{{ score.mia }} Mia</span></p>
-        <p class="small">Bấm ✕ trên tay cầm để đấu lại</p>
+        <p class="small">Bấm phím dưới cùng trên tay cầm để đấu lại</p>
         <div class="btns">
           <button type="button" class="btn primary again" @click="restart">Đấu lại ▶</button>
           <button type="button" class="btn white" @click="$emit('go', 'duo', true)">Chọn chặng khác</button>
@@ -93,7 +92,7 @@
   import { choiceSay } from '../lib/choiceSay.js';
   import { sfx } from '../lib/sfx.js';
   import { indexEmoji } from '../lib/pics.js';
-  import { BUTTONS, seats, listenPads } from '../lib/duelPads.js';
+  import { SLOTS, POS, seats, listenPads } from '../lib/duelPads.js';
   import VO from '../lib/vo-tieng-anh.json';
 
   indexEmoji(Object.keys(VO.tu));
@@ -146,7 +145,7 @@
         winner: null,
         over: false,
         seats,
-        BUTTONS,
+        POS,
         clickAs: 'tin',
         timer: null,
       };
@@ -180,7 +179,7 @@
       window.addEventListener('keydown', this.onKey, true);
       this.stopPads = listenPads(this.onPad);
       if (this.ready) this.start();
-      else Speech.say([vi('Tin bấm nút chéo trên tay cầm của mình. Sau đó tới Mia.')]);
+      else Speech.say([vi('Tin bấm một phím trên tay cầm của mình. Sau đó tới Mia.')]);
     },
     beforeUnmount() {
       window.__tvNavOff = false;
@@ -273,7 +272,12 @@
           if (b === 0) this.restart();
           return;
         }
-        if (b >= 0) this.pickWith(who, b);
+        if (b < 0) return;
+        const k = (SLOTS[this.q.choices.length] || []).indexOf(b);
+        if (k >= 0) this.pickWith(who, k);
+      },
+      slotOf(k) {
+        return (SLOTS[this.q.choices.length] || [])[k];
       },
       onKey(e) {
         if (e.key === 'Escape' || e.key === 'GoBack' || e.key === 'BrowserBack' || e.key === 'Backspace') {
@@ -320,6 +324,24 @@
   .opt.wr-t, .opt.wr-m { background: #ffe1e1; opacity: 0.75; }
   .lab { font-size: 2.6rem; }
   .lab.big { font-size: 4.6rem; }
+  .choices.diamond { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); grid-auto-rows: unset; gap: 0.8rem 1rem; align-content: stretch; }
+  .choices.diamond.n2 { grid-template-rows: 1fr; }
+  .choices.diamond.n2 .opt { grid-row: 1; }
+  .choices.diamond.n3 { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .at-top { grid-column: 2; grid-row: 1; }
+  .at-left { grid-column: 1; grid-row: 2; }
+  .at-right { grid-column: 3; grid-row: 2; }
+  .at-bottom { grid-column: 2; grid-row: 3; }
+  .n2 .at-left { grid-column: 1; }
+  .n2 .at-right { grid-column: 3; }
+  .opt { min-height: 0 !important; }
+  .mini { position: absolute; top: 0.6rem; left: 0.7rem; width: 3.6rem; height: 3.6rem; }
+  .mini i { position: absolute; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #e3dcef; }
+  .mini .d-top { left: 1.22rem; top: 0; }
+  .mini .d-bottom { left: 1.22rem; bottom: 0; }
+  .mini .d-left { left: 0; top: 1.22rem; }
+  .mini .d-right { right: 0; top: 1.22rem; }
+  .p-top .d-top, .p-left .d-left, .p-right .d-right, .p-bottom .d-bottom { background: var(--ink); transform: scale(1.35); }
   .btnsym { position: absolute; top: 0.6rem; left: 0.6rem; width: 2.8rem; height: 2.8rem; border-radius: 50%; color: #fff; font-size: 1.6rem; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 0.2rem 0 rgba(0, 0, 0, 0.15); }
   .btnalt { position: absolute; top: 1rem; left: 3.8rem; font-size: 1.1rem; font-weight: 900; color: var(--soft); }
   .lobby { flex-grow: 1; display: flex; align-items: center; justify-content: center; }
