@@ -49,12 +49,16 @@ export const Speech = {
   },
   async say(parts) {
     if (!parts) return;
-    const list = (Array.isArray(parts) ? parts : [parts]).filter((p) => p && (p.text || p.file));
+    const list = (Array.isArray(parts) ? parts : [parts]).filter((p) => p && (p.text || p.file || p.pause));
     const have = { vi: await loadManifest('vi'), en: await loadManifest('en') };
     this.stop();
     const token = this.token;
     for (const part of list) {
       if (token !== this.token) return;
+      if (part.pause) {
+        await new Promise((r) => setTimeout(r, part.pause));
+        continue;
+      }
       if (part.file) {
         await this.playFile(part.file, token, null);
         continue;
@@ -96,6 +100,10 @@ export const Speech = {
 };
 
 export const vi = (text) => ({ text, lang: 'vi' });
+// nghỉ để bé đọc theo
+export const pause = (ms) => ({ pause: ms });
+// đọc mẫu 3 lần, mỗi lần chừa chỗ cho bé đọc theo (sếp chốt 13/12/2026)
+export const repeat3 = (parts, gap = 2600) => [...parts, pause(gap), ...parts, pause(gap), ...parts];
 export const en = (text, slow) => ({ text, lang: 'en', slow });
 // âm phonics thu sẵn (buzzphonics, MIT)
 export const phon = (g) => ({ file: 'sounds/phonics/' + g + '.mp3' });

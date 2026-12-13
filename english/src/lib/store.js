@@ -12,6 +12,10 @@ export const CHARACTERS = {
   tin: { id: 'tin', name: 'Tin', kidName: 'Tin Tin', vo: 'tintin', color: '#3AA0FF', img: { idle: 'img/tin/idle.webp', cheer: 'img/tin/cheer.webp', wow: 'img/tin/wow.webp', think: 'img/tin/think.webp', oops: 'img/tin/oops.webp' } },
   mia: { id: 'mia', name: 'Mia', kidName: 'Mia', vo: 'mia', color: '#FF5FA2', img: { idle: 'img/mia/think.webp', cheer: 'img/mia/cheer.webp', wow: 'img/mia/wow.webp', think: 'img/mia/think.webp', oops: 'img/mia/oops.webp' } },
 };
+// Tài khoản chung (sếp chốt 13/12/2026 tối): Tin và Mia cùng học một lộ trình, một ví sao.
+// Hai bạn thay phiên dẫn bài (mỗi câu một bạn). Hồ sơ riêng cũ vẫn giữ trong máy, không xoá.
+CHARACTERS.both = { ...CHARACTERS.tin, id: 'both', name: 'Tin & Mia', kidName: 'Tin Tin và Mia', vo: 'tintin', color: '#A66BFF', pair: true };
+
 
 const KEY = 'english-steps-v1';
 const blank = () => ({ best: {}, pending: {}, stars: 0, spent: 0, log: [], gifts: [] });
@@ -25,7 +29,38 @@ const load = () => {
   return { current: null, profiles: { tin: blank(), mia: blank() } };
 };
 
-export const state = reactive(load());
+// gộp sao + tiến độ của 2 hồ sơ riêng vào hồ sơ chung (chạy 1 lần)
+const merge = (s) => {
+  if (s.profiles.both) return;
+  const t = s.profiles.tin || blank();
+  const m = s.profiles.mia || blank();
+  const b = blank();
+  [t, m].forEach((p) => {
+    Object.entries(p.best || {}).forEach(([k, v]) => (b.best[k] = Math.max(Number(b.best[k]) || 0, Number(v) || 0)));
+    Object.entries(p.pending || {}).forEach(([k, v]) => {
+      if (!b.pending[k] || (v && v.got > b.pending[k].got)) b.pending[k] = v;
+    });
+    b.stars += p.stars || 0;
+    b.spent += p.spent || 0;
+    b.log.push(...(p.log || []));
+    b.gifts.push(...(p.gifts || []));
+  });
+  Object.keys(b.pending).forEach((k) => b.best[k] && delete b.pending[k]);
+  b.log.sort((x, y) => (y.at || 0) - (x.at || 0)).splice(20);
+  s.profiles.both = b;
+};
+const loaded = load();
+merge(loaded);
+if (loaded.current === 'tin' || loaded.current === 'mia') loaded.current = 'both';
+try {
+  localStorage.setItem(KEY, JSON.stringify(loaded));
+} catch (e) {
+  // hết chỗ lưu
+}
+export const state = reactive(loaded);
+// bạn đang dẫn bài trong tài khoản chung: đổi mỗi câu
+export const lead = reactive({ who: 'tin' });
+export const nextLead = () => (lead.who = lead.who === 'tin' ? 'mia' : 'tin');
 watch(state, (s) => {
   try {
     localStorage.setItem(KEY, JSON.stringify(s));

@@ -2,7 +2,7 @@
   <!-- Nói: nghe mẫu rồi nói theo. Máy có nhận giọng (Chrome, Android) thì tự chấm; TV không micro thì ba mẹ chấm. -->
   <div class="speak">
     <div class="row">
-      <button type="button" class="btn blue" @click="$emit('model')">🔊 Nghe mẫu</button>
+      <button type="button" class="btn blue" @click="$emit('model')">🔊 Nghe mẫu · đọc theo 3 lần</button>
       <button v-if="canListen && !done" type="button" class="btn mic choice" :class="{ on: listening }" @click="listen">🎤 {{ listening ? 'Đang nghe…' : 'Bé nói' }}</button>
     </div>
     <div v-if="heard" class="heardbox card" :class="{ good: done && okay }">

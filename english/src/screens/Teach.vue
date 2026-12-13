@@ -39,7 +39,7 @@
   import Kid from '../components/Kid.vue';
   import Pic from '../components/Pic.vue';
   import { lessonById } from '../lib/course.js';
-  import { Speech, en, vi } from '../lib/speech.js';
+  import { Speech, en, vi, repeat3 } from '../lib/speech.js';
   export default {
     name: 'Teach',
     components: { Kid, Pic },
@@ -75,7 +75,7 @@
         Speech.say(this.slide.say);
       },
       sayWord(w) {
-        Speech.say([en(w.word, true), ...(w.vi ? [vi(w.vi)] : [])]);
+        Speech.say([...repeat3([en(w.word, true)], 2200), ...(w.vi ? [vi(w.vi)] : [])]);
       },
       mark(word) {
         const b = (this.slide.big || '').split(/\s+/)[0];

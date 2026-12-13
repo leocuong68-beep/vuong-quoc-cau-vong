@@ -1,21 +1,21 @@
 <template>
   <div class="screen pick">
-    <h1 class="title head pill">Chọn <span>bạn đồng hành</span> nhé!</h1>
+    <h1 class="title head pill"><span>Tin &amp; Mia</span> cùng học!</h1>
     <div class="row">
-      <button v-for="c in list" :key="c.id" type="button" class="kidcard card" :class="['k-' + c.id, { choice: c.id === first }]" @click="choose(c.id)">
-        <span class="stage"><img :src="c.img.cheer" :alt="c.name" /></span>
-        <span class="title name">{{ c.name }}</span>
-        <span class="who">{{ c.id === 'tin' ? 'Bạn trai' : 'Bạn gái' }}</span>
-        <span class="stars"><Star size="1.6rem" /> {{ starsOf(c.id) }} sao</span>
+      <button type="button" class="kidcard card k-both choice" @click="choose('both')">
+        <span class="stage pair"><img src="img/tin/cheer.webp" alt="Tin" /><img src="img/mia/cheer.webp" alt="Mia" /></span>
+        <span class="title name small">Tin &amp; Mia</span>
+        <span class="who">Cùng học</span>
+        <span class="stars"><Star size="1.6rem" /> {{ starsOf('both') }} sao</span>
       </button>
       <button type="button" class="kidcard card k-duo" @click="$emit('go', 'duo')">
         <span class="stage pair"><img src="img/tin/cheer.webp" alt="Tin" /><img src="img/mia/cheer.webp" alt="Mia" /></span>
         <span class="title name small">Tin &amp; Mia</span>
-        <span class="who">2 bạn học chung</span>
+        <span class="who">2 tay cầm</span>
         <span class="stars vs">🏆 Thi đua</span>
       </button>
     </div>
-    <p class="hint pill foot">◀ ▶ chọn · OK vào học · Mỗi bạn có lộ trình, sao và ví quà riêng</p>
+    <p class="hint pill foot">◀ ▶ chọn · OK vào học · Tin và Mia chung lộ trình, sao và ví quà</p>
   </div>
 </template>
 <script>
@@ -27,7 +27,7 @@
     components: { Star },
     emits: ['go'],
     data() {
-      return { list: [CHARACTERS.tin, CHARACTERS.mia], first: state.current === 'mia' ? 'mia' : 'tin' };
+      return {};
     },
     mounted() {
       Speech.say([vi('Chọn bạn đồng hành nhé!')]);
@@ -43,11 +43,11 @@
     methods: {
       starsOf(id) {
         const p = state.profiles[id];
-        return p.stars - p.spent;
+        return p ? p.stars - p.spent : 0;
       },
       choose(id) {
         state.current = id;
-        window.__kidName = CHARACTERS[id].kidName;
+        window.__kidName = CHARACTERS[id].pair ? 'Tin Tin' : CHARACTERS[id].kidName;
         this.$emit('go', 'home', true);
       },
     },

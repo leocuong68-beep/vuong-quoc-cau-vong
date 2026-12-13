@@ -54,7 +54,7 @@
       });
       // remote TV: nút Back / Esc / nút B của tay cầm
       window.addEventListener('app-back', () => this.back());
-      if (state.current) window.__kidName = character().kidName;
+      if (state.current) window.__kidName = character().pair ? 'Tin Tin' : character().kidName;
     },
     methods: {
       go(path, replace) {

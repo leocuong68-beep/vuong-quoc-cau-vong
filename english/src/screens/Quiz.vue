@@ -69,12 +69,13 @@
   import SpellBuild from '../components/SpellBuild.vue';
   import { lessonById } from '../lib/course.js';
   import { segment } from '../lib/phonics.js';
-  import { Speech, vi, en } from '../lib/speech.js';
+  import { Speech, vi, en, repeat3 } from '../lib/speech.js';
   import { session, SKILLS, skillOf } from '../lib/session.js';
   import { indexEmoji } from '../lib/pics.js';
   import VO from '../lib/vo-tieng-anh.json';
   import { sfx } from '../lib/sfx.js';
   import { choiceSay } from '../lib/choiceSay.js';
+  import { nextLead } from '../lib/store.js';
 
   indexEmoji(Object.keys(VO.tu));
   const PRAISE = ['Giỏi quá!', 'Đúng rồi!', 'Tuyệt vời!'];
@@ -117,8 +118,10 @@
     methods: {
       start() {
         this.mood = 'idle';
+        if (this.i > 0) nextLead(); // tài khoản chung: Tin và Mia thay phiên dẫn mỗi câu
         window.__esQ = this.q; // cho kiểm thử tự động
-        Speech.say([vi(this.q.ask.vi), ...(this.q.target || [])]);
+        // đọc theo: mẫu đọc 3 lần, có chỗ nghỉ cho bé đọc theo
+        Speech.say([vi(this.q.ask.vi), ...(this.q.kind === 'speak' ? repeat3(this.q.target || []) : this.q.target || [])]);
         this.focusFirst();
       },
       focusFirst() {
@@ -131,7 +134,7 @@
         });
       },
       sayTarget() {
-        Speech.say(this.q.target || []);
+        Speech.say(this.q.kind === 'speak' ? repeat3(this.q.target || []) : this.q.target || []);
       },
       // nút Gợi ý (sếp thêm 13/12): sáng ô đáp án và đọc đáp án; câu đã xem gợi ý không tính đúng
       showHint() {
