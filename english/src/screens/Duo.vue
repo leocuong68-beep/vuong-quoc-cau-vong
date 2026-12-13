@@ -15,7 +15,7 @@
       <div class="rules card">
         <p class="title">Cách chơi</p>
         <p>Mỗi bạn một tay cầm. Lúc bắt đầu, <b class="t">Tin bấm một nút trước</b>, rồi tới <b class="m">Mia</b>.</p>
-        <p>Gạt <b>cần điều khiển hoặc D-pad</b> để di chuyển ô màu của mình, bấm <b>nút dưới (A)</b> để chọn. Ai đúng trước được 1 điểm. Chọn sai thì bấm <b>nút phải (B)</b> để chọn lại một lần.</p>
+        <p>Gạt <b>cần điều khiển hoặc D-pad</b> để di chuyển ô màu của mình, bấm <b>nút dưới (A)</b> để chọn. Ai đúng trước được 1 điểm. Chọn sai thì bấm <b>nút phải (B)</b> để chọn lại một lần. <b>Nút trên (Y)</b> chơi lại từ đầu, <b>nút trái (X)</b> thoát ra.</p>
         <p class="small">10 câu một trận. Thi đua không cộng sao vào ví. <button type="button" class="reset" @click="reset">Đổi tay cầm</button></p>
       </div>
       <img src="img/mia/cheer.webp" alt="" class="kid" />

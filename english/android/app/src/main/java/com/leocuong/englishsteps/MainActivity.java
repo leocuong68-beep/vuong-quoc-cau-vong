@@ -41,6 +41,12 @@ public class MainActivity extends BridgeActivity {
             case KeyEvent.KEYCODE_BACK:
             case KeyEvent.KEYCODE_ESCAPE:
                 return "cancel";
+            case KeyEvent.KEYCODE_BUTTON_Y:
+            case KeyEvent.KEYCODE_BUTTON_4:
+                return "reset";
+            case KeyEvent.KEYCODE_BUTTON_X:
+            case KeyEvent.KEYCODE_BUTTON_3:
+                return "exit";
             default: return "other";
         }
     }

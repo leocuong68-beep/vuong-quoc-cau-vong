@@ -34,7 +34,7 @@
             <span>{{ seats.mia ? '✓ Đã nhận tay cầm' : seats.tin ? 'Mia bấm một nút bất kỳ trên tay cầm của mình' : 'Chờ Tin bấm trước' }}</span>
           </div>
         </div>
-        <p class="small">Gạt cần hoặc D-pad để di chuyển ô màu của mình, bấm nút dưới (A) để chọn. Chọn sai thì bấm nút phải (B) để chọn lại một lần.</p>
+        <p class="small">Gạt cần hoặc D-pad để di chuyển ô màu của mình, bấm nút dưới (A) để chọn. Chọn sai thì bấm nút phải (B) để chọn lại một lần. Nút trên (Y) chơi lại từ đầu, nút trái (X) thoát ra.</p>
       </div>
     </div>
 
@@ -67,7 +67,7 @@
           </div>
         </section>
       </main>
-      <p class="hint pill foot">Gạt cần hoặc D-pad để di chuyển ô của mình · nút dưới (A) chọn · chọn sai bấm nút phải (B) để chọn lại 1 lần</p>
+      <p class="hint pill foot">Gạt cần hoặc D-pad để di chuyển ô của mình · nút dưới (A) chọn · sai thì B chọn lại 1 lần · Y chơi lại · X thoát</p>
     </template>
 
     <div v-else class="end">
@@ -259,6 +259,12 @@
         this.start();
       },
       onPad(source, a) {
+        // X (nút trái): thoát ra ngoài; Y (nút trên): chơi lại màn từ đầu
+        if (a === 'exit') return this.$emit('go', 'duo', true);
+        if (a === 'reset') {
+          if (this.seats.tin && this.seats.mia) this.restart();
+          return;
+        }
         // chưa nhận đủ tay cầm: tay cầm bấm đầu tiên là của Tin, tay cầm khác bấm sau là của Mia
         if (!this.seats.tin) {
           if (DIRS.includes(a)) return; // nhận tay cầm khi bấm một nút (gạt cần không tính)

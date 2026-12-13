@@ -14,11 +14,11 @@ export const resetSeats = () => {
 const native = Capacitor.isNativePlatform();
 const Pad = native ? registerPlugin('Pad') : null;
 const KB = {
-  ArrowUp: ['kb1', 'up'], ArrowDown: ['kb1', 'down'], ArrowLeft: ['kb1', 'left'], ArrowRight: ['kb1', 'right'], Enter: ['kb1', 'ok'], Delete: ['kb1', 'cancel'],
-  w: ['kb2', 'up'], s: ['kb2', 'down'], a: ['kb2', 'left'], d: ['kb2', 'right'], ' ': ['kb2', 'ok'], q: ['kb2', 'cancel'],
+  ArrowUp: ['kb1', 'up'], ArrowDown: ['kb1', 'down'], ArrowLeft: ['kb1', 'left'], ArrowRight: ['kb1', 'right'], Enter: ['kb1', 'ok'], Delete: ['kb1', 'cancel'], Home: ['kb1', 'reset'], End: ['kb1', 'exit'],
+  w: ['kb2', 'up'], s: ['kb2', 'down'], a: ['kb2', 'left'], d: ['kb2', 'right'], ' ': ['kb2', 'ok'], q: ['kb2', 'cancel'], e: ['kb2', 'reset'], z: ['kb2', 'exit'],
 };
 
-// onPress(source, action) — action: up | down | left | right | ok | cancel | other
+// onPress(source, action) — action: up | down | left | right | ok | cancel | reset (Y) | exit (X) | other
 export const listenPads = (onPress) => {
   const stops = [];
   if (Pad) {
@@ -46,7 +46,7 @@ export const listenPads = (onPress) => {
       pads.forEach((p) => {
         const b = (n) => p.buttons[n] && p.buttons[n].pressed;
         const [x = 0, y = 0] = p.axes;
-        const now = { up: b(12) || y < -0.6, down: b(13) || y > 0.6, left: b(14) || x < -0.6, right: b(15) || x > 0.6, ok: b(0), cancel: b(1) };
+        const now = { up: b(12) || y < -0.6, down: b(13) || y > 0.6, left: b(14) || x < -0.6, right: b(15) || x > 0.6, ok: b(0), cancel: b(1), exit: b(2), reset: b(3) };
         Object.entries(now).forEach(([a, on]) => {
           const key = p.index + a;
           if (on && !held[key]) onPress('gp:' + p.index, a);
