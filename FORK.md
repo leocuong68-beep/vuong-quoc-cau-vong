@@ -97,5 +97,5 @@ Fork từ https://github.com/timmalich/edukiz (MIT), ngày 12/11/2026.
 
 - Sếp chốt làm app mới, không dựa giao diện và giáo trình Rainbow cũ; Rainbow giữ nguyên. App ở thư mục `english/` (Vue 3 + Vite + Capacitor), ghi chú vận hành ở `english/README.md`.
 - Trước khi thêm, nội dung repo được lưu ở nhánh `luu-tru-rainbow-2026-12-13`.
-- Web: build `english/` rồi chép `english/dist/` vào `rainbow/english/` của repo `leocuong-www`. Khi deploy Rainbow vào `rainbow/`, đừng xoá thư mục con `english/`.
+- Web: build `english/` rồi chép `english/dist/` vào `english/` của repo `leocuong-www` (www.leocuong.com/english/). Không đặt trong `rainbow/` vì service worker của Rainbow trả index.html của Rainbow cho mọi trang dưới /rainbow/.
 - App Google TV: workflow `english-apk.yml` build APK, đăng ở release `english-apk`.
