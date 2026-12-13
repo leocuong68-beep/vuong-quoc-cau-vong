@@ -26,15 +26,15 @@
           <div class="slot t" :class="{ ok: seats.tin }">
             <img src="img/tin/cheer.webp" alt="" />
             <span class="title">Tin</span>
-            <span>{{ seats.tin ? '✓ Đã nhận tay cầm' : 'Tin bấm ✕ trên tay cầm của mình' }}</span>
+            <span>{{ seats.tin ? '✓ Đã nhận tay cầm' : 'Tin bấm ✕ (hoặc A) trên tay cầm của mình' }}</span>
           </div>
           <div class="slot m" :class="{ ok: seats.mia }">
             <img src="img/mia/cheer.webp" alt="" />
             <span class="title">Mia</span>
-            <span>{{ seats.mia ? '✓ Đã nhận tay cầm' : seats.tin ? 'Mia bấm ✕ trên tay cầm của mình' : 'Chờ Tin bấm trước' }}</span>
+            <span>{{ seats.mia ? '✓ Đã nhận tay cầm' : seats.tin ? 'Mia bấm ✕ (hoặc A) trên tay cầm của mình' : 'Chờ Tin bấm trước' }}</span>
           </div>
         </div>
-        <p class="small">Mỗi câu có tối đa 4 đáp án, mỗi đáp án gắn một phím ✕ ◯ ▢ △. Bấm thẳng phím của đáp án mình chọn.</p>
+        <p class="small">Mỗi câu có tối đa 4 đáp án, mỗi đáp án gắn một phím ✕ ◯ ▢ △ (tay cầm A B X Y: cùng vị trí). Bấm thẳng phím của đáp án mình chọn.</p>
       </div>
     </div>
 
@@ -58,6 +58,7 @@
             @click="pickWith(clickAs, k)"
           >
             <span class="btnsym" :style="{ background: BUTTONS[k].color }">{{ BUTTONS[k].sym }}</span>
+            <span class="btnalt">{{ BUTTONS[k].alt }}</span>
             <Pic v-if="q.choiceStyle === 'emoji'" :emoji="c.label" size="7rem" />
             <span v-else class="title lab" :class="{ big: q.choiceStyle === 'big' }">{{ c.label }}</span>
             <span v-if="wrong.tin === k" class="tag tt">Tin ✗</span>
@@ -320,6 +321,7 @@
   .lab { font-size: 2.6rem; }
   .lab.big { font-size: 4.6rem; }
   .btnsym { position: absolute; top: 0.6rem; left: 0.6rem; width: 2.8rem; height: 2.8rem; border-radius: 50%; color: #fff; font-size: 1.6rem; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 0.2rem 0 rgba(0, 0, 0, 0.15); }
+  .btnalt { position: absolute; top: 1rem; left: 3.8rem; font-size: 1.1rem; font-weight: 900; color: var(--soft); }
   .lobby { flex-grow: 1; display: flex; align-items: center; justify-content: center; }
   .lob { padding: 1.4rem 2.4rem; border-radius: 2.4rem; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
   .lob > .title { font-size: 2.4rem; margin: 0; }

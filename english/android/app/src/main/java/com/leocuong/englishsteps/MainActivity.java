@@ -37,7 +37,9 @@ public class MainActivity extends BridgeActivity {
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         PadPlugin p = PadPlugin.instance;
-        if (PadPlugin.capture && p != null && fromPad(e)) {
+        // Chỉ giữ lại nút bấm của tay cầm (A/B/X/Y, L/R, Start…). Remote TV cũng báo là GAMEPAD
+        // nhưng chỉ có phím mũi tên / OK / Back, những phím đó vẫn đi tiếp như thường.
+        if (PadPlugin.capture && p != null && fromPad(e) && KeyEvent.isGamepadButton(e.getKeyCode())) {
             if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) {
                 InputDevice d = e.getDevice();
                 p.send(e.getDeviceId(), nameOf(e.getKeyCode()), e.getKeyCode(), d != null ? d.getDescriptor() : "");

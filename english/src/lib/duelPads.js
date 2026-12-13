@@ -4,10 +4,11 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
 export const BUTTONS = [
-  { id: 'cross', sym: '✕', color: '#5b8def' },
-  { id: 'circle', sym: '◯', color: '#ff5b5b' },
-  { id: 'square', sym: '▢', color: '#e35bd8' },
-  { id: 'triangle', sym: '△', color: '#2fbf8f' },
+  // PS4 ✕ ◯ ▢ △ = tay cầm kiểu Xbox (GameSir…) A B X Y, cùng vị trí dưới / phải / trái / trên
+  { id: 'cross', sym: '✕', alt: 'A', color: '#5b8def' },
+  { id: 'circle', sym: '◯', alt: 'B', color: '#ff5b5b' },
+  { id: 'square', sym: '▢', alt: 'X', color: '#e35bd8' },
+  { id: 'triangle', sym: '△', alt: 'Y', color: '#2fbf8f' },
 ];
 const INDEX = { cross: 0, circle: 1, square: 2, triangle: 3 };
 const KB = { 1: ['kb1', 0], 2: ['kb1', 1], 3: ['kb1', 2], 4: ['kb1', 3], 7: ['kb2', 0], 8: ['kb2', 1], 9: ['kb2', 2], 0: ['kb2', 3] };
