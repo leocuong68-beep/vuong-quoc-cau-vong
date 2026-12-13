@@ -5,21 +5,40 @@
         <img src="img/tin/cheer.webp" alt="" />
         <span class="title nm">Tin</span>
         <span class="title pts">{{ score.tin }}</span>
-        <span class="pad">{{ padLabel('tin') }}</span>
+        <span class="pad">{{ seats.tin ? '🎮 đã nhận' : '🎮 chưa có' }}</span>
       </div>
       <div class="mid card">
         <span class="title">Câu {{ Math.min(i + 1, qs.length) }} / {{ qs.length }}</span>
         <span class="stg">Chặng {{ n }} · {{ stageName }}</span>
       </div>
       <div class="side m" :class="{ lead: score.mia > score.tin }">
-        <span class="pad">{{ padLabel('mia') }}</span>
+        <span class="pad">{{ seats.mia ? '🎮 đã nhận' : '🎮 chưa có' }}</span>
         <span class="title pts">{{ score.mia }}</span>
         <span class="title nm">Mia</span>
         <img src="img/mia/cheer.webp" alt="" />
       </div>
     </header>
 
-    <template v-if="!over && q">
+    <div v-if="!ready" class="lobby">
+      <div class="card lob">
+        <p class="title">Nhận tay cầm</p>
+        <div class="slots">
+          <div class="slot t" :class="{ ok: seats.tin }">
+            <img src="img/tin/cheer.webp" alt="" />
+            <span class="title">Tin</span>
+            <span>{{ seats.tin ? '✓ Đã nhận tay cầm' : 'Tin bấm ✕ trên tay cầm của mình' }}</span>
+          </div>
+          <div class="slot m" :class="{ ok: seats.mia }">
+            <img src="img/mia/cheer.webp" alt="" />
+            <span class="title">Mia</span>
+            <span>{{ seats.mia ? '✓ Đã nhận tay cầm' : seats.tin ? 'Mia bấm ✕ trên tay cầm của mình' : 'Chờ Tin bấm trước' }}</span>
+          </div>
+        </div>
+        <p class="small">Mỗi câu có tối đa 4 đáp án, mỗi đáp án gắn một phím ✕ ◯ ▢ △. Bấm thẳng phím của đáp án mình chọn.</p>
+      </div>
+    </div>
+
+    <template v-else-if="!over && q">
       <div class="ask">
         <div class="bubble">{{ q.ask.vi }}</div>
         <button v-if="q.target" type="button" class="speaker" aria-label="Nghe lại" @click="sayTarget">🔊</button>
@@ -35,18 +54,19 @@
             v-for="(c, k) in q.choices"
             :key="k"
             class="opt card"
-            :class="{ right: (winner || bothOut) && c.correct, 'wr-t': wrong.tin === k, 'wr-m': wrong.mia === k, 'cur-t': cur.tin === k && !out.tin && !done, 'cur-m': cur.mia === k && !out.mia && !done }"
+            :class="{ right: (winner || bothOut) && c.correct, 'wr-t': wrong.tin === k, 'wr-m': wrong.mia === k }"
             @click="pickWith(clickAs, k)"
           >
+            <span class="btnsym" :style="{ background: BUTTONS[k].color }">{{ BUTTONS[k].sym }}</span>
             <Pic v-if="q.choiceStyle === 'emoji'" :emoji="c.label" size="7rem" />
             <span v-else class="title lab" :class="{ big: q.choiceStyle === 'big' }">{{ c.label }}</span>
-            <span v-if="cur.tin === k && !out.tin && !done" class="tag tt">Tin</span>
-            <span v-if="cur.mia === k && !out.mia && !done" class="tag tm">Mia</span>
+            <span v-if="wrong.tin === k" class="tag tt">Tin ✗</span>
+            <span v-if="wrong.mia === k" class="tag tm">Mia ✗</span>
             <span v-if="winner && c.correct" class="tag plus" :class="winner === 'tin' ? 'tt' : 'tm'">{{ winner === 'tin' ? 'Tin' : 'Mia' }} +1</span>
           </div>
         </section>
       </main>
-      <p class="hint pill foot">Tay cầm 1 = Tin, tay cầm 2 = Mia · di chuyển rồi bấm A · bấm chuột: đang chọn cho {{ clickAs === 'tin' ? 'Tin' : 'Mia' }}</p>
+      <p class="hint pill foot">Bấm thẳng phím ✕ ◯ ▢ △ của đáp án · ai đúng trước được 1 điểm · sai thì chờ câu sau</p>
     </template>
 
     <div v-else class="end">
@@ -55,6 +75,7 @@
         <div v-else class="both"><img src="img/tin/cheer.webp" alt="" class="wimg" /><img src="img/mia/cheer.webp" alt="" class="wimg" /></div>
         <p class="title big">{{ endText }}</p>
         <p class="title sc"><span class="t">Tin {{ score.tin }}</span> – <span class="m">{{ score.mia }} Mia</span></p>
+        <p class="small">Bấm ✕ trên tay cầm để đấu lại</p>
         <div class="btns">
           <button type="button" class="btn primary again" @click="restart">Đấu lại ▶</button>
           <button type="button" class="btn white" @click="$emit('go', 'duo', true)">Chọn chặng khác</button>
@@ -71,6 +92,7 @@
   import { choiceSay } from '../lib/choiceSay.js';
   import { sfx } from '../lib/sfx.js';
   import { indexEmoji } from '../lib/pics.js';
+  import { BUTTONS, seats, listenPads } from '../lib/duelPads.js';
   import VO from '../lib/vo-tieng-anh.json';
 
   indexEmoji(Object.keys(VO.tu));
@@ -95,12 +117,15 @@
         seen.add(key);
         return true;
       })
-      .slice(0, ROUNDS);
+      .slice(0, ROUNDS)
+      .map(fourMax);
   };
-  // Phím bàn phím khi không đủ 2 tay cầm: Tin = mũi tên + Enter/OK, Mia = W A S D + Space
-  const KEYS = {
-    tin: { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'ok', Select: 'ok' },
-    mia: { w: 'up', s: 'down', a: 'left', d: 'right', ' ': 'ok', f: 'ok' },
+  // tay cầm có 4 phím: câu 6 đáp án thì giữ đáp án đúng + 3 đáp án sai
+  const fourMax = (q) => {
+    if (q.choices.length <= 4) return q;
+    const right = q.choices.filter((c) => c.correct);
+    const rest = shuffle(q.choices.filter((c) => !c.correct)).slice(0, 4 - right.length);
+    return { ...q, choices: shuffle([...right, ...rest]) };
   };
 
   export default {
@@ -115,16 +140,14 @@
         qs: duelQuestions(stage),
         i: 0,
         score: { tin: 0, mia: 0 },
-        cur: { tin: 0, mia: 0 },
         out: { tin: false, mia: false },
         wrong: { tin: -1, mia: -1 },
         winner: null,
         over: false,
-        pads: [],
+        seats,
+        BUTTONS,
         clickAs: 'tin',
         timer: null,
-        raf: 0,
-        held: {},
       };
     },
     computed: {
@@ -135,8 +158,10 @@
         return this.stage.name;
       },
       cols() {
-        const k = this.q ? this.q.choices.length : 2;
-        return k <= 4 ? k : 3;
+        return this.q ? this.q.choices.length : 2;
+      },
+      ready() {
+        return !!(this.seats.tin && this.seats.mia);
       },
       bothOut() {
         return this.out.tin && this.out.mia;
@@ -152,57 +177,30 @@
     mounted() {
       window.__tvNavOff = true;
       window.addEventListener('keydown', this.onKey, true);
-      this.raf = requestAnimationFrame(this.poll);
-      this.start();
+      this.stopPads = listenPads(this.onPad);
+      if (this.ready) this.start();
+      else Speech.say([vi('Tin bấm nút chéo trên tay cầm của mình. Sau đó tới Mia.')]);
     },
     beforeUnmount() {
       window.__tvNavOff = false;
       window.removeEventListener('keydown', this.onKey, true);
-      cancelAnimationFrame(this.raf);
+      if (this.stopPads) this.stopPads();
       clearTimeout(this.timer);
     },
     methods: {
-      padLabel(who) {
-        const k = who === 'tin' ? 0 : 1;
-        if (this.pads.length > k) return '🎮 Tay cầm ' + (k + 1);
-        if (who === 'tin') return '⌨ Mũi tên + OK';
-        return this.pads.length === 1 ? '⌨ Mũi tên + OK' : '⌨ W A S D + Space';
-      },
       start() {
         if (!this.q) return this.finish();
         this.out = { tin: false, mia: false };
         this.wrong = { tin: -1, mia: -1 };
         this.winner = null;
-        const last = this.q.choices.length - 1;
-        this.cur = { tin: 0, mia: Math.min(last, this.cols - 1) };
         window.__esQ = this.q; // cho kiểm thử tự động
         Speech.say([vi(this.q.ask.vi), ...(this.q.target || [])]);
       },
       sayTarget() {
         Speech.say(this.q.target || []);
       },
-      move(who, dir) {
-        if (this.over || this.done || this.out[who]) return;
-        const total = this.q.choices.length;
-        let k = this.cur[who];
-        if (dir === 'left') k = k % this.cols === 0 ? k : k - 1;
-        if (dir === 'right') k = k % this.cols === this.cols - 1 || k + 1 >= total ? k : k + 1;
-        if (dir === 'up') k = k - this.cols >= 0 ? k - this.cols : k;
-        if (dir === 'down') k = k + this.cols < total ? k + this.cols : k;
-        if (k !== this.cur[who]) sfx.tap && sfx.tap();
-        this.cur[who] = k;
-      },
-      act(who, what) {
-        if (this.over) {
-          if (what === 'ok') this.restart();
-          return;
-        }
-        if (what === 'ok') this.pickWith(who, this.cur[who]);
-        else this.move(who, what);
-      },
       pickWith(who, k) {
-        if (this.over || this.done || this.out[who] || !this.q) return;
-        this.cur[who] = k;
+        if (!this.ready || this.over || this.done || this.out[who] || !this.q || k >= this.q.choices.length) return;
         const c = this.q.choices[k];
         if (c.correct) {
           this.winner = who;
@@ -233,6 +231,14 @@
       },
       finish() {
         this.over = true;
+        window.__tvNavOff = false; // remote dùng được các nút ở màn kết quả
+        this.$nextTick(() => {
+          const b = this.$el.querySelector('.again');
+          if (b) {
+            document.documentElement.classList.add('tv-nav');
+            b.focus();
+          }
+        });
         recordDuel(this.score.tin, this.score.mia);
         sfx.ok();
         Speech.say([vi(this.endText)]);
@@ -243,54 +249,37 @@
         this.i = 0;
         this.score = { tin: 0, mia: 0 };
         this.over = false;
+        window.__tvNavOff = true;
         this.start();
       },
-      whoForKeys(set) {
-        // 2 tay cầm: bàn phím không điều khiển ai. 1 tay cầm: tay cầm là Tin, mũi tên/OK là Mia.
-        if (this.pads.length >= 2) return null;
-        if (this.pads.length === 1) return set === 'tin' ? 'mia' : null;
-        return set;
+      onPad(source, b) {
+        // chưa nhận đủ tay cầm: tay cầm bấm đầu tiên là của Tin, tay cầm khác bấm sau là của Mia
+        if (!this.seats.tin) {
+          this.seats.tin = source;
+          sfx.ok();
+          Speech.say([vi('Tin Tin đã sẵn sàng.')]);
+          return;
+        }
+        if (!this.seats.mia) {
+          if (source === this.seats.tin) return;
+          this.seats.mia = source;
+          sfx.ok();
+          return this.start();
+        }
+        const who = source === this.seats.tin ? 'tin' : source === this.seats.mia ? 'mia' : null;
+        if (!who) return;
+        if (this.over) {
+          if (b === 0) this.restart();
+          return;
+        }
+        if (b >= 0) this.pickWith(who, b);
       },
       onKey(e) {
         if (e.key === 'Escape' || e.key === 'GoBack' || e.key === 'BrowserBack' || e.key === 'Backspace') {
           e.preventDefault();
           e.stopPropagation();
           this.$emit('go', 'duo', true);
-          return;
         }
-        for (const set of ['tin', 'mia']) {
-          const what = KEYS[set][e.key] || KEYS[set][e.key.toLowerCase && e.key.toLowerCase()];
-          if (!what) continue;
-          e.preventDefault();
-          e.stopPropagation();
-          const who = this.whoForKeys(set);
-          if (who) this.act(who, what);
-          return;
-        }
-      },
-      poll(t) {
-        const pads = (navigator.getGamepads && [...navigator.getGamepads()].filter((p) => p && p.connected)) || [];
-        pads.sort((a, b) => a.index - b.index);
-        if (pads.length !== this.pads.length) this.pads = pads.map((p) => p.index);
-        pads.slice(0, 2).forEach((p, slot) => {
-          const who = slot === 0 ? 'tin' : 'mia';
-          const b = (n) => p.buttons[n] && p.buttons[n].pressed;
-          const [x = 0, y = 0] = p.axes;
-          const now = { up: b(12) || y < -0.6, down: b(13) || y > 0.6, left: b(14) || x < -0.6, right: b(15) || x > 0.6, ok: b(0) };
-          for (const [what, on] of Object.entries(now)) {
-            const key = who + what;
-            const h = this.held[key];
-            if (!on) {
-              delete this.held[key];
-              continue;
-            }
-            if (!h || (what !== 'ok' && t - h.at > (h.rep ? 180 : 420))) {
-              this.held[key] = { at: t, rep: !!h };
-              this.act(who, what);
-            }
-          }
-        });
-        this.raf = requestAnimationFrame(this.poll);
       },
     },
   };
@@ -330,6 +319,17 @@
   .opt.wr-t, .opt.wr-m { background: #ffe1e1; opacity: 0.75; }
   .lab { font-size: 2.6rem; }
   .lab.big { font-size: 4.6rem; }
+  .btnsym { position: absolute; top: 0.6rem; left: 0.6rem; width: 2.8rem; height: 2.8rem; border-radius: 50%; color: #fff; font-size: 1.6rem; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 0.2rem 0 rgba(0, 0, 0, 0.15); }
+  .lobby { flex-grow: 1; display: flex; align-items: center; justify-content: center; }
+  .lob { padding: 1.4rem 2.4rem; border-radius: 2.4rem; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+  .lob > .title { font-size: 2.4rem; margin: 0; }
+  .slots { display: flex; gap: 2rem; }
+  .slot { width: 20rem; border-radius: 1.8rem; padding: 1rem; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; border: 0.35rem dashed #d9cdee; font-weight: 700; color: var(--soft); text-align: center; }
+  .slot img { height: 9rem; }
+  .slot .title { font-size: 2rem; color: var(--ink); }
+  .slot.ok.t { border: 0.35rem solid var(--blue); background: #e3f2ff; color: var(--blue); }
+  .slot.ok.m { border: 0.35rem solid var(--pink); background: #ffe6f1; color: var(--pink); }
+  .small { font-size: 1rem; color: var(--soft); margin: 0; text-align: center; }
   .tag { position: absolute; top: -0.9rem; padding: 0.1rem 0.8rem; border-radius: 999px; color: #fff; font-weight: 800; font-size: 1rem; }
   .tag.tt { left: 0.8rem; background: var(--blue); }
   .tag.tm { right: 0.8rem; background: var(--pink); }

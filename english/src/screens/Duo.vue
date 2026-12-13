@@ -14,9 +14,9 @@
       <img src="img/tin/cheer.webp" alt="" class="kid" />
       <div class="rules card">
         <p class="title">Cách chơi</p>
-        <p>Mỗi bạn cầm một tay cầm: <b class="t">tay cầm 1 là Tin</b>, <b class="m">tay cầm 2 là Mia</b>.</p>
-        <p>Nghe câu hỏi, di chuyển ô màu của mình rồi bấm <b>A</b>. Ai chọn đúng trước được 1 điểm. Chọn sai thì chờ câu sau.</p>
-        <p class="small">10 câu một trận. Thi đua không cộng sao vào ví.</p>
+        <p>Mỗi bạn một tay cầm. Lúc bắt đầu, <b class="t">Tin bấm ✕ trước</b>, rồi tới <b class="m">Mia</b>.</p>
+        <p>Mỗi đáp án có một phím <b>✕ ◯ ▢ △</b>. Nghe câu hỏi rồi bấm thẳng phím của đáp án. Ai đúng trước được 1 điểm, sai thì chờ câu sau.</p>
+        <p class="small">10 câu một trận. Thi đua không cộng sao vào ví. <button type="button" class="reset" @click="reset">Đổi tay cầm</button></p>
       </div>
       <img src="img/mia/cheer.webp" alt="" class="kid" />
     </div>
@@ -34,12 +34,19 @@
 <script>
   import { course } from '../lib/course.js';
   import { duo } from '../lib/store.js';
+  import { resetSeats, seats } from '../lib/duelPads.js';
   import { Speech, vi } from '../lib/speech.js';
   export default {
     name: 'Duo',
     emits: ['go'],
     data() {
       return { stages: course(), d: duo() };
+    },
+    methods: {
+      reset() {
+        resetSeats();
+        Speech.say([vi('Vào trận, Tin bấm nút chéo trước nhé.')]);
+      },
     },
     mounted() {
       Speech.say([vi('Tin Tin và Mia thi đua! Chọn chặng nhé.')]);
@@ -66,6 +73,7 @@
   .rules p { margin: 0.2rem 0; }
   .rules .title { font-size: 1.7rem; }
   .rules .small { font-size: 1rem; color: var(--soft); }
+  .reset { border: none; background: #efe7ff; border-radius: 999px; padding: 0.15rem 0.9rem; font-weight: 800; color: var(--ink); margin-left: 0.6rem; }
   .pick-head { margin: 0; font-size: 1.7rem; text-align: center; }
   .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
   .stage { border: none; border-top: 0.6rem solid var(--c); border-radius: 1.8rem; padding: 0.9rem 1rem 1.1rem; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
