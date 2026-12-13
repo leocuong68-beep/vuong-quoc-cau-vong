@@ -34,14 +34,16 @@
             <span>{{ seats.mia ? '✓ Đã nhận tay cầm' : seats.tin ? 'Mia bấm một nút bất kỳ trên tay cầm của mình' : 'Chờ Tin bấm trước' }}</span>
           </div>
         </div>
-        <p class="small">Gạt cần hoặc D-pad để di chuyển ô màu của mình, bấm nút dưới (A) để chọn. Chọn sai thì bấm nút phải (B) để chọn lại một lần. Nút trên (Y) chơi lại từ đầu, nút trái (X) thoát ra.</p>
+        <p class="small">Gạt cần hoặc D-pad để di chuyển ô màu của mình, bấm nút dưới (A) để chọn. Gạt lên nút loa rồi bấm A để nghe lại. Chọn sai thì bấm nút phải (B) để chọn lại một lần. Nút trên (Y) chơi lại từ đầu, nút trái (X) thoát ra.</p>
       </div>
     </div>
 
     <template v-else-if="!over && q">
       <div class="ask">
         <div class="bubble">{{ q.ask.vi }}</div>
-        <button v-if="q.target" type="button" class="speaker" aria-label="Nghe lại" @click="sayTarget">🔊</button>
+        <span class="spkwrap"><button type="button" class="speaker" :class="{ 'cur-t': cur.tin === -1 && !out.tin && !done, 'cur-m': cur.mia === -1 && !out.mia && !done }" aria-label="Nghe lại" @click="sayTarget">🔊</button>
+        <span v-if="cur.tin === -1 && !out.tin && !done" class="tag tt spk">Tin</span>
+        <span v-if="cur.mia === -1 && !out.mia && !done" class="tag tm spk">Mia</span></span>
       </div>
       <main class="body" :key="i">
         <section v-if="q.show.kind !== 'listen'" class="showbox card pop">
@@ -67,7 +69,7 @@
           </div>
         </section>
       </main>
-      <p class="hint pill foot">Gạt cần hoặc D-pad để di chuyển ô của mình · nút dưới (A) chọn · sai thì B chọn lại 1 lần · Y chơi lại · X thoát</p>
+      <p class="hint pill foot">Gạt cần hoặc D-pad để di chuyển ô của mình (gạt lên loa để nghe lại) · nút dưới (A) chọn · sai thì B chọn lại 1 lần · Y chơi lại · X thoát</p>
     </template>
 
     <div v-else class="end">
@@ -198,14 +200,16 @@
         this.wrong = { tin: -1, mia: -1 };
         this.winner = null;
         this.retry = { tin: 0, mia: 0 };
+        this.lastCol = { tin: 0, mia: 0 };
         this.cur = { tin: 0, mia: Math.min(this.q.choices.length - 1, this.cols - 1) };
         window.__esQ = this.q; // cho kiểm thử tự động
         Speech.say([vi(this.q.ask.vi), ...(this.q.target || [])]);
       },
       sayTarget() {
-        Speech.say(this.q.target || []);
+        Speech.say(this.q.target && this.q.target.length ? this.q.target : [vi(this.q.ask.vi)]);
       },
       pickWith(who, k) {
+        if (k === -1) return this.q && this.sayTarget(); // ô loa: nghe lại
         if (!this.ready || this.over || this.done || this.out[who] || !this.q || k >= this.q.choices.length) return;
         const c = this.q.choices[k];
         if (c.correct) {
@@ -294,6 +298,16 @@
         const total = this.q.choices.length;
         const c = this.cols;
         let k = this.cur[who];
+        // hàng trên cùng gạt lên = lên nút loa; từ loa gạt xuống = về cột cũ
+        if (k === -1) {
+          if (dir === 'down') this.cur[who] = Math.min(this.lastCol[who] || 0, total - 1);
+          return;
+        }
+        if (dir === 'up' && k < c) {
+          this.lastCol[who] = k;
+          this.cur[who] = -1;
+          return;
+        }
         if (dir === 'left' && k % c > 0) k--;
         if (dir === 'right' && k % c < c - 1 && k + 1 < total) k++;
         if (dir === 'up' && k - c >= 0) k -= c;
@@ -371,6 +385,13 @@
   .opt.cur-m { box-shadow: 0 0 0 0.5rem var(--pink), 0 0 0 1rem rgba(255, 95, 162, 0.25); }
   .opt.cur-t.cur-m { outline-offset: 1rem; }
   .tag.top { top: -0.9rem; }
+  .spkwrap { position: relative; display: inline-block; }
+  .speaker.cur-t { outline: 0.5rem solid var(--blue); outline-offset: 0.2rem; }
+  .speaker.cur-m { outline: 0.5rem solid var(--pink); outline-offset: 0.2rem; }
+  .speaker.cur-t.cur-m { outline-offset: 0.9rem; }
+  .tag.spk { top: auto; bottom: -1.6rem; }
+  .tag.spk.tt { left: -1.2rem; }
+  .tag.spk.tm { right: -1.2rem; }
   .tag.bot { top: auto; bottom: -0.9rem; }
   .tag.plus { top: auto; bottom: -0.9rem; left: 50%; right: auto; transform: translateX(-50%); font-size: 1.3rem; }
   .foot { margin: 0; align-self: center; font-size: 1rem; }
