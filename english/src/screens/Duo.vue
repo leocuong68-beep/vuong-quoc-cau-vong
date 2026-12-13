@@ -3,6 +3,7 @@
     <header class="top">
       <button type="button" class="round" aria-label="Về chọn bạn" @click="$emit('go', 'pick')">◀</button>
       <h1 class="title head pill"><span class="t">Tin</span> &amp; <span class="m">Mia</span> thi đua</h1>
+      <button type="button" class="gbtn btn blue" @click="$emit('go', 'games')">🎮 Trò chơi</button>
       <div class="board card">
         <span class="title t">Tin {{ d.tin }}</span>
         <span class="vs">trận thắng</span>
@@ -64,7 +65,8 @@
   .head { margin: 0; font-size: 2.6rem; padding: 0.2rem 1.8rem; }
   .t { color: var(--blue); }
   .m { color: var(--pink); }
-  .board { margin-left: auto; display: flex; align-items: center; gap: 1rem; border-radius: 999px; padding: 0.5rem 1.6rem; }
+  .gbtn { margin-left: auto; font-size: 1.5rem; padding: 0.6rem 1.4rem; }
+  .board { display: flex; align-items: center; gap: 1rem; border-radius: 999px; padding: 0.5rem 1.6rem; }
   .board .title { font-size: 2rem; }
   .vs { font-size: 1.1rem; font-weight: 700; color: var(--soft); }
   .kids { display: flex; align-items: flex-end; justify-content: center; gap: 1.4rem; }

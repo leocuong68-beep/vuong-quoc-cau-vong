@@ -9,6 +9,7 @@
         <span class="hi">Chào {{ c.kidName }}! Hôm nay mình học tiếp nhé</span>
         <h1 class="title logo"><span v-for="(ch, i) in 'English'" :key="i" :style="{ color: RAINBOW[i] }">{{ ch }}</span> Steps</h1>
       </div>
+      <button type="button" class="gamesbtn card" @click="$emit('go', 'games')"><span class="gi">🎮</span><b class="title">Trò chơi</b></button>
       <button type="button" class="walletbtn card" @click="$emit('go', 'wallet')">
         <img src="img/thing/crown.webp" alt="" />
         <b class="title">{{ w.stars }}</b>
@@ -125,6 +126,9 @@
   .walletbtn img { width: 3.2rem; height: 2.2rem; object-fit: contain; }
   .walletbtn b { font-size: 1.9rem; }
   .walletbtn span { font-size: 1.2rem; font-weight: 700; color: #7a5c9e; }
+  .gamesbtn { display: flex; align-items: center; gap: 0.5rem; border: none; border-radius: 999px; padding: 0.5rem 1.4rem 0.5rem 1rem; background: #e3f2ff; }
+  .gamesbtn .gi { font-size: 2rem; }
+  .gamesbtn b { font-size: 1.7rem; color: var(--blue-d); }
   .next { position: relative; display: flex; align-items: center; gap: 1.6rem; border: none; padding: 1.4rem 2rem 1.4rem 13rem; min-height: 12rem; text-align: left; }
   .next.done { justify-content: center; }
   .kidimg { position: absolute; left: 1.4rem; bottom: 0; height: 12.6rem; }
