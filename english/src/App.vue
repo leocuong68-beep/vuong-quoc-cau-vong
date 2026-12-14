@@ -15,12 +15,14 @@
   import Duel from './screens/Duel.vue';
   import Games from './screens/Games.vue';
   import Game from './screens/Game.vue';
+  import Daily from './screens/Daily.vue';
+  import LockScreen from './screens/LockScreen.vue';
   import { state, character } from './lib/store.js';
   import { Speech } from './lib/speech.js';
   import { MIA_ONLY } from './lib/edition.js';
 
-  const VIEWS = { pick: Pick, home: Home, stage: Stage, teach: Teach, quiz: Quiz, result: Result, book: Book, wallet: Wallet, duo: Duo, duel: Duel, games: Games, game: Game };
-  const NO_KID = ['pick', 'duo', 'duel', 'games', 'game']; // màn không cần chọn một bé
+  const VIEWS = { pick: Pick, home: Home, stage: Stage, teach: Teach, quiz: Quiz, result: Result, book: Book, wallet: Wallet, duo: Duo, duel: Duel, games: Games, game: Game, daily: Daily, lock: LockScreen };
+  const NO_KID = ['pick', 'duo', 'duel', 'games', 'game', 'lock']; // màn không cần chọn một bé
   const parse = () => {
     const parts = (window.location.hash || '').replace(/^#\/?/, '').split('/').filter(Boolean);
     return { name: parts[0] || '', arg: decodeURIComponent(parts[1] || '') };
@@ -43,7 +45,7 @@
         return VIEWS[this.name];
       },
       params() {
-        return this.name === 'stage' || this.name === 'duel' ? { n: Number(this.route.arg) || 1 } : ['teach', 'quiz', 'result', 'book', 'game'].includes(this.name) ? { id: this.route.arg } : {};
+        return this.name === 'stage' || this.name === 'duel' ? { n: Number(this.route.arg) || 1 } : ['teach', 'quiz', 'result', 'book', 'game', 'lock'].includes(this.name) ? { id: this.route.arg } : {};
       },
       routeKey() {
         return this.name + '/' + this.route.arg + '/' + this.tick;
@@ -72,6 +74,8 @@
         if (this.name === 'home' || this.name === 'duo') return this.go('pick');
         if (this.name === 'duel') return this.go('duo', true);
         if (this.name === 'game') return this.go('games', true);
+        if (this.name === 'daily') return this.go('home', true);
+        if (this.name === 'lock') return this.go(state.current ? 'home' : 'pick', true);
         if (this.name === 'games') return this.go(state.current || MIA_ONLY ? 'home' : 'duo');
         if (window.history.length > 1) window.history.back();
         else this.go('home', true);

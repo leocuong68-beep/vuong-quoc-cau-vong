@@ -37,6 +37,7 @@
   import { session, SKILLS } from '../lib/session.js';
   import { Speech, vi } from '../lib/speech.js';
   import { sfx } from '../lib/sfx.js';
+  import { markThree } from '../lib/daily.js';
   export default {
     name: 'Result',
     components: { Kid, Star },
@@ -47,6 +48,7 @@
       const r = session.last && session.last.id === this.id ? session.last : null;
       // ghi kết quả đúng một lần khi vào màn
       const outcome = r && lesson ? finishLesson(this.id, lesson.title, r.score, !!lesson.vo) : { got: 0, plus: 0, waiting: false };
+      if (outcome.got === 3) markThree(); // nhiệm vụ hôm nay
       if (session.last && session.last.id === this.id) session.last = { ...session.last, consumed: true, id: '' };
       return { lesson, r: r || { score: 0, total: 10, skills: {} }, outcome };
     },

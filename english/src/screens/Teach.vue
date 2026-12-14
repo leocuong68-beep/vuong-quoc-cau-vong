@@ -19,9 +19,9 @@
           </div>
           <Pic v-if="heroWord || slide.pic" :word="heroWord" :emoji="heroWord ? '' : slide.pic" size="8.5rem" class="heropic" />
         </div>
-        <div v-if="slide.words.length" class="words">
+        <div v-if="slide.words.length" class="words" :class="{ many: slide.words.length > 4 }">
           <button v-for="w in slide.words" :key="w.word" type="button" class="word card" @click="sayWord(w)">
-            <Pic :word="w.word" :emoji="w.pic" size="5.4rem" />
+            <Pic :word="w.word" :emoji="w.pic" :size="slide.words.length > 4 ? '4.2rem' : '5.4rem'" />
             <span class="title ww" v-html="mark(w.word)" />
             <span class="vi">{{ w.vi }}</span>
           </button>
@@ -116,6 +116,9 @@
   .words { display: flex; gap: 1.1rem; flex-wrap: wrap; }
   .word { flex: 1 1 10rem; border: none; border-radius: 1.8rem; padding: 0.8rem; display: flex; flex-direction: column; align-items: center; }
   .ww { font-size: 2.4rem; }
+  .words.many { flex-wrap: nowrap; gap: 0.8rem; }
+  .words.many .word { flex: 1 1 0; min-width: 0; padding: 0.6rem 0.3rem; }
+  .words.many .ww { font-size: 1.7rem; }
   .ww :deep(b) { color: var(--pink); }
   .vi { font-size: 1.05rem; color: var(--soft); }
   .actions { display: flex; gap: 1.1rem; margin-top: auto; }

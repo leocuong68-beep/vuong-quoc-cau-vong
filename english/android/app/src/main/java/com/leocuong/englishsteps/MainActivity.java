@@ -16,6 +16,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(PadPlugin.class);
+        registerPlugin(LockPlugin.class);
         super.onCreate(savedInstanceState);
     }
 

@@ -426,6 +426,11 @@ const wordsOfLetter = (l, mia) => {
   const list = [...new Set([c.tu_khoa, ...c.tu])];
   return mia ? list.slice(0, 3) : list;
 };
+// mục 10 (sếp 13/12): thêm từ mẫu mỗi chữ cái, ngoài vở (field "them")
+const extraOfLetter = (l, mia) => {
+  const list = (letterOf(l).them || []).filter((w) => WORD[w]);
+  return mia ? list.slice(0, 3) : list;
+};
 const wordsOfPair = (p, mia) => (mia ? p.tu.slice(0, 3) : p.tu);
 
 // Chặng 3: từ để ghép âm, theo những âm đã học.
@@ -465,11 +470,13 @@ const buildStages = (level) => {
   const abc = (set, pool, k = nA) =>
     mia
       ? [hearLetter(set, pool, k, true), upToLow(set, pool, k, true)]
-      : [hearLetter(set, pool, k), upToLow(set, pool, k), speakQ(set.map((l) => letterOf(l).tu_khoa)), lowToUp(set, pool, k), picWord(withPic(set.map((l) => letterOf(l).tu_khoa)), AZ.map((l) => letterOf(l).tu_khoa), k), buildQ(set.map((l) => letterOf(l).tu_khoa).filter((w) => /^[a-z]{2,5}$/.test(w)))];
+      : [hearLetter(set, pool, k), upToLow(set, pool, k), speakQ(pageStart(set)), lowToUp(set, pool, k), picWord(withPic(pageStart(set)), AZ.flatMap((l) => letterOf(l).tu), k), buildQ(pageStart(set).filter((w) => /^[a-z]{2,5}$/.test(w)))];
+  // mục 4 (sếp 13/12): đọc/nói dùng đúng các từ trên trang vở của chữ đó (từ bắt đầu bằng chữ đó)
+  const pageStart = (set) => [...new Set(set.flatMap((l) => [letterOf(l).tu_khoa, ...letterOf(l).tu].filter((w) => w[0] === l)))];
   const abcSlides = (set) =>
     set.map((l) => {
       const c = letterOf(l);
-      return slide({ big: l + '  ' + l.toUpperCase(), ipa: IPA[l], letterName: l.toUpperCase(), sound: l, words: [c.tu_khoa] });
+      return slide({ big: l + '  ' + l.toUpperCase(), ipa: IPA[l], letterName: l.toUpperCase(), sound: l, words: [...new Set([c.tu_khoa, ...c.tu].filter((w) => w[0] === l))].slice(0, 4) });
     });
 
   const stage1 = {
@@ -578,6 +585,16 @@ const buildStages = (level) => {
           title: { vi: 'Từ vựng chữ ' + groupTitle(g), el: 'Λέξεις ' + groupTitle(g), en: 'Words ' + groupTitle(g) },
           make: () => build(10, vocabGens(ws, ws)),
           teach: () => letterVocabSlides(g),
+        };
+      }),
+      ...ABC_GROUPS.map((g, i) => {
+        const ws = [...new Set(g.flatMap((l) => extraOfLetter(l, mia)))];
+        const pool = [...new Set([...ws, ...g.flatMap((l) => wordsOfLetter(l, mia))])];
+        return {
+          id: 'tm' + (i + 1),
+          title: { vi: 'Thêm từ mới chữ ' + groupTitle(g), el: 'Νέες λέξεις ' + groupTitle(g), en: 'More words ' + groupTitle(g) },
+          make: () => build(10, vocabGens(ws, pool)),
+          teach: () => g.filter((l) => extraOfLetter(l, mia).length).map((l) => slide({ big: l + '  ' + l.toUpperCase(), words: extraOfLetter(l, mia) })),
         };
       }),
       ...[PAIRS.slice(0, half), PAIRS.slice(half)].map((ps, i) => {
@@ -705,7 +722,7 @@ export const worksheetSpecs = () => {
           const tricky = l.id.startsWith('nho') ? TRICKY_PAGES[Number(l.id.slice(3)) - 1] : [];
           const letters = l.id.startsWith('abc') ? ABC_GROUPS[Number(l.id.slice(3)) - 1] : [];
           const isDays = l.id === 'ngay';
-          const list = tricky.length ? tricky : isDays ? DAYS : ws;
+          const list = tricky.length ? tricky : isDays ? DAYS : letters.length ? letters.map((x) => letterOf(x).tu_khoa) : ws;
           out.push({
             key: 'ph-' + l.id,
             level,

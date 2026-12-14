@@ -15,7 +15,14 @@
    "vo": {
     "bo": 1,
     "trang": 1
-   }
+   },
+   "them": [
+    "anchor",
+    "alligator",
+    "ambulance",
+    "axe",
+    "avocado"
+   ]
   },
   {
    "chu": "b",
@@ -31,7 +38,14 @@
    "vo": {
     "bo": 1,
     "trang": 2
-   }
+   },
+   "them": [
+    "bear",
+    "bird",
+    "banana",
+    "butterfly",
+    "balloon"
+   ]
   },
   {
    "chu": "c",
@@ -47,7 +61,14 @@
    "vo": {
     "bo": 1,
     "trang": 3
-   }
+   },
+   "them": [
+    "carrot",
+    "camel",
+    "candle",
+    "cactus",
+    "cup"
+   ]
   },
   {
    "chu": "d",
@@ -63,7 +84,14 @@
    "vo": {
     "bo": 1,
     "trang": 4
-   }
+   },
+   "them": [
+    "dolphin",
+    "door",
+    "dinosaur",
+    "dragon",
+    "deer"
+   ]
   },
   {
    "chu": "e",
@@ -79,7 +107,13 @@
    "vo": {
     "bo": 1,
     "trang": 5
-   }
+   },
+   "them": [
+    "elephant",
+    "elf",
+    "engine",
+    "bell"
+   ]
   },
   {
    "chu": "f",
@@ -95,7 +129,14 @@
    "vo": {
     "bo": 1,
     "trang": 6
-   }
+   },
+   "them": [
+    "flag",
+    "fairy",
+    "finger",
+    "fork",
+    "fan"
+   ]
   },
   {
    "chu": "g",
@@ -111,7 +152,14 @@
    "vo": {
     "bo": 1,
     "trang": 7
-   }
+   },
+   "them": [
+    "guitar",
+    "gorilla",
+    "ghost",
+    "glove",
+    "glasses"
+   ]
   },
   {
    "chu": "h",
@@ -127,7 +175,14 @@
    "vo": {
     "bo": 1,
     "trang": 8
-   }
+   },
+   "them": [
+    "house",
+    "heart",
+    "helicopter",
+    "hippo",
+    "hammer"
+   ]
   },
   {
    "chu": "i",
@@ -143,7 +198,14 @@
    "vo": {
     "bo": 1,
     "trang": 9
-   }
+   },
+   "them": [
+    "lip",
+    "swim",
+    "fish",
+    "ship",
+    "pin"
+   ]
   },
   {
    "chu": "j",
@@ -159,7 +221,12 @@
    "vo": {
     "bo": 1,
     "trang": 10
-   }
+   },
+   "them": [
+    "jeep",
+    "jaguar",
+    "juggler"
+   ]
   },
   {
    "chu": "k",
@@ -175,7 +242,14 @@
    "vo": {
     "bo": 1,
     "trang": 11
-   }
+   },
+   "them": [
+    "kangaroo",
+    "koala",
+    "kitten",
+    "keyboard",
+    "kiss"
+   ]
   },
   {
    "chu": "l",
@@ -191,7 +265,14 @@
    "vo": {
     "bo": 1,
     "trang": 12
-   }
+   },
+   "them": [
+    "ladybird",
+    "lollipop",
+    "lobster",
+    "lizard",
+    "lock"
+   ]
   },
   {
    "chu": "m",
@@ -207,7 +288,14 @@
    "vo": {
     "bo": 1,
     "trang": 13
-   }
+   },
+   "them": [
+    "mouse",
+    "mushroom",
+    "mango",
+    "magnet",
+    "mermaid"
+   ]
   },
   {
    "chu": "n",
@@ -223,7 +311,14 @@
    "vo": {
     "bo": 1,
     "trang": 14
-   }
+   },
+   "them": [
+    "noodles",
+    "nail",
+    "newspaper",
+    "nurse",
+    "net"
+   ]
   },
   {
    "chu": "o",
@@ -239,7 +334,13 @@
    "vo": {
     "bo": 1,
     "trang": 15
-   }
+   },
+   "them": [
+    "otter",
+    "pot",
+    "clock",
+    "frog"
+   ]
   },
   {
    "chu": "p",
@@ -255,7 +356,14 @@
    "vo": {
     "bo": 1,
     "trang": 16
-   }
+   },
+   "them": [
+    "penguin",
+    "parrot",
+    "pencil",
+    "popcorn",
+    "pumpkin"
+   ]
   },
   {
    "chu": "q",
@@ -271,7 +379,12 @@
    "vo": {
     "bo": 1,
     "trang": 17
-   }
+   },
+   "them": [
+    "question",
+    "squirrel",
+    "quack"
+   ]
   },
   {
    "chu": "r",
@@ -287,7 +400,14 @@
    "vo": {
     "bo": 1,
     "trang": 18
-   }
+   },
+   "them": [
+    "rainbow",
+    "rocket",
+    "rose",
+    "rhino",
+    "ruler"
+   ]
   },
   {
    "chu": "s",
@@ -303,7 +423,14 @@
    "vo": {
     "bo": 1,
     "trang": 19
-   }
+   },
+   "them": [
+    "sandwich",
+    "snowman",
+    "strawberry",
+    "spider",
+    "snail"
+   ]
   },
   {
    "chu": "t",
@@ -319,7 +446,14 @@
    "vo": {
     "bo": 1,
     "trang": 20
-   }
+   },
+   "them": [
+    "tomato",
+    "taxi",
+    "tractor",
+    "trumpet",
+    "train"
+   ]
   },
   {
    "chu": "u",
@@ -335,7 +469,14 @@
    "vo": {
     "bo": 1,
     "trang": 21
-   }
+   },
+   "them": [
+    "sun",
+    "mug",
+    "drum",
+    "bug",
+    "nut"
+   ]
   },
   {
    "chu": "v",
@@ -351,7 +492,12 @@
    "vo": {
     "bo": 1,
     "trang": 22
-   }
+   },
+   "them": [
+    "vest",
+    "volleyball",
+    "vegetables"
+   ]
   },
   {
    "chu": "w",
@@ -367,7 +513,13 @@
    "vo": {
     "bo": 1,
     "trang": 23
-   }
+   },
+   "them": [
+    "wolf",
+    "watermelon",
+    "wave",
+    "witch"
+   ]
   },
   {
    "chu": "x",
@@ -383,7 +535,8 @@
    "vo": {
     "bo": 1,
     "trang": 24
-   }
+   },
+   "them": []
   },
   {
    "chu": "y",
@@ -399,7 +552,11 @@
    "vo": {
     "bo": 1,
     "trang": 25
-   }
+   },
+   "them": [
+    "yawn",
+    "yoyo"
+   ]
   },
   {
    "chu": "z",
@@ -415,7 +572,8 @@
    "vo": {
     "bo": 1,
     "trang": 26
-   }
+   },
+   "them": []
   }
  ],
  "am_ghep": [
@@ -1836,6 +1994,330 @@
   "zoo": {
    "hinh": "🦒",
    "vi": "sở thú"
+  },
+  "anchor": {
+   "hinh": "⚓",
+   "vi": "cái mỏ neo"
+  },
+  "alligator": {
+   "hinh": "🐊",
+   "vi": "cá sấu"
+  },
+  "ambulance": {
+   "hinh": "🚑",
+   "vi": "xe cứu thương"
+  },
+  "axe": {
+   "hinh": "🪓",
+   "vi": "cái rìu"
+  },
+  "avocado": {
+   "hinh": "🥑",
+   "vi": "quả bơ"
+  },
+  "bear": {
+   "hinh": "🐻",
+   "vi": "con gấu"
+  },
+  "bird": {
+   "hinh": "🐦",
+   "vi": "con chim"
+  },
+  "banana": {
+   "hinh": "🍌",
+   "vi": "quả chuối"
+  },
+  "butterfly": {
+   "hinh": "🦋",
+   "vi": "con bướm"
+  },
+  "balloon": {
+   "hinh": "🎈",
+   "vi": "quả bóng bay"
+  },
+  "carrot": {
+   "hinh": "🥕",
+   "vi": "củ cà rốt"
+  },
+  "camel": {
+   "hinh": "🐫",
+   "vi": "con lạc đà"
+  },
+  "candle": {
+   "hinh": "🕯️",
+   "vi": "cây nến"
+  },
+  "cactus": {
+   "hinh": "🌵",
+   "vi": "cây xương rồng"
+  },
+  "dolphin": {
+   "hinh": "🐬",
+   "vi": "cá heo"
+  },
+  "door": {
+   "hinh": "🚪",
+   "vi": "cái cửa"
+  },
+  "dinosaur": {
+   "hinh": "🦕",
+   "vi": "khủng long"
+  },
+  "dragon": {
+   "hinh": "🐉",
+   "vi": "con rồng"
+  },
+  "deer": {
+   "hinh": "🦌",
+   "vi": "con hươu"
+  },
+  "elephant": {
+   "hinh": "🐘",
+   "vi": "con voi"
+  },
+  "elf": {
+   "hinh": "🧝",
+   "vi": "chú yêu tinh"
+  },
+  "engine": {
+   "hinh": "🚂",
+   "vi": "đầu tàu hoả"
+  },
+  "flag": {
+   "hinh": "🚩",
+   "vi": "lá cờ"
+  },
+  "fairy": {
+   "hinh": "🧚",
+   "vi": "nàng tiên"
+  },
+  "finger": {
+   "hinh": "☝️",
+   "vi": "ngón tay"
+  },
+  "guitar": {
+   "hinh": "🎸",
+   "vi": "đàn ghi-ta"
+  },
+  "gorilla": {
+   "hinh": "🦍",
+   "vi": "khỉ đột"
+  },
+  "ghost": {
+   "hinh": "👻",
+   "vi": "con ma"
+  },
+  "glove": {
+   "hinh": "🧤",
+   "vi": "găng tay"
+  },
+  "glasses": {
+   "hinh": "👓",
+   "vi": "cái kính"
+  },
+  "house": {
+   "hinh": "🏠",
+   "vi": "ngôi nhà"
+  },
+  "heart": {
+   "hinh": "❤️",
+   "vi": "trái tim"
+  },
+  "helicopter": {
+   "hinh": "🚁",
+   "vi": "máy bay trực thăng"
+  },
+  "hippo": {
+   "hinh": "🦛",
+   "vi": "hà mã"
+  },
+  "swim": {
+   "hinh": "🏊",
+   "vi": "bơi"
+  },
+  "jeep": {
+   "hinh": "🚙",
+   "vi": "xe jeep"
+  },
+  "jaguar": {
+   "hinh": "🐆",
+   "vi": "báo đốm"
+  },
+  "juggler": {
+   "hinh": "🤹",
+   "vi": "người tung hứng"
+  },
+  "kangaroo": {
+   "hinh": "🦘",
+   "vi": "chuột túi"
+  },
+  "koala": {
+   "hinh": "🐨",
+   "vi": "gấu túi"
+  },
+  "kitten": {
+   "hinh": "🐈",
+   "vi": "mèo con"
+  },
+  "keyboard": {
+   "hinh": "⌨️",
+   "vi": "bàn phím"
+  },
+  "ladybird": {
+   "hinh": "🐞",
+   "vi": "bọ rùa"
+  },
+  "lollipop": {
+   "hinh": "🍭",
+   "vi": "kẹo mút"
+  },
+  "lobster": {
+   "hinh": "🦞",
+   "vi": "tôm hùm"
+  },
+  "lizard": {
+   "hinh": "🦎",
+   "vi": "thằn lằn"
+  },
+  "mouse": {
+   "hinh": "🐭",
+   "vi": "con chuột"
+  },
+  "mushroom": {
+   "hinh": "🍄",
+   "vi": "cây nấm"
+  },
+  "mango": {
+   "hinh": "🥭",
+   "vi": "quả xoài"
+  },
+  "magnet": {
+   "hinh": "🧲",
+   "vi": "nam châm"
+  },
+  "mermaid": {
+   "hinh": "🧜",
+   "vi": "nàng tiên cá"
+  },
+  "noodles": {
+   "hinh": "🍜",
+   "vi": "mì"
+  },
+  "nail": {
+   "hinh": "💅",
+   "vi": "móng tay"
+  },
+  "newspaper": {
+   "hinh": "📰",
+   "vi": "tờ báo"
+  },
+  "otter": {
+   "hinh": "🦦",
+   "vi": "rái cá"
+  },
+  "penguin": {
+   "hinh": "🐧",
+   "vi": "chim cánh cụt"
+  },
+  "parrot": {
+   "hinh": "🦜",
+   "vi": "con vẹt"
+  },
+  "pencil": {
+   "hinh": "✏️",
+   "vi": "bút chì"
+  },
+  "popcorn": {
+   "hinh": "🍿",
+   "vi": "bỏng ngô"
+  },
+  "pumpkin": {
+   "hinh": "🎃",
+   "vi": "quả bí ngô"
+  },
+  "question": {
+   "hinh": "❔",
+   "vi": "câu hỏi"
+  },
+  "squirrel": {
+   "hinh": "🐿️",
+   "vi": "con sóc"
+  },
+  "rainbow": {
+   "hinh": "🌈",
+   "vi": "cầu vồng"
+  },
+  "rocket": {
+   "hinh": "🚀",
+   "vi": "tên lửa"
+  },
+  "rose": {
+   "hinh": "🌹",
+   "vi": "hoa hồng"
+  },
+  "rhino": {
+   "hinh": "🦏",
+   "vi": "tê giác"
+  },
+  "ruler": {
+   "hinh": "📏",
+   "vi": "thước kẻ"
+  },
+  "sandwich": {
+   "hinh": "🥪",
+   "vi": "bánh mì kẹp"
+  },
+  "snowman": {
+   "hinh": "⛄",
+   "vi": "người tuyết"
+  },
+  "strawberry": {
+   "hinh": "🍓",
+   "vi": "quả dâu tây"
+  },
+  "tomato": {
+   "hinh": "🍅",
+   "vi": "quả cà chua"
+  },
+  "tractor": {
+   "hinh": "🚜",
+   "vi": "máy kéo"
+  },
+  "trumpet": {
+   "hinh": "🎺",
+   "vi": "kèn trumpet"
+  },
+  "vest": {
+   "hinh": "🦺",
+   "vi": "áo gi-lê"
+  },
+  "volleyball": {
+   "hinh": "🏐",
+   "vi": "bóng chuyền"
+  },
+  "vegetables": {
+   "hinh": "🥦",
+   "vi": "rau củ"
+  },
+  "wolf": {
+   "hinh": "🐺",
+   "vi": "chó sói"
+  },
+  "watermelon": {
+   "hinh": "🍉",
+   "vi": "dưa hấu"
+  },
+  "wave": {
+   "hinh": "🌊",
+   "vi": "con sóng"
+  },
+  "witch": {
+   "hinh": "🧙",
+   "vi": "phù thủy"
+  },
+  "yawn": {
+   "hinh": "🥱",
+   "vi": "ngáp"
   }
  }
 }

@@ -43,7 +43,10 @@
           @click="answer(k)"
         >
           <Pic v-if="q.choiceStyle === 'emoji'" :emoji="c.label" size="8rem" />
-          <span v-else class="title lab" :class="{ big: q.choiceStyle === 'big' }">{{ c.label }}</span>
+          <template v-else>
+            <Pic v-if="choicePics && choicePic(c)" :word="choiceWord(c)" :emoji="choicePic(c)" size="4.2rem" class="optpic" />
+            <span class="title lab" :class="{ big: q.choiceStyle === 'big' }">{{ c.label }}</span>
+          </template>
         </button>
       </section>
 
@@ -55,6 +58,13 @@
       </section>
     </main>
 
+    <div v-if="answered && lastOk && card" class="wordcard card pop">
+      <Pic :word="card.word" :emoji="card.pic" size="7rem" />
+      <div class="wc-text">
+        <span class="title wc-en">{{ card.word }}</span>
+        <span v-if="card.vi" class="wc-vi">{{ card.vi }}</span>
+      </div>
+    </div>
     <div v-if="answered" class="feedback pop" :class="lastOk ? 'good' : 'bad'">
       <span class="title">{{ lastOk ? (hinted ? 'Đúng rồi! (có gợi ý nên chưa tính điểm)' : tries ? 'Đúng rồi! Lần sau làm đúng ngay nhé' : 'Đúng rồi! 🎉') : 'Chưa đúng, làm lại nhé! (hoặc bấm 💡 Gợi ý)' }}</span>
       <button v-if="lastOk" type="button" class="btn white primary" @click="next">{{ i + 1 < qs.length ? 'Tiếp ▶' : 'Xem kết quả ▶' }}</button>
@@ -73,6 +83,17 @@
   import { session, SKILLS, skillOf } from '../lib/session.js';
   import { indexEmoji } from '../lib/pics.js';
   import VO from '../lib/vo-tieng-anh.json';
+  import { picOf } from '../lib/phonics.js';
+  // mục 3 (sếp 13/12): mọi từ kèm hình + chữ + giọng
+  const isWord = (w) => typeof w === 'string' && /^[a-z][a-z ]*[a-z]$/i.test(w.trim()) && w.trim().length > 1;
+  const wordInfo = (w) => {
+    if (!isWord(w)) return null;
+    const k = w.trim().toLowerCase();
+    const t = VO.tu[k];
+    const pic = picOf(k);
+    if (!t && !pic) return null;
+    return { word: k, pic: (t && t.hinh) || pic || '', vi: (t && t.vi) || '' };
+  };
   import { sfx } from '../lib/sfx.js';
   import { choiceSay } from '../lib/choiceSay.js';
 
@@ -99,6 +120,25 @@
       blend() {
         return this.q.word && /^[a-z]+$/.test(this.q.word) ? segment(this.q.word).map((g) => (g.startsWith('oo-') ? 'oo' : g)).join(' · ') : '';
       },
+      card() {
+        if (wordInfo(this.q.word)) return wordInfo(this.q.word);
+        const byPic = (e) => Object.keys(VO.tu).find((k) => picOf(k) === e);
+        if (this.q.show.kind === 'emoji') {
+          const w = wordInfo(this.q.show.sub) || wordInfo(byPic(this.q.show.value));
+          if (w) return w;
+        }
+        const c = this.q.choices.find((x) => x.correct);
+        if (!c) return null;
+        if (this.q.choiceStyle === 'emoji') {
+          const w = Object.keys(VO.tu).find((k) => picOf(k) === c.label);
+          return w ? wordInfo(w) : null;
+        }
+        return wordInfo(c.label);
+      },
+      // hình nhỏ trên đáp án chữ, chỉ khi đề không phải tranh và không phải bài nghe (để không lộ đáp án)
+      choicePics() {
+        return this.q.choiceStyle !== 'emoji' && this.q.show.kind !== 'emoji' && this.q.show.kind !== 'listen' && this.q.choices.every((c) => this.choicePic(c));
+      },
       rightText() {
         if (this.q.kind) return this.q.word;
         const c = this.q.choices.find((x) => x.correct);
@@ -115,9 +155,18 @@
       clearTimeout(this.timer);
     },
     methods: {
+      choiceWord(c) {
+        const w = wordInfo(c.label);
+        return w ? w.word : '';
+      },
+      choicePic(c) {
+        const w = wordInfo(c.label);
+        return w ? w.pic : '';
+      },
       start() {
         this.mood = 'idle';
         window.__esQ = this.q; // cho kiểm thử tự động
+        window.__esTask = (ok) => this.taskDone(ok);
         // đọc theo: mẫu đọc 3 lần, có chỗ nghỉ cho bé đọc theo
         Speech.say([vi(this.q.ask.vi), ...(this.q.kind === 'speak' ? repeat3(this.q.target || []) : this.q.target || [])]);
         this.focusFirst();
@@ -167,7 +216,7 @@
         this.mood = ok ? 'cheer' : 'oops';
         if (ok) sfx.ok();
         else sfx.bad();
-        const say = [...picked, ...(ok ? [vi(PRAISE[this.i % PRAISE.length]), ...(this.q.explainSay || (this.q.kind ? [en(this.q.word)] : []))] : [vi('Chưa đúng rồi, nghe lại nhé.'), ...(this.q.target || [])])];
+        const say = [...picked, ...(ok ? [vi(PRAISE[this.i % PRAISE.length]), ...(this.q.explainSay || (this.q.kind ? [en(this.q.word)] : [])), ...(this.card && this.card.vi ? [{ ...vi(this.card.vi), onlyRecorded: true }] : [])] : [vi('Chưa đúng rồi, nghe lại nhé.'), ...(this.q.target || [])])];
         // không tự sang câu sau (sếp báo 13/12: app tự chạy): bé bấm Tiếp ▶ khi sẵn sàng
         Speech.say(say);
         this.$nextTick(() => {
@@ -243,6 +292,11 @@
   .lab.big { font-size: 5rem; }
   .task { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
   .feedback { position: fixed; left: 50%; bottom: 1.6rem; transform: translateX(-50%); display: flex; align-items: center; gap: 1.4rem; padding: 0.8rem 0.9rem 0.8rem 2rem; border-radius: 999px; color: #fff; font-size: 2rem; box-shadow: var(--shadow); z-index: 20; }
+  .wordcard { position: fixed; left: 50%; bottom: 7.4rem; transform: translateX(-50%); display: flex; align-items: center; gap: 1.2rem; padding: 0.6rem 1.8rem 0.6rem 0.8rem; z-index: 19; }
+  .wordcard .wc-text { display: flex; flex-direction: column; }
+  .wordcard .wc-en { font-size: 2.6rem; color: var(--ink, #333); }
+  .wordcard .wc-vi { font-size: 1.6rem; color: #6a6a8a; }
+  .opt .optpic { display: block; margin: 0 auto 0.2rem; }
   .feedback.good { background: #2fbf71; }
   .feedback.bad { background: #ff7a7a; }
   .fix { background: rgba(255, 255, 255, 0.25); padding: 0 1rem; border-radius: 999px; }

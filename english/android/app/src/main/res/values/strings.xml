@@ -3,5 +3,6 @@
     <string name="app_name">English Steps</string>
     <string name="title_activity_main">English Steps</string>
     <string name="package_name">com.leocuong.englishsteps</string>
+    <string name="lock_service_desc">English Steps: chưa xong nhiệm vụ hôm nay (1 bài 3 sao) thì khoá YouTube và GeForce NOW. Ba mẹ mở bằng mã.</string>
     <string name="custom_url_scheme">com.leocuong.englishsteps</string>
 </resources>

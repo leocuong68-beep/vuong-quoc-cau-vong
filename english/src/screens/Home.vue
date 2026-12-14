@@ -10,6 +10,7 @@
         <span class="hi">Chào {{ c.kidName }}! Hôm nay mình học tiếp nhé</span>
         <h1 class="title logo"><span v-for="(ch, i) in 'English'" :key="i" :style="{ color: RAINBOW[i] }">{{ ch }}</span> Steps</h1>
       </div>
+      <button type="button" class="dailybtn card" :class="{ done: daily.done }" @click="$emit('go', 'daily')"><span class="gi">📅</span><b class="title">Mỗi ngày</b><i v-if="daily.done">✓</i></button>
       <button type="button" class="gamesbtn card" @click="$emit('go', 'games')"><span class="gi">🎮</span><b class="title">Trò chơi</b></button>
       <button type="button" class="walletbtn card" @click="$emit('go', 'wallet')">
         <img src="img/thing/crown.webp" alt="" />
@@ -27,6 +28,7 @@
         <span class="tags">
           <i class="t1">Nghe</i><i class="t2">Nói</i><i class="t3">Đọc</i><i class="t4">Viết</i>
           <i v-if="pendingNext" class="t5">Chờ ba mẹ xác nhận vở</i>
+          <i class="t6" :class="{ ok: mission }">{{ mission ? '✅ Nhiệm vụ hôm nay xong' : '⭐ Nhiệm vụ hôm nay: 1 bài 3 sao' }}</i>
         </span>
       </span>
       <span class="btn go">{{ pendingNext ? 'Tô vở ▶' : bestOf(next.id) ? 'Làm lại ▶' : 'Học tiếp ▶' }}</span>
@@ -59,6 +61,7 @@
   import { character, wallet, euro, isDone, isPending, bestOf } from '../lib/store.js';
   import { Speech, vi } from '../lib/speech.js';
   import { MIA_ONLY } from '../lib/edition.js';
+  import { todaySet, missionDone } from '../lib/daily.js';
   export default {
     name: 'Home',
     components: { Kid },
@@ -72,6 +75,12 @@
       },
       w() {
         return wallet();
+      },
+      daily() {
+        return todaySet();
+      },
+      mission() {
+        return missionDone();
       },
       money() {
         return euro(this.w.stars);
@@ -89,6 +98,9 @@
           return { ...s, pct: Math.round((done / s.lessons.length) * 100), doneTxt: done ? done + '/' + s.lessons.length + ' bài' : unlocked(s.lessons[0], (id) => isDone(id) || isPending(id)) ? 'Bắt đầu nào' : 'Chưa mở', open: unlocked(s.lessons[0], (id) => isDone(id) || isPending(id)) };
         });
       },
+    },
+    created() {
+      todaySet(); // chuẩn bị bộ từ hôm nay trước khi vẽ
     },
     mounted() {
       Speech.say([{ ...vi('Chào ' + this.c.kidName + '! Hôm nay mình học tiếp nhé.'), onlyRecorded: !!this.c.pair }]);
@@ -132,7 +144,11 @@
   .walletbtn b { font-size: 1.9rem; }
   .walletbtn span { font-size: 1.2rem; font-weight: 700; color: #7a5c9e; }
   .gamesbtn { display: flex; align-items: center; gap: 0.5rem; border: none; border-radius: 999px; padding: 0.5rem 1.4rem 0.5rem 1rem; background: #e3f2ff; }
-  .gamesbtn .gi { font-size: 2rem; }
+  .gamesbtn .gi, .dailybtn .gi { font-size: 2rem; }
+  .dailybtn { display: flex; align-items: center; gap: 0.5rem; border: none; border-radius: 999px; padding: 0.5rem 1.4rem 0.5rem 1rem; background: #fff3d6; }
+  .dailybtn b { font-size: 1.7rem; color: #c77d00; white-space: nowrap; }
+  .gamesbtn b, .walletbtn span { white-space: nowrap; }
+  .dailybtn i { font-style: normal; font-weight: 800; color: #2fbf71; font-size: 1.5rem; }
   .gamesbtn b { font-size: 1.7rem; color: var(--blue-d); }
   .next { position: relative; display: flex; align-items: center; gap: 1.6rem; border: none; padding: 1.4rem 2rem 1.4rem 13rem; min-height: 12rem; text-align: left; }
   .next.done { justify-content: center; }
@@ -143,7 +159,7 @@
   .lname { font-size: 2.6rem; }
   .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
   .tags i { font-style: normal; font-weight: 700; font-size: 1.05rem; padding: 0.2rem 0.9rem; border-radius: 999px; }
-  .t1 { background: #ddeeff; color: #1f5fb0; } .t2 { background: #ffe1ec; color: #b0245c; } .t3 { background: #dff6e8; color: #1f7a4a; } .t4 { background: #fff1c9; color: #8a5a00; } .t5 { background: var(--sun); color: var(--ink); }
+  .t1 { background: #ddeeff; color: #1f5fb0; } .t2 { background: #ffe1ec; color: #b0245c; } .t3 { background: #dff6e8; color: #1f7a4a; } .t4 { background: #fff1c9; color: #8a5a00; } .t5 { background: var(--sun); color: var(--ink); } .t6 { background: #fff3d6; color: #8a5a00; } .t6.ok { background: #dff6e8; color: #1f7a4a; }
   .go { flex-shrink: 0; }
   .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
   .stage { position: relative; border: none; border-top: 0.6rem solid; border-radius: 1.9rem; padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; min-height: 12.5rem; text-align: left; }

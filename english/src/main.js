@@ -5,6 +5,7 @@ import './style.css';
 import { Capacitor } from '@capacitor/core';
 import { MIA_ONLY } from './lib/edition.js';
 import { App as CapApp } from '@capacitor/app';
+import { startLock } from './lib/lock.js';
 
 // App Android / Google TV: nút Back của remote quay lại màn trước; ở trang chủ thì về màn chọn bạn; ở màn chọn bạn thì thoát app.
 let lastBack = 0;
@@ -51,3 +52,4 @@ fit();
 window.addEventListener('resize', fit);
 installTvNav();
 createApp(App).mount('#app');
+startLock();
