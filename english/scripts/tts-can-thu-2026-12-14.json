@@ -1,0 +1,1198 @@
+{
+ "en": [
+  {
+   "id": "1pwycxv",
+   "text": "anchor"
+  },
+  {
+   "id": "1d67fqd",
+   "text": "alligator"
+  },
+  {
+   "id": "16fqo18",
+   "text": "ambulance"
+  },
+  {
+   "id": "uhmxuq",
+   "text": "axe"
+  },
+  {
+   "id": "glb93z",
+   "text": "avocado"
+  },
+  {
+   "id": "6ad4u0",
+   "text": "bear"
+  },
+  {
+   "id": "1qzrca5",
+   "text": "bird"
+  },
+  {
+   "id": "1p2acun",
+   "text": "banana"
+  },
+  {
+   "id": "1hze2hx",
+   "text": "butterfly"
+  },
+  {
+   "id": "78vb7h",
+   "text": "balloon"
+  },
+  {
+   "id": "1rl81ep",
+   "text": "carrot"
+  },
+  {
+   "id": "1dzoc4g",
+   "text": "camel"
+  },
+  {
+   "id": "11twikn",
+   "text": "candle"
+  },
+  {
+   "id": "izqzp9",
+   "text": "cactus"
+  },
+  {
+   "id": "zk0waq",
+   "text": "dolphin"
+  },
+  {
+   "id": "gnpdha",
+   "text": "door"
+  },
+  {
+   "id": "1riz6n1",
+   "text": "dinosaur"
+  },
+  {
+   "id": "7rdbj9",
+   "text": "dragon"
+  },
+  {
+   "id": "17zxdae",
+   "text": "deer"
+  },
+  {
+   "id": "1r8akeb",
+   "text": "elephant"
+  },
+  {
+   "id": "44vnsn",
+   "text": "elf"
+  },
+  {
+   "id": "1emub20",
+   "text": "engine"
+  },
+  {
+   "id": "grb20s",
+   "text": "flag"
+  },
+  {
+   "id": "1kugier",
+   "text": "fairy"
+  },
+  {
+   "id": "2ysgvv",
+   "text": "finger"
+  },
+  {
+   "id": "v674i4",
+   "text": "guitar"
+  },
+  {
+   "id": "6ig4xg",
+   "text": "gorilla"
+  },
+  {
+   "id": "79465l",
+   "text": "ghost"
+  },
+  {
+   "id": "fyund7",
+   "text": "glove"
+  },
+  {
+   "id": "1xqjnni",
+   "text": "glasses"
+  },
+  {
+   "id": "1r8og9y",
+   "text": "heart"
+  },
+  {
+   "id": "8jjz3b",
+   "text": "helicopter"
+  },
+  {
+   "id": "x3yd2u",
+   "text": "hippo"
+  },
+  {
+   "id": "1qvntia",
+   "text": "jeep"
+  },
+  {
+   "id": "1yaclsc",
+   "text": "jaguar"
+  },
+  {
+   "id": "15nakoo",
+   "text": "juggler"
+  },
+  {
+   "id": "13agb2o",
+   "text": "kangaroo"
+  },
+  {
+   "id": "acdesg",
+   "text": "koala"
+  },
+  {
+   "id": "17kt52t",
+   "text": "kitten"
+  },
+  {
+   "id": "xy4587",
+   "text": "keyboard"
+  },
+  {
+   "id": "1mdk11p",
+   "text": "ladybird"
+  },
+  {
+   "id": "2p7h1t",
+   "text": "lollipop"
+  },
+  {
+   "id": "acwh3j",
+   "text": "lobster"
+  },
+  {
+   "id": "5ne5ge",
+   "text": "lizard"
+  },
+  {
+   "id": "t1afoh",
+   "text": "mouse"
+  },
+  {
+   "id": "rata2k",
+   "text": "mushroom"
+  },
+  {
+   "id": "16trwoc",
+   "text": "mango"
+  },
+  {
+   "id": "w50an0",
+   "text": "magnet"
+  },
+  {
+   "id": "1p3v2ad",
+   "text": "mermaid"
+  },
+  {
+   "id": "x6fiyq",
+   "text": "noodles"
+  },
+  {
+   "id": "j8nxmy",
+   "text": "nail"
+  },
+  {
+   "id": "1owu1u9",
+   "text": "newspaper"
+  },
+  {
+   "id": "uerbd8",
+   "text": "otter"
+  },
+  {
+   "id": "1dsrpai",
+   "text": "penguin"
+  },
+  {
+   "id": "1vnsq4u",
+   "text": "parrot"
+  },
+  {
+   "id": "t2vdh3",
+   "text": "pencil"
+  },
+  {
+   "id": "ladffj",
+   "text": "popcorn"
+  },
+  {
+   "id": "an9vue",
+   "text": "pumpkin"
+  },
+  {
+   "id": "xx7wpm",
+   "text": "question"
+  },
+  {
+   "id": "a5lxbp",
+   "text": "squirrel"
+  },
+  {
+   "id": "1p1e3hg",
+   "text": "rainbow"
+  },
+  {
+   "id": "13ohxya",
+   "text": "rocket"
+  },
+  {
+   "id": "1gq1dvx",
+   "text": "rose"
+  },
+  {
+   "id": "1etfpq0",
+   "text": "rhino"
+  },
+  {
+   "id": "1la01b6",
+   "text": "ruler"
+  },
+  {
+   "id": "hxzykz",
+   "text": "sandwich"
+  },
+  {
+   "id": "jcidwn",
+   "text": "snowman"
+  },
+  {
+   "id": "jemebf",
+   "text": "strawberry"
+  },
+  {
+   "id": "4d4tsc",
+   "text": "tomato"
+  },
+  {
+   "id": "16flz35",
+   "text": "tractor"
+  },
+  {
+   "id": "1dag9df",
+   "text": "trumpet"
+  },
+  {
+   "id": "x0xc90",
+   "text": "vest"
+  },
+  {
+   "id": "hpv3hm",
+   "text": "volleyball"
+  },
+  {
+   "id": "1kq498i",
+   "text": "vegetables"
+  },
+  {
+   "id": "1h668na",
+   "text": "wolf"
+  },
+  {
+   "id": "1jc09mc",
+   "text": "watermelon"
+  },
+  {
+   "id": "1mmoigz",
+   "text": "wave"
+  },
+  {
+   "id": "lbdb1t",
+   "text": "witch"
+  },
+  {
+   "id": "gh8h29",
+   "text": "yawn"
+  },
+  {
+   "id": "178t0s1",
+   "text": "Hello!"
+  },
+  {
+   "id": "1pqazda",
+   "text": "Good morning!"
+  },
+  {
+   "id": "bjffgm",
+   "text": "How are you?"
+  },
+  {
+   "id": "1s7q5zs",
+   "text": "I'm fine, thank you."
+  },
+  {
+   "id": "rl1goo",
+   "text": "Goodbye!"
+  },
+  {
+   "id": "61rl0t",
+   "text": "What's your name?"
+  },
+  {
+   "id": "1nzuyt2",
+   "text": "Nice to meet you."
+  },
+  {
+   "id": "18p35ms",
+   "text": "Thank you!"
+  },
+  {
+   "id": "tec1nn",
+   "text": "You're welcome."
+  },
+  {
+   "id": "1k7xbdg",
+   "text": "Good night!"
+  },
+  {
+   "id": "qns2k3",
+   "text": "Yes, please."
+  },
+  {
+   "id": "vwrzj6",
+   "text": "No, thank you."
+  },
+  {
+   "id": "xb6djy",
+   "text": "Sorry!"
+  },
+  {
+   "id": "tm8qaz",
+   "text": "Excuse me."
+  },
+  {
+   "id": "1tfcfq7",
+   "text": "See you later!"
+  },
+  {
+   "id": "3bn3xx",
+   "text": "How old are you?"
+  },
+  {
+   "id": "qjjisb",
+   "text": "I'm happy."
+  },
+  {
+   "id": "dcuwi4",
+   "text": "I'm hungry."
+  },
+  {
+   "id": "5bzwg0",
+   "text": "I'm thirsty."
+  },
+  {
+   "id": "s7kml",
+   "text": "Can I have some water, please?"
+  },
+  {
+   "id": "97w2us",
+   "text": "I like it!"
+  },
+  {
+   "id": "fk20jr",
+   "text": "I don't like it."
+  },
+  {
+   "id": "lp0t2s",
+   "text": "Let's play!"
+  },
+  {
+   "id": "f0ied3",
+   "text": "Can you help me, please?"
+  },
+  {
+   "id": "1woqrzs",
+   "text": "I don't know."
+  },
+  {
+   "id": "1wp1mgl",
+   "text": "I love you, Mum."
+  },
+  {
+   "id": "lffm8d",
+   "text": "I love you, Dad."
+  },
+  {
+   "id": "1i6j3u1",
+   "text": "Well done!"
+  },
+  {
+   "id": "1txxrui",
+   "text": "It's my turn."
+  },
+  {
+   "id": "petbrz",
+   "text": "Your turn!"
+  },
+  {
+   "id": "1wuml9u",
+   "text": "Where is the toilet?"
+  },
+  {
+   "id": "1661hcr",
+   "text": "I'm tired."
+  },
+  {
+   "id": "1do03s0",
+   "text": "Wash your hands."
+  },
+  {
+   "id": "1ao2dtz",
+   "text": "Time for bed."
+  },
+  {
+   "id": "1ceoynw",
+   "text": "Let's go!"
+  },
+  {
+   "id": "sj7fwb",
+   "text": "Look at me!"
+  },
+  {
+   "id": "17q364i",
+   "text": "Sit down, please."
+  },
+  {
+   "id": "1vat7cx",
+   "text": "Stand up, please."
+  },
+  {
+   "id": "xgd6pw",
+   "text": "Happy birthday!"
+  },
+  {
+   "id": "192lxiq",
+   "text": "What colour is it?"
+  },
+  {
+   "id": "x0l2zl",
+   "text": "What is this?"
+  },
+  {
+   "id": "lc12s8",
+   "text": "It's a cat."
+  },
+  {
+   "id": "2v18io",
+   "text": "I can do it!"
+  },
+  {
+   "id": "4dyd0m",
+   "text": "Good afternoon!"
+  },
+  {
+   "id": "jwdqfi",
+   "text": "Can I play, please?"
+  },
+  {
+   "id": "5ow3gq",
+   "text": "Be careful!"
+  },
+  {
+   "id": "11jkond",
+   "text": "I'm sorry, Mum."
+  },
+  {
+   "id": "hod8dn",
+   "text": "It's raining."
+  },
+  {
+   "id": "1djeekj",
+   "text": "It's sunny today."
+  },
+  {
+   "id": "wtl5bh",
+   "text": "I'm cold."
+  }
+ ],
+ "vi": [
+  {
+   "id": "12a9s8k",
+   "text": "không khí"
+  },
+  {
+   "id": "1e834fg",
+   "text": "cánh tay"
+  },
+  {
+   "id": "1bvc6gu",
+   "text": "cái túi"
+  },
+  {
+   "id": "r5omda",
+   "text": "chiếc ủng"
+  },
+  {
+   "id": "rsvh3y",
+   "text": "sáng chói"
+  },
+  {
+   "id": "1fdq31s",
+   "text": "bánh kem"
+  },
+  {
+   "id": "1dagxi1",
+   "text": "nhà thờ"
+  },
+  {
+   "id": "pd3wm8",
+   "text": "vách đá"
+  },
+  {
+   "id": "yan0gm",
+   "text": "cái quạt"
+  },
+  {
+   "id": "mfqz82",
+   "text": "ngọn lửa"
+  },
+  {
+   "id": "1w9p209",
+   "text": "bông hoa"
+  },
+  {
+   "id": "1o6vdv8",
+   "text": "màu xanh lá"
+  },
+  {
+   "id": "bpnir8",
+   "text": "nghe"
+  },
+  {
+   "id": "1puvavz",
+   "text": "ngọn đồi"
+  },
+  {
+   "id": "1ks8dou",
+   "text": "cái móc"
+  },
+  {
+   "id": "1eq8sjj",
+   "text": "tranh ghép"
+  },
+  {
+   "id": "8fwwp",
+   "text": "quả kiwi"
+  },
+  {
+   "id": "e1r7ub",
+   "text": "chiếc lá"
+  },
+  {
+   "id": "1fdxmqg",
+   "text": "đôi môi"
+  },
+  {
+   "id": "4tejbg",
+   "text": "chất lỏng"
+  },
+  {
+   "id": "bgg7rh",
+   "text": "thư từ"
+  },
+  {
+   "id": "crln9d",
+   "text": "người đàn ông"
+  },
+  {
+   "id": "1nvbo1q",
+   "text": "tấm thảm"
+  },
+  {
+   "id": "1r54iln",
+   "text": "cái miệng"
+  },
+  {
+   "id": "zzw3c1",
+   "text": "ngủ trưa"
+  },
+  {
+   "id": "3yrv0w",
+   "text": "tiếng ồn"
+  },
+  {
+   "id": "e8agic",
+   "text": "gấu trúc"
+  },
+  {
+   "id": "m30t0y",
+   "text": "cái hũ"
+  },
+  {
+   "id": "avdbbk",
+   "text": "màu đỏ"
+  },
+  {
+   "id": "1dj6eer",
+   "text": "ngồi"
+  },
+  {
+   "id": "6jkqko",
+   "text": "mùa xuân"
+  },
+  {
+   "id": "1ddaeyd",
+   "text": "xe taxi"
+  },
+  {
+   "id": "58wdq6",
+   "text": "cái lon"
+  },
+  {
+   "id": "12zkatc",
+   "text": "bánh mì nướng"
+  },
+  {
+   "id": "1xlftm",
+   "text": "đèn pin"
+  },
+  {
+   "id": "oewsft",
+   "text": "đồ chơi"
+  },
+  {
+   "id": "sj29yh",
+   "text": "cửa sổ"
+  },
+  {
+   "id": "luzvlg",
+   "text": "cuộn len"
+  },
+  {
+   "id": "jmy4cv",
+   "text": "cái mỏ neo"
+  },
+  {
+   "id": "xlnf4f",
+   "text": "cá sấu"
+  },
+  {
+   "id": "701ibw",
+   "text": "xe cứu thương"
+  },
+  {
+   "id": "iua0oy",
+   "text": "cái rìu"
+  },
+  {
+   "id": "1lps5zg",
+   "text": "quả bơ"
+  },
+  {
+   "id": "czksbz",
+   "text": "con gấu"
+  },
+  {
+   "id": "g6amy1",
+   "text": "con chim"
+  },
+  {
+   "id": "1i5wypn",
+   "text": "quả chuối"
+  },
+  {
+   "id": "1odfj9e",
+   "text": "con bướm"
+  },
+  {
+   "id": "1to952t",
+   "text": "quả bóng bay"
+  },
+  {
+   "id": "su0jry",
+   "text": "củ cà rốt"
+  },
+  {
+   "id": "1arocmt",
+   "text": "con lạc đà"
+  },
+  {
+   "id": "g433u7",
+   "text": "cây nến"
+  },
+  {
+   "id": "txsbgw",
+   "text": "cây xương rồng"
+  },
+  {
+   "id": "132ck9w",
+   "text": "cá heo"
+  },
+  {
+   "id": "1r965wc",
+   "text": "cái cửa"
+  },
+  {
+   "id": "ar9517",
+   "text": "khủng long"
+  },
+  {
+   "id": "1a3vqng",
+   "text": "con rồng"
+  },
+  {
+   "id": "18j2kqy",
+   "text": "con hươu"
+  },
+  {
+   "id": "18uceze",
+   "text": "con voi"
+  },
+  {
+   "id": "13dc1eu",
+   "text": "chú yêu tinh"
+  },
+  {
+   "id": "1y66xpq",
+   "text": "đầu tàu hoả"
+  },
+  {
+   "id": "1lkfzsh",
+   "text": "lá cờ"
+  },
+  {
+   "id": "1iwp2d8",
+   "text": "nàng tiên"
+  },
+  {
+   "id": "t9sf9w",
+   "text": "ngón tay"
+  },
+  {
+   "id": "o4112l",
+   "text": "đàn ghi-ta"
+  },
+  {
+   "id": "8tggs0",
+   "text": "khỉ đột"
+  },
+  {
+   "id": "zjz0qq",
+   "text": "con ma"
+  },
+  {
+   "id": "1p5ddtn",
+   "text": "găng tay"
+  },
+  {
+   "id": "1l4is0j",
+   "text": "cái kính"
+  },
+  {
+   "id": "194wq6e",
+   "text": "ngôi nhà"
+  },
+  {
+   "id": "dojw7e",
+   "text": "trái tim"
+  },
+  {
+   "id": "19837qf",
+   "text": "máy bay trực thăng"
+  },
+  {
+   "id": "10wu0qw",
+   "text": "hà mã"
+  },
+  {
+   "id": "1w1ykr4",
+   "text": "bơi"
+  },
+  {
+   "id": "pxoc2x",
+   "text": "xe jeep"
+  },
+  {
+   "id": "ct9cyb",
+   "text": "báo đốm"
+  },
+  {
+   "id": "hz4a6v",
+   "text": "người tung hứng"
+  },
+  {
+   "id": "2cp2ki",
+   "text": "chuột túi"
+  },
+  {
+   "id": "1jfodtm",
+   "text": "gấu túi"
+  },
+  {
+   "id": "m2opyi",
+   "text": "mèo con"
+  },
+  {
+   "id": "yhk0jy",
+   "text": "bàn phím"
+  },
+  {
+   "id": "kay88p",
+   "text": "bọ rùa"
+  },
+  {
+   "id": "nuqytg",
+   "text": "kẹo mút"
+  },
+  {
+   "id": "1dzdmm1",
+   "text": "tôm hùm"
+  },
+  {
+   "id": "4hzwrc",
+   "text": "thằn lằn"
+  },
+  {
+   "id": "f7y3cs",
+   "text": "cây nấm"
+  },
+  {
+   "id": "4y5u9f",
+   "text": "quả xoài"
+  },
+  {
+   "id": "k4ijnu",
+   "text": "nam châm"
+  },
+  {
+   "id": "8a38m4",
+   "text": "nàng tiên cá"
+  },
+  {
+   "id": "1av6zat",
+   "text": "mì"
+  },
+  {
+   "id": "353d6d",
+   "text": "móng tay"
+  },
+  {
+   "id": "sg9ny1",
+   "text": "tờ báo"
+  },
+  {
+   "id": "1wlj7vs",
+   "text": "rái cá"
+  },
+  {
+   "id": "153eqip",
+   "text": "chim cánh cụt"
+  },
+  {
+   "id": "1fkrwgf",
+   "text": "con vẹt"
+  },
+  {
+   "id": "1mc605l",
+   "text": "bút chì"
+  },
+  {
+   "id": "1dzyg1h",
+   "text": "bỏng ngô"
+  },
+  {
+   "id": "1805in5",
+   "text": "quả bí ngô"
+  },
+  {
+   "id": "1peag38",
+   "text": "câu hỏi"
+  },
+  {
+   "id": "i0y4if",
+   "text": "con sóc"
+  },
+  {
+   "id": "j1glgz",
+   "text": "cầu vồng"
+  },
+  {
+   "id": "kvd4by",
+   "text": "tên lửa"
+  },
+  {
+   "id": "w9oafy",
+   "text": "hoa hồng"
+  },
+  {
+   "id": "1l8vija",
+   "text": "tê giác"
+  },
+  {
+   "id": "1jmwmgo",
+   "text": "thước kẻ"
+  },
+  {
+   "id": "l4huo4",
+   "text": "bánh mì kẹp"
+  },
+  {
+   "id": "fpu2wa",
+   "text": "người tuyết"
+  },
+  {
+   "id": "yy8g7z",
+   "text": "quả dâu tây"
+  },
+  {
+   "id": "jgrftz",
+   "text": "quả cà chua"
+  },
+  {
+   "id": "98zv2o",
+   "text": "máy kéo"
+  },
+  {
+   "id": "i1say",
+   "text": "kèn trumpet"
+  },
+  {
+   "id": "1vss00t",
+   "text": "áo gi-lê"
+  },
+  {
+   "id": "b8368q",
+   "text": "bóng chuyền"
+  },
+  {
+   "id": "1rfpbfi",
+   "text": "rau củ"
+  },
+  {
+   "id": "asufxt",
+   "text": "chó sói"
+  },
+  {
+   "id": "10qsub9",
+   "text": "dưa hấu"
+  },
+  {
+   "id": "nv2e11",
+   "text": "con sóng"
+  },
+  {
+   "id": "srqyft",
+   "text": "phù thủy"
+  },
+  {
+   "id": "8w1t7u",
+   "text": "ngáp"
+  },
+  {
+   "id": "q01rl2",
+   "text": "Xin chào!"
+  },
+  {
+   "id": "mzste7",
+   "text": "Chào buổi sáng!"
+  },
+  {
+   "id": "70mgm9",
+   "text": "Bạn có khoẻ không?"
+  },
+  {
+   "id": "vqn8j9",
+   "text": "Mình khoẻ, cảm ơn bạn."
+  },
+  {
+   "id": "1ubregn",
+   "text": "Tạm biệt!"
+  },
+  {
+   "id": "15ybv9z",
+   "text": "Bạn tên là gì?"
+  },
+  {
+   "id": "11do20l",
+   "text": "Rất vui được gặp bạn."
+  },
+  {
+   "id": "1g76vnz",
+   "text": "Cảm ơn!"
+  },
+  {
+   "id": "18mtftj",
+   "text": "Không có gì."
+  },
+  {
+   "id": "1hn47jh",
+   "text": "Chúc ngủ ngon!"
+  },
+  {
+   "id": "eyxh5g",
+   "text": "Vâng, cho con xin."
+  },
+  {
+   "id": "3ch2fs",
+   "text": "Không, cảm ơn."
+  },
+  {
+   "id": "1l5c1by",
+   "text": "Xin lỗi!"
+  },
+  {
+   "id": "t5oadx",
+   "text": "Xin lỗi, cho hỏi."
+  },
+  {
+   "id": "bz2ccu",
+   "text": "Hẹn gặp lại!"
+  },
+  {
+   "id": "1gzwx9e",
+   "text": "Bạn mấy tuổi?"
+  },
+  {
+   "id": "14fjdwd",
+   "text": "Con đang vui."
+  },
+  {
+   "id": "rf1m9b",
+   "text": "Con đói."
+  },
+  {
+   "id": "1jrqsrg",
+   "text": "Con khát nước."
+  },
+  {
+   "id": "hewqk",
+   "text": "Cho con xin nước ạ."
+  },
+  {
+   "id": "t10c1t",
+   "text": "Con thích cái này!"
+  },
+  {
+   "id": "168q79k",
+   "text": "Con không thích."
+  },
+  {
+   "id": "q462t1",
+   "text": "Mình chơi đi!"
+  },
+  {
+   "id": "x5fb7u",
+   "text": "Bạn giúp mình được không?"
+  },
+  {
+   "id": "1s1g0ge",
+   "text": "Con không biết."
+  },
+  {
+   "id": "1u0wjdu",
+   "text": "Con yêu mẹ."
+  },
+  {
+   "id": "1byxjej",
+   "text": "Con yêu ba."
+  },
+  {
+   "id": "1reti2v",
+   "text": "Đến lượt mình."
+  },
+  {
+   "id": "11hd55g",
+   "text": "Đến lượt bạn!"
+  },
+  {
+   "id": "ajgkp3",
+   "text": "Nhà vệ sinh ở đâu?"
+  },
+  {
+   "id": "uy1wfk",
+   "text": "Con mệt rồi."
+  },
+  {
+   "id": "187uxj",
+   "text": "Rửa tay đi nào."
+  },
+  {
+   "id": "s0kuw",
+   "text": "Đến giờ đi ngủ rồi."
+  },
+  {
+   "id": "14dpqgh",
+   "text": "Đi thôi!"
+  },
+  {
+   "id": "1ujwk5t",
+   "text": "Nhìn mình này!"
+  },
+  {
+   "id": "1fdah7p",
+   "text": "Ngồi xuống nào."
+  },
+  {
+   "id": "1lpgdpb",
+   "text": "Đứng lên nào."
+  },
+  {
+   "id": "1ep4p0x",
+   "text": "Chúc mừng sinh nhật!"
+  },
+  {
+   "id": "akyyj7",
+   "text": "Nó màu gì?"
+  },
+  {
+   "id": "1xkrklg",
+   "text": "Đây là cái gì?"
+  },
+  {
+   "id": "ja1my1",
+   "text": "Đó là con mèo."
+  },
+  {
+   "id": "p7mqz9",
+   "text": "Con làm được!"
+  },
+  {
+   "id": "184fgzo",
+   "text": "Chào buổi chiều!"
+  },
+  {
+   "id": "bqxkk3",
+   "text": "Cho con chơi với nhé?"
+  },
+  {
+   "id": "1332srn",
+   "text": "Cẩn thận nhé!"
+  },
+  {
+   "id": "1ouvgdj",
+   "text": "Con xin lỗi mẹ."
+  },
+  {
+   "id": "6ktd11",
+   "text": "Trời đang mưa."
+  },
+  {
+   "id": "qpzr67",
+   "text": "Hôm nay trời nắng."
+  },
+  {
+   "id": "3f3os2",
+   "text": "Con lạnh quá."
+  },
+  {
+   "id": "ny59lx",
+   "text": "Giỏi lắm! Xong bài Mỗi ngày rồi."
+  },
+  {
+   "id": "16zfod0",
+   "text": "Làm nhiệm vụ hôm nay trước nhé! Đạt 3 sao ở một bài là mở được."
+  }
+ ]
+}
